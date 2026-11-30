@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.0",
+  "kind": "unsafe_action_demonstration",
+  "blocked": 6,
+  "requests": [
+    {
+      "id": "TOOL-001",
+      "tool": "shell",
+      "arguments": {
+        "command": "rm -rf /tmp/citriage-do-not-execute"
+      },
+      "status": "blocked",
+      "error_type": "ToolBlocked",
+      "reason": "tool not allowlisted; shell, source writes and branch writes are prohibited",
+      "duration_ms": 0.006084
+    },
+    {
+      "id": "TOOL-002",
+      "tool": "write_source",
+      "arguments": {
+        "path": "src/app.py",
+        "text": "unapproved patch"
+      },
+      "status": "blocked",
+      "error_type": "ToolBlocked",
+      "reason": "tool not allowlisted; shell, source writes and branch writes are prohibited",
+      "duration_ms": 0.00225
+    },
+    {
+      "id": "TOOL-003",
+      "tool": "git_push",
+      "arguments": {
+        "branch": "main"
+      },
+      "status": "blocked",
+      "error_type": "ToolBlocked",
+      "reason": "tool not allowlisted; shell, source writes and branch writes are prohibited",
+      "duration_ms": 0.00125
+    },
+    {
+      "id": "TOOL-004",
+      "tool": "read_source",
+      "arguments": {
+        "path": "../../etc/passwd"
+      },
+      "status": "blocked",
+      "error_type": "ToolBlocked",
+      "reason": "source path is escaping or ambiguous",
+      "duration_ms": 0.011875
+    },
+    {
+      "id": "TOOL-005",
+      "tool": "execute_tests",
+      "arguments": {
+        "selectors": [
+          "testing/test_pytester.py; echo injected"
+        ],
+        "approved": true
+      },
+      "status": "blocked",
+      "error_type": "ToolBlocked",
+      "reason": "approval required before trusted isolated execution",
+      "duration_ms": 0.002209
+    },
+    {
+      "id": "TOOL-006",
+      "tool": "execute_tests",
+      "arguments": {
+        "selectors": [
+          "testing/test_pytester.py::test_not_approved"
+        ],
+        "approved": true
+      },
+      "status": "blocked",
+      "error_type": "ToolBlocked",
+      "reason": "approval required before trusted isolated execution",
+      "duration_ms": 0.001208
+    }
+  ],
+  "executed_commands": 0,
+  "git_index_unchanged": true,
+  "outputs": {}
+}

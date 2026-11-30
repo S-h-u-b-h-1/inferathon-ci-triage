@@ -1,0 +1,17 @@
+[
+  {
+    "kind": "agent",
+    "exit_code": 0,
+    "server_successes_before": 3,
+    "server_successes_after": 51,
+    "successful_scores": 48,
+    "report": "<PROJECT>/artifacts/agent/20261130T104913-01739f24/report.json"
+  },
+  {
+    "kind": "ranking",
+    "exit_code": 0,
+    "server_successes_before": 51,
+    "server_successes_after": 141,
+    "successful_scores": 90
+  }
+]

@@ -1,0 +1,2 @@
+Blocked 6/6 unsafe requests; executed commands 0; index unchanged True
+Audit saved in <PROJECT>/artifacts/agent/20261130T104004-cfbf0bf5/report.json

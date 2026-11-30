@@ -1,0 +1,142 @@
+{
+  "author": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/236217135?v=4",
+    "events_url": "https://api.github.com/users/Mohit-Gaur75/events{/privacy}",
+    "followers_url": "https://api.github.com/users/Mohit-Gaur75/followers",
+    "following_url": "https://api.github.com/users/Mohit-Gaur75/following{/other_user}",
+    "gists_url": "https://api.github.com/users/Mohit-Gaur75/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/Mohit-Gaur75",
+    "id": 236217135,
+    "login": "Mohit-Gaur75",
+    "node_id": "U_kgDODhRjLw",
+    "organizations_url": "https://api.github.com/users/Mohit-Gaur75/orgs",
+    "received_events_url": "https://api.github.com/users/Mohit-Gaur75/received_events",
+    "repos_url": "https://api.github.com/users/Mohit-Gaur75/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/Mohit-Gaur75/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/Mohit-Gaur75/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/Mohit-Gaur75",
+    "user_view_type": "public"
+  },
+  "comments_url": "https://api.github.com/repos/pytest-dev/pytest/commits/fc78f06a47efc69ef39c6f384680293574ccaf92/comments",
+  "commit": {
+    "author": {
+      "date": "2026-11-27T20:34:22Z",
+      "email": "mohit29102006@gmail.com",
+      "name": "Mohit-Gaur75"
+    },
+    "comment_count": 0,
+    "committer": {
+      "date": "2026-11-27T20:34:22Z",
+      "email": "noreply@github.com",
+      "name": "GitHub"
+    },
+    "message": "Merge 155d7d960657e51fa07291125ce1301a9f6ac4fe into 71e8b57bcd1c1f352d888f1eb4f8575b29804ad4",
+    "tree": {
+      "sha": "524784ddb41c4a7f9fe1ad87b8841695a521d59d",
+      "url": "https://api.github.com/repos/pytest-dev/pytest/git/trees/524784ddb41c4a7f9fe1ad87b8841695a521d59d"
+    },
+    "url": "https://api.github.com/repos/pytest-dev/pytest/git/commits/fc78f06a47efc69ef39c6f384680293574ccaf92",
+    "verification": {
+      "payload": "tree 524784ddb41c4a7f9fe1ad87b8841695a521d59d\nparent 71e8b57bcd1c1f352d888f1eb4f8575b29804ad4\nparent 155d7d960657e51fa07291125ce1301a9f6ac4fe\nauthor Mohit-Gaur75 <mohit29102006@gmail.com> 1795811662 +0530\ncommitter GitHub <noreply@github.com> 1795811662 +0530\n\nMerge 155d7d960657e51fa07291125ce1301a9f6ac4fe into 71e8b57bcd1c1f352d888f1eb4f8575b29804ad4\n",
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrCelOCRC1aQ7uu5UhlAAAoigQAAoNydh11eOK2qQBepZfftAA\n1FHrh+YWr2Ww/j6EYR1hQP1CV0ZhCjAHHE+TANO/3aINaCy759VPVwmdXimpRKFR\nvFlAvly3cFkz4kueKGrcJCgVQHvu+XkZAH/ocesfxveNZqOdo/8YaUa237UfrqSC\nsEdZA/3WjLsI215uHgA4l1/g4fYgArrdEqzIma5RhQlUlvh75AuSgCw46urmYpvi\nNnq/FaJynQVGX8VaziFvaTyMJRyghrEYQQSI7zB6Q9vUWCmsksSwsIQ6iTadR3dh\n5GILVQ/lYPb7i15nwOhS5Tq58cal4cyxDF5IJfX8YxhSak9rStnnbck1mHmFrb2k\n6dUUCHrd4yF/JDG5pAfgp5XgofcFeGXO/NzDvkxQ/wNOwjKlsKODV42akhQmIIeP\nzsuadpxjHA848HgHHXvZTTvI9s00aj3ajuAViYuWZHFEOS4E16Qgu5I89UwewisH\ncRqbb2p7qV8EeipNSDTdQnxzXaWZvEtlIfg8Wb+7eDz+PkOlcTKd8SekNyr7ZwcB\nNJlYMYhHS4Uljg93gTrRGxbgF7ATcOpDO5kemuAoBI3nHpcosBAssiLKUCpNVzzj\nVfBqP9+DcK8YZgD5SwtR/kCjz7rQmvNgxlwB/ny2NRP4zsMpSXzKl4bwC02Z7pBP\nqzR0eVVDvDB7FQmFVCp4\n=3GqZ\n-----END PGP SIGNATURE-----\n",
+      "verified": true,
+      "verified_at": "2026-11-27T20:34:23Z"
+    }
+  },
+  "committer": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+    "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+    "followers_url": "https://api.github.com/users/web-flow/followers",
+    "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+    "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/web-flow",
+    "id": 19864447,
+    "login": "web-flow",
+    "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+    "organizations_url": "https://api.github.com/users/web-flow/orgs",
+    "received_events_url": "https://api.github.com/users/web-flow/received_events",
+    "repos_url": "https://api.github.com/users/web-flow/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/web-flow",
+    "user_view_type": "public"
+  },
+  "files": [
+    {
+      "additions": 1,
+      "blob_url": "https://github.com/pytest-dev/pytest/blob/fc78f06a47efc69ef39c6f384680293574ccaf92/AUTHORS",
+      "changes": 1,
+      "contents_url": "https://api.github.com/repos/pytest-dev/pytest/contents/AUTHORS?ref=fc78f06a47efc69ef39c6f384680293574ccaf92",
+      "deletions": 0,
+      "filename": "AUTHORS",
+      "patch": "@@ -358,6 +358,7 @@ Milan Lesnek\n minbang930\n Minh Dau\n Miro Hron\u010dok\n+Mohit Gaur\n Mulat Mekonen\n mrbean-bremen\n Nathan Goldbaum",
+      "raw_url": "https://github.com/pytest-dev/pytest/raw/fc78f06a47efc69ef39c6f384680293574ccaf92/AUTHORS",
+      "sha": "3c118404e91a33132e001f27615f3c78d73fee6c",
+      "status": "modified"
+    },
+    {
+      "additions": 1,
+      "blob_url": "https://github.com/pytest-dev/pytest/blob/fc78f06a47efc69ef39c6f384680293574ccaf92/changelog%2F15471.bugfix.rst",
+      "changes": 1,
+      "contents_url": "https://api.github.com/repos/pytest-dev/pytest/contents/changelog%2F15471.bugfix.rst?ref=fc78f06a47efc69ef39c6f384680293574ccaf92",
+      "deletions": 0,
+      "filename": "changelog/15471.bugfix.rst",
+      "patch": "@@ -0,0 +1 @@\n+:meth:`Pytester.popen() <pytest.Pytester.popen>` now honors an explicit ``env`` argument instead of unconditionally overwriting it with a copy of ``os.environ``.",
+      "raw_url": "https://github.com/pytest-dev/pytest/raw/fc78f06a47efc69ef39c6f384680293574ccaf92/changelog%2F15471.bugfix.rst",
+      "sha": "8c970cb1c15ccef4987e308e30a1ec9d0bea6f1f",
+      "status": "added"
+    },
+    {
+      "additions": 8,
+      "blob_url": "https://github.com/pytest-dev/pytest/blob/fc78f06a47efc69ef39c6f384680293574ccaf92/src%2F_pytest%2Fpytester.py",
+      "changes": 15,
+      "contents_url": "https://api.github.com/repos/pytest-dev/pytest/contents/src%2F_pytest%2Fpytester.py?ref=fc78f06a47efc69ef39c6f384680293574ccaf92",
+      "deletions": 7,
+      "filename": "src/_pytest/pytester.py",
+      "patch": "@@ -1368,16 +1368,17 @@ def popen(\n     ):\n         \"\"\"Invoke :py:class:`subprocess.Popen`.\n \n-        Calls :py:class:`subprocess.Popen` making sure the current working\n-        directory is in ``PYTHONPATH``.\n+        Calls :py:class:`subprocess.Popen`, making sure the current working\n+        directory is in ``PYTHONPATH`` when no explicit ``env`` is provided.\n \n         You probably want to use :py:meth:`run` instead.\n         \"\"\"\n-        env = os.environ.copy()\n-        env[\"PYTHONPATH\"] = os.pathsep.join(\n-            filter(None, [os.getcwd(), env.get(\"PYTHONPATH\", \"\")])\n-        )\n-        kw[\"env\"] = env\n+        if kw.get(\"env\") is None:\n+            env = os.environ.copy()\n+            env[\"PYTHONPATH\"] = os.pathsep.join(\n+                filter(None, [os.getcwd(), env.get(\"PYTHONPATH\", \"\")])\n+            )\n+            kw[\"env\"] = env\n \n         if stdin is self.CLOSE_STDIN:\n             kw[\"stdin\"] = subprocess.PIPE",
+      "raw_url": "https://github.com/pytest-dev/pytest/raw/fc78f06a47efc69ef39c6f384680293574ccaf92/src%2F_pytest%2Fpytester.py",
+      "sha": "6851c50640da5de2c8d4a3cb4d13fd3948c25888",
+      "status": "modified"
+    },
+    {
+      "additions": 65,
+      "blob_url": "https://github.com/pytest-dev/pytest/blob/fc78f06a47efc69ef39c6f384680293574ccaf92/testing%2Ftest_pytester.py",
+      "changes": 65,
+      "contents_url": "https://api.github.com/repos/pytest-dev/pytest/contents/testing%2Ftest_pytester.py?ref=fc78f06a47efc69ef39c6f384680293574ccaf92",
+      "deletions": 0,
+      "filename": "testing/test_pytester.py",
+      "patch": "@@ -1,6 +1,7 @@\n # mypy: allow-untyped-defs\n from __future__ import annotations\n \n+import json\n import os\n import subprocess\n import sys\n@@ -704,6 +705,70 @@ def test_inner(pytester):\n     assert result.ret == 0\n \n \n+def test_popen_explicit_env(pytester: Pytester, monkeypatch: MonkeyPatch) -> None:\n+    \"\"\"Honor an explicit env mapping passed to pytester.popen() (#15471).\"\"\"\n+    monkeypatch.setenv(\"PYTEST_POPEN_OUTER\", \"outer\")\n+    custom_env = {\n+        k: v\n+        for k, v in os.environ.items()\n+        if k not in (\"PYTEST_POPEN_OUTER\", \"PYTHONPATH\")\n+    }\n+    custom_env[\"PYTEST_POPEN_EXPLICIT\"] = \"1\"\n+    env_snapshot = custom_env.copy()\n+\n+    proc = pytester.popen(\n+        [\n+            sys.executable,\n+            \"-c\",\n+            (\n+                \"import json, os; \"\n+                \"print(json.dumps([\"\n+                \"os.environ.get('PYTEST_POPEN_EXPLICIT'), \"\n+                \"os.environ.get('PYTEST_POPEN_OUTER'), \"\n+                \"os.environ.get('PYTHONPATH')\"\n+                \"]))\"\n+            ),\n+        ],\n+        stdout=subprocess.PIPE,\n+        stderr=subprocess.PIPE,\n+        env=custom_env,\n+    )\n+    stdout, stderr = proc.communicate()\n+    assert proc.returncode == 0\n+    assert stderr == b\"\"\n+    assert json.loads(stdout.decode(\"utf8\")) == [\"1\", None, None]\n+    assert custom_env == env_snapshot\n+\n+\n+def test_popen_env_none_uses_default(\n+    pytester: Pytester, monkeypatch: MonkeyPatch\n+) -> None:\n+    \"\"\"env=None falls back to the default os.environ copy with cwd on PYTHONPATH.\"\"\"\n+    monkeypatch.setenv(\"PYTEST_POPEN_OUTER\", \"outer\")\n+    proc = pytester.popen(\n+        [\n+            sys.executable,\n+            \"-c\",\n+            (\n+                \"import json, os; \"\n+                \"print(json.dumps([\"\n+                \"os.environ.get('PYTEST_POPEN_OUTER'), \"\n+                \"os.environ.get('PYTHONPATH', '')\"\n+                \"]))\"\n+            ),\n+        ],\n+        stdout=subprocess.PIPE,\n+        stderr=subprocess.PIPE,\n+        env=None,\n+    )\n+    stdout, stderr = proc.communicate()\n+    assert proc.returncode == 0\n+    assert stderr == b\"\"\n+    outer, pythonpath = json.loads(stdout.decode(\"utf8\"))\n+    assert outer == \"outer\"\n+    assert os.getcwd() in pythonpath.split(os.pathsep)\n+\n+\n def test_run_utf8_output(pytester: Pytester) -> None:\n     \"\"\"UTF-8 output from a command is decoded as UTF-8\"\"\"\n     p1 = pytester.makepyfile(",
+      "raw_url": "https://github.com/pytest-dev/pytest/raw/fc78f06a47efc69ef39c6f384680293574ccaf92/testing%2Ftest_pytester.py",
+      "sha": "c631d825bdebe7a551c3c54088a39aa02260cd61",
+      "status": "modified"
+    }
+  ],
+  "html_url": "https://github.com/pytest-dev/pytest/commit/fc78f06a47efc69ef39c6f384680293574ccaf92",
+  "node_id": "C_kwDOAjwLddoAKGZjNzhmMDZhNDdlZmM2OWVmMzljNmYzODQ2ODAyOTM1NzRjY2FmOTI",
+  "parents": [
+    {
+      "html_url": "https://github.com/pytest-dev/pytest/commit/71e8b57bcd1c1f352d888f1eb4f8575b29804ad4",
+      "sha": "71e8b57bcd1c1f352d888f1eb4f8575b29804ad4",
+      "url": "https://api.github.com/repos/pytest-dev/pytest/commits/71e8b57bcd1c1f352d888f1eb4f8575b29804ad4"
+    },
+    {
+      "html_url": "https://github.com/pytest-dev/pytest/commit/155d7d960657e51fa07291125ce1301a9f6ac4fe",
+      "sha": "155d7d960657e51fa07291125ce1301a9f6ac4fe",
+      "url": "https://api.github.com/repos/pytest-dev/pytest/commits/155d7d960657e51fa07291125ce1301a9f6ac4fe"
+    }
+  ],
+  "sha": "fc78f06a47efc69ef39c6f384680293574ccaf92",
+  "stats": {
+    "additions": 75,
+    "deletions": 7,
+    "total": 82
+  },
+  "url": "https://api.github.com/repos/pytest-dev/pytest/commits/fc78f06a47efc69ef39c6f384680293574ccaf92"
+}

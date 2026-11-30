@@ -1,0 +1,64 @@
+................................................................FF...... [ 66%]
+...................................F.                                    [100%]
+=================================== FAILURES ===================================
+_ test_real_incident_full_workflow_with_live_tools_and_immutable_outputs[pytest-basetemp] _
+
+case_id = 'pytest-basetemp'
+
+    @pytest.mark.parametrize("case_id", ["pytest-basetemp", "pytest-terminal", "pytest-collection"])
+    def test_real_incident_full_workflow_with_live_tools_and_immutable_outputs(case_id):
+        report = investigate(ROOT, case_id, mode="sie", execute=True, approved=True)
+        path = save_report(ROOT, report)
+        assert report["diagnosis"]["status"] == "failure_reproduced", report["diagnosis"]
+        assert not report["diagnosis"]["fix_applied"] and not report["diagnosis"]["root_cause_verified"]
+        assert report["context"]["code"] and report["context"]["git_diff"]["files"]
+        assert report["integrity"]["inputs_unchanged"] and report["integrity"]["git_index_unchanged"]
+        assert report["execution"]["peak_test_process_rss_kib"] > 0
+        assert report["execution"]["command"][report["execution"]["command"].index("--") + 1:] == report["plan"]["selectors"]
+        for entry in report["outputs"].values():
+            assert sha256((path.parent / entry["path"]).read_bytes()).hexdigest() == entry["sha256"]
+        saved = json.loads(path.read_text())
+        assert saved["diagnosis"] == report["diagnosis"]
+        if len(report["triage"]["candidate_tests"]) > 1:
+>           assert report["triage"]["sie"]["used"]
+E           assert False
+
+tests/test_investigation_live.py:33: AssertionError
+_ test_real_incident_full_workflow_with_live_tools_and_immutable_outputs[pytest-terminal] _
+
+case_id = 'pytest-terminal'
+
+    @pytest.mark.parametrize("case_id", ["pytest-basetemp", "pytest-terminal", "pytest-collection"])
+    def test_real_incident_full_workflow_with_live_tools_and_immutable_outputs(case_id):
+        report = investigate(ROOT, case_id, mode="sie", execute=True, approved=True)
+        path = save_report(ROOT, report)
+        assert report["diagnosis"]["status"] == "failure_reproduced", report["diagnosis"]
+        assert not report["diagnosis"]["fix_applied"] and not report["diagnosis"]["root_cause_verified"]
+        assert report["context"]["code"] and report["context"]["git_diff"]["files"]
+        assert report["integrity"]["inputs_unchanged"] and report["integrity"]["git_index_unchanged"]
+        assert report["execution"]["peak_test_process_rss_kib"] > 0
+        assert report["execution"]["command"][report["execution"]["command"].index("--") + 1:] == report["plan"]["selectors"]
+        for entry in report["outputs"].values():
+            assert sha256((path.parent / entry["path"]).read_bytes()).hexdigest() == entry["sha256"]
+        saved = json.loads(path.read_text())
+        assert saved["diagnosis"] == report["diagnosis"]
+        if len(report["triage"]["candidate_tests"]) > 1:
+>           assert report["triage"]["sie"]["used"]
+E           assert False
+
+tests/test_investigation_live.py:33: AssertionError
+___________ test_live_engine_scores_real_ci_and_preserves_citations ____________
+
+    def test_live_engine_scores_real_ci_and_preserves_citations():
+        path = ROOT / "cases/real-ci/pytest-basetemp/job.log"
+        fixture = build_report(path.read_text(encoding="utf-8"), [])
+        scored = build_report(path.read_text(encoding="utf-8"), [], mode="sie")
+>       assert scored["sie"]["used"] and scored["sie"]["calls"] == 1
+E       assert (False)
+
+tests/test_sie_live.py:21: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_investigation_live.py::test_real_incident_full_workflow_with_live_tools_and_immutable_outputs[pytest-basetemp]
+FAILED tests/test_investigation_live.py::test_real_incident_full_workflow_with_live_tools_and_immutable_outputs[pytest-terminal]
+FAILED tests/test_sie_live.py::test_live_engine_scores_real_ci_and_preserves_citations
+3 failed, 106 passed in 31.15s

@@ -1,0 +1,204 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-10.0.0.dev84+gfc78f06a4, pluggy-1.7.0
+rootdir: /tmp/checkout
+configfile: pyproject.toml
+collected 3 items
+
+testing/test_pytester.py FF.                                             [100%]  + Exception Group Traceback (most recent call last):
+  |   File "/usr/local/lib/python3.12/site-packages/pytest/__main__.py", line 9, in <module>
+  |     raise SystemExit(_console_main())
+  |                      ^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py", line 286, in _console_main
+  |     code = _main(prog=_get_prog_name(sys.argv))
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py", line 262, in _main
+  |     ret: ExitCode | int = config.hook.pytest_cmdline_main(config=config)
+  |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/pluggy/_caller.py", line 197, in __call__
+  |     return self._hookexec(
+  |            ^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 183, in _hookexec
+  |     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 195, in _multicall
+  |     raise exception
+  |   File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 147, in _multicall
+  |     res = hook_impl.function(*args)
+  |           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/_pytest/main.py", line 380, in pytest_cmdline_main
+  |     return wrap_session(config, _main)
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/_pytest/main.py", line 375, in wrap_session
+  |     config._ensure_unconfigure()
+  |   File "/usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py", line 1395, in _ensure_unconfigure
+  |     self.hook.pytest_unconfigure(config=self)
+  |   File "/usr/local/lib/python3.12/site-packages/pluggy/_caller.py", line 197, in __call__
+  |     return self._hookexec(
+  |            ^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 183, in _hookexec
+  |     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 195, in _multicall
+  |     raise exception
+  |   File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 147, in _multicall
+  |     res = hook_impl.function(*args)
+  |           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/_pytest/unraisableexception.py", line 169, in pytest_unconfigure
+  |     collect_unraisable(config)
+  |   File "/usr/local/lib/python3.12/site-packages/_pytest/unraisableexception.py", line 77, in collect_unraisable
+  |     raise ExceptionGroup("multiple unraisable exception warnings", errors)
+  | ExceptionGroup: multiple unraisable exception warnings (3 sub-exceptions)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/usr/local/lib/python3.12/site-packages/_pytest/unraisableexception.py", line 29, in gc_collect_harder
+    |     gc.collect()
+    | ResourceWarning: unclosed file <_io.BufferedReader name=20>
+    | 
+    | The above exception was the direct cause of the following exception:
+    | 
+    | Traceback (most recent call last):
+    |   File "/usr/local/lib/python3.12/site-packages/_pytest/unraisableexception.py", line 63, in collect_unraisable
+    |     warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+    | pytest.PytestUnraisableExceptionWarning: Exception ignored in: <_io.FileIO name=20 mode='rb' closefd=True>
+Enable tracemalloc to get traceback where the object was allocated.
+See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    +---------------- 2 ----------------
+    | Traceback (most recent call last):
+    |   File "/usr/local/lib/python3.12/site-packages/_pytest/unraisableexception.py", line 29, in gc_collect_harder
+    |     gc.collect()
+    | ResourceWarning: unclosed file <_io.BufferedReader name=17>
+    | 
+    | The above exception was the direct cause of the following exception:
+    | 
+    | Traceback (most recent call last):
+    |   File "/usr/local/lib/python3.12/site-packages/_pytest/unraisableexception.py", line 63, in collect_unraisable
+    |     warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+    | pytest.PytestUnraisableExceptionWarning: Exception ignored in: <_io.FileIO name=17 mode='rb' closefd=True>
+Enable tracemalloc to get traceback where the object was allocated.
+See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    +---------------- 3 ----------------
+    | Traceback (most recent call last):
+    |   File "/usr/local/lib/python3.12/subprocess.py", line 1127, in __del__
+    |     _warn("subprocess %s is still running" % self.pid,
+    | ResourceWarning: subprocess 9 is still running
+    | 
+    | The above exception was the direct cause of the following exception:
+    | 
+    | Traceback (most recent call last):
+    |   File "/usr/local/lib/python3.12/site-packages/_pytest/unraisableexception.py", line 63, in collect_unraisable
+    |     warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+    | pytest.PytestUnraisableExceptionWarning: Exception ignored in: <function Popen.__del__ at 0x7ffffd447600>
+Enable tracemalloc to get traceback where the object was allocated.
+See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    +------------------------------------
+
+
+=================================== FAILURES ===================================
+___________________________ test_popen_explicit_env ____________________________
+
+pytester = <Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/test_popen_explicit_env0')>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ffffcfc1e50>
+
+    def test_popen_explicit_env(pytester: Pytester, monkeypatch: MonkeyPatch) -> None:
+        """Honor an explicit env mapping passed to pytester.popen() (#15471)."""
+        monkeypatch.setenv("PYTEST_POPEN_OUTER", "outer")
+        custom_env = {
+            k: v
+            for k, v in os.environ.items()
+            if k not in ("PYTEST_POPEN_OUTER", "PYTHONPATH")
+        }
+        custom_env["PYTEST_POPEN_EXPLICIT"] = "1"
+        env_snapshot = custom_env.copy()
+    
+        proc = pytester.popen(
+            [
+                sys.executable,
+                "-c",
+                (
+                    "import json, os; "
+                    "print(json.dumps(["
+                    "os.environ.get('PYTEST_POPEN_EXPLICIT'), "
+                    "os.environ.get('PYTEST_POPEN_OUTER'), "
+                    "os.environ.get('PYTHONPATH')"
+                    "]))"
+                ),
+            ],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            env=custom_env,
+        )
+>       stdout, stderr = proc.communicate()
+                         ^^^^^^^^^^^^^^^^^^
+
+/tmp/checkout/testing/test_pytester.py:736: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: None args: ['/usr/local/bin/python', '-c', "import json,...>
+input = None, endtime = None, orig_timeout = None
+
+    def _communicate(self, input, endtime, orig_timeout):
+        if self.stdin and not self._communication_started:
+            # Flush stdio buffer.  This might block, if the user has
+            # been writing to .stdin in an uncontrolled fashion.
+            try:
+>               self.stdin.flush()
+E               ValueError: flush of closed file
+
+/usr/local/lib/python3.12/subprocess.py:2067: ValueError
+_______________________ test_popen_env_none_uses_default _______________________
+
+pytester = <Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/test_popen_env_none_uses_default0')>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ffffcfc4500>
+
+    def test_popen_env_none_uses_default(
+        pytester: Pytester, monkeypatch: MonkeyPatch
+    ) -> None:
+        """env=None falls back to the default os.environ copy with cwd on PYTHONPATH."""
+        monkeypatch.setenv("PYTEST_POPEN_OUTER", "outer")
+        proc = pytester.popen(
+            [
+                sys.executable,
+                "-c",
+                (
+                    "import json, os; "
+                    "print(json.dumps(["
+                    "os.environ.get('PYTEST_POPEN_OUTER'), "
+                    "os.environ.get('PYTHONPATH', '')"
+                    "]))"
+                ),
+            ],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            env=None,
+        )
+>       stdout, stderr = proc.communicate()
+                         ^^^^^^^^^^^^^^^^^^
+
+/tmp/checkout/testing/test_pytester.py:764: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: None args: ['/usr/local/bin/python', '-c', "import json,...>
+input = None, endtime = None, orig_timeout = None
+
+    def _communicate(self, input, endtime, orig_timeout):
+        if self.stdin and not self._communication_started:
+            # Flush stdio buffer.  This might block, if the user has
+            # been writing to .stdin in an uncontrolled fashion.
+            try:
+>               self.stdin.flush()
+E               ValueError: flush of closed file
+
+/usr/local/lib/python3.12/subprocess.py:2067: ValueError
+--------------------- generated xml file: /tmp/results.xml ---------------------
+=========================== short test summary info ============================
+FAILED testing/test_pytester.py::test_popen_explicit_env - ValueError: flush of closed file
+FAILED testing/test_pytester.py::test_popen_env_none_uses_default - ValueError: flush of closed file
+========================= 2 failed, 1 passed in 0.85s ==========================

@@ -1,0 +1,16 @@
+{
+  "project_name": "CI Failure Triage Agent",
+  "track": "Agentic Engineering",
+  "project_description_file": "submission/PROJECT_DESCRIPTION.md",
+  "demo_file": "submission/final/demo/ci-triage-demo.mp4",
+  "demo_duration_seconds": 240,
+  "demo_presentation": "Captioned reconstructed replay from genuine captured command outputs; not a live screen recording.",
+  "repository_url": null,
+  "official_submission_url": null,
+  "submission_id": null,
+  "confirmation_url": null,
+  "status": "PREPARED_NOT_SUBMITTED",
+  "deadline_date": "2026-12-07",
+  "deadline_cutoff_hour": null,
+  "internal_readiness_target": "2026-12-06"
+}

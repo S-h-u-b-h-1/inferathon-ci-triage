@@ -1,0 +1,37 @@
+[
+  {
+    "command": [
+      "<PROJECT>/.venv/bin/python",
+      "-m",
+      "citriage.cli",
+      "benchmark-agent",
+      "--repeats",
+      "21",
+      "--verify",
+      "--approve"
+    ],
+    "exit_code": 0,
+    "server_successes_before": 156,
+    "server_successes_after": 204,
+    "successful_scores": 48,
+    "report": "<PROJECT>/artifacts/agent/20261130T102405-47e431c0/report.json"
+  },
+  {
+    "command": [
+      "<PROJECT>/.venv/bin/python",
+      "-m",
+      "citriage.cli",
+      "compare-sie",
+      "--repeats",
+      "21",
+      "--verify",
+      "--approve-trusted-repos",
+      "--output",
+      "artifacts/stage3/ranking-comparison.json"
+    ],
+    "exit_code": 0,
+    "server_successes_before": 204,
+    "server_successes_after": 294,
+    "successful_scores": 90
+  }
+]

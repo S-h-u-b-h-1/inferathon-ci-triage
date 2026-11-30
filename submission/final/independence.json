@@ -1,0 +1,10 @@
+{
+  "method": "Read-only SHA-256 comparison against tracked Python source/test/fixture files at the exact practice freeze commit. Files smaller than 128 bytes excluded. This does not prove absence of conceptual derivation.",
+  "competition_baseline_commit": "add2510",
+  "import_archive_sha256": "36e3ec74dc3e9b92b79d630383e63ac1804ac3d9efc5ecd109437a687d110e57",
+  "practice_freeze_commit": "fdca68cc3f514a6e2d61fb0d2248a5f96a5ab7b7",
+  "practice_python_files_compared": 28,
+  "competition_python_files_compared": 17,
+  "identical_substantive_files": [],
+  "practice_files_copied_or_modified": false
+}

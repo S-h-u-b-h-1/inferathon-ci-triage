@@ -1,0 +1,19 @@
+{
+  "checkout_sha": "c484767c1180c3394b5f86c74a72a9a672544dc7",
+  "ci_artifact": {
+    "path": "job.log",
+    "sha256": "fb7c67aafa5282bd77739c51710a0dc0645edd74d6de18013af0263d019acb6d"
+  },
+  "ci_time": "2026-11-16T19:18:31Z",
+  "expected_failing_tests": [
+    "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[P-passed--pass]",
+    "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[X-xpassed-@pytest.mark.xfail(strict=False)-pass]",
+    "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[f-failed--assert False]"
+  ],
+  "id": "github-pytest-dev-pytest-43936006727-133540852701",
+  "note": "INCOMPLETE: confirm exact actions/checkout commit and environment before benchmark/replay. Expected selectors are explicit in CI, not predicted.",
+  "origin": "public_ci",
+  "run_head_sha": "58b8dae40e486b3b4c3b826f0ad501d992ab5778",
+  "source_format": "pytest-log",
+  "upstream_run_url": "https://github.com/pytest-dev/pytest/actions/runs/43936006727"
+}

@@ -1,0 +1,24 @@
+CI Triage Agent — pytest-collection
+Outcome: failure_reproduced
+Reason: all_original_selectors_and_exception_classes_matched
+Source: https://github.com/pytest-dev/pytest/actions/runs/45956861452/job/140365429863
+Tested checkout: ed6e72f01a4c5a12f2abbb274204ca60f9531153
+TOOL-001 inspect_evidence — completed (82.0 ms)
+TOOL-002 read_git_diff — completed (21.8 ms)
+TOOL-003 lookup_history — completed (24.8 ms)
+TOOL-004 parse_ci — completed (4.2 ms)
+TOOL-005 read_source — completed (25.1 ms)
+TOOL-006 read_source — completed (24.4 ms)
+TOOL-007 read_source — completed (25.9 ms)
+TOOL-008 rank_candidates — completed (4.0 ms)
+TOOL-009 execute_tests — completed (2175.3 ms)
+1. testing/test_capture.py
+   [CI-b98dde94fb30-001] pytest-log:sha256:b98dde94fb30fdd94524028ebf80610b862e2cd3d2eac2d30c029fa1146735dc#L685
+Code: https://github.com/pytest-dev/pytest/blob/ed6e72f01a4c5a12f2abbb274204ca60f9531153/testing/test_capture.py#L1336
+Code: https://github.com/pytest-dev/pytest/blob/ed6e72f01a4c5a12f2abbb274204ca60f9531153/src/_pytest/capture.py#L1
+Code: https://github.com/pytest-dev/pytest/blob/ed6e72f01a4c5a12f2abbb274204ca60f9531153/testing/acceptance_test.py#L252
+SIE used: False; successful score operations: 0
+Test exit: 2; duration: 1.214 s; matched original failures: 1
+Evidence unchanged: True; Git index unchanged: True
+No patch applied. Root cause remains unverified.
+Audit saved in <PROJECT>/artifacts/agent/20261130T104004-5c20dd99/report.json

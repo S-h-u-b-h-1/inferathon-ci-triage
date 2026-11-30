@@ -1,0 +1,130 @@
+{
+  "author": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/234041561?v=4",
+    "events_url": "https://api.github.com/users/Harp404/events{/privacy}",
+    "followers_url": "https://api.github.com/users/Harp404/followers",
+    "following_url": "https://api.github.com/users/Harp404/following{/other_user}",
+    "gists_url": "https://api.github.com/users/Harp404/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/Harp404",
+    "id": 234041561,
+    "login": "Harp404",
+    "node_id": "U_kgDODfMw2Q",
+    "organizations_url": "https://api.github.com/users/Harp404/orgs",
+    "received_events_url": "https://api.github.com/users/Harp404/received_events",
+    "repos_url": "https://api.github.com/users/Harp404/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/Harp404/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/Harp404/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/Harp404",
+    "user_view_type": "public"
+  },
+  "comments_url": "https://api.github.com/repos/pytest-dev/pytest/commits/c666c83bfdd917d3e1e90753350b707e1bfc0825/comments",
+  "commit": {
+    "author": {
+      "date": "2026-11-29T09:11:19Z",
+      "email": "234041561+Harp404@users.noreply.github.com",
+      "name": "Harpreet Singh"
+    },
+    "comment_count": 0,
+    "committer": {
+      "date": "2026-11-29T09:11:19Z",
+      "email": "noreply@github.com",
+      "name": "GitHub"
+    },
+    "message": "Merge b7cd93c1ab3379a242dcd2a52a840eac5eec90b0 into c9681d290148940d1c21959f40e51b698e92dacb",
+    "tree": {
+      "sha": "0ed7ae4c5a97863e0c405724a7d1884dc0a00bda",
+      "url": "https://api.github.com/repos/pytest-dev/pytest/git/trees/0ed7ae4c5a97863e0c405724a7d1884dc0a00bda"
+    },
+    "url": "https://api.github.com/repos/pytest-dev/pytest/git/commits/c666c83bfdd917d3e1e90753350b707e1bfc0825",
+    "verification": {
+      "payload": "tree 0ed7ae4c5a97863e0c405724a7d1884dc0a00bda\nparent c9681d290148940d1c21959f40e51b698e92dacb\nparent b7cd93c1ab3379a242dcd2a52a840eac5eec90b0\nauthor Harpreet Singh <234041561+Harp404@users.noreply.github.com> 1795943479 +0000\ncommitter GitHub <noreply@github.com> 1795943479 +0000\n\nMerge b7cd93c1ab3379a242dcd2a52a840eac5eec90b0 into c9681d290148940d1c21959f40e51b698e92dacb\n",
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrC+w3CRC1aQ7uu5UhlAAAQkMQAI1ToXvSd6Lhli6pu7VTnUlI\nQ+AvOq/RYzTuUIRlm2mWVdEnm9Lik0O6WVq04Yc1Pnx1FaQ3UaJvnVinSwE04KoD\naS4ZyMmg2sY+4mgDA5SEaV1w6LKqcU9IHgu1diFxq9qOydozfbGmGShrhrsDGV58\nNhCY09suP+w7vDdpyedJRT2GfA0YTGnd2hbVP3q0S4K80IK1jNpd3wdnaYrZPn9e\nHrcPzAb2DNPSAHaBxmRD8sqIGHcH86LboQ5bRhdQIpQC+2zRyMB5C+rzEPBHB28d\nIcF4BX/UDFzbwo+r4BtTp/VjYQDJJKf6Ta5japXvJmhKasXer368GB1hZKbbxeim\nSwDsFctAzk/XheQX1mQOzSDe1EnH3cywBrAWuw1WoGLbhJ3zbAhpj0V3w2f6f7Yr\nnsX25cwe6YAkxkhJxhlavGpj9aBc3HOwQW0Gty4mo4ozTD5mdW429cOTzDg88myl\njVNerXo/rl3QLXNL1eXqgFooUwbwPrBPxv6i9DkURq1PXbYcJJcXr+nK48Kt2HDU\n1vodcRZ4c3YGcuRVWefPjn1gxJO79Ck+zWTLzExj3HNRj4NyKyWnC6qFyAce5zUE\nBzHvoibcAf0N9FDF7/yrgjflKfp/G9d/Aplwwy62/8rLOP/uG87R0wCBWKt+9JAg\ntVIt4lxwtcbUW57M58mV\n=GtgC\n-----END PGP SIGNATURE-----\n",
+      "verified": true,
+      "verified_at": "2026-11-29T09:11:19Z"
+    }
+  },
+  "committer": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+    "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+    "followers_url": "https://api.github.com/users/web-flow/followers",
+    "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+    "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/web-flow",
+    "id": 19864447,
+    "login": "web-flow",
+    "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+    "organizations_url": "https://api.github.com/users/web-flow/orgs",
+    "received_events_url": "https://api.github.com/users/web-flow/received_events",
+    "repos_url": "https://api.github.com/users/web-flow/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/web-flow",
+    "user_view_type": "public"
+  },
+  "files": [
+    {
+      "additions": 1,
+      "blob_url": "https://github.com/pytest-dev/pytest/blob/c666c83bfdd917d3e1e90753350b707e1bfc0825/changelog%2F12731.bugfix.rst",
+      "changes": 1,
+      "contents_url": "https://api.github.com/repos/pytest-dev/pytest/contents/changelog%2F12731.bugfix.rst?ref=c666c83bfdd917d3e1e90753350b707e1bfc0825",
+      "deletions": 0,
+      "filename": "changelog/12731.bugfix.rst",
+      "patch": "@@ -0,0 +1 @@\n+:meth:`pytest.Pytester.runpytest` now gives each test using :fixture:`pytester` its own ``--basetemp`` instead of one shared by all of them. The shared directory was wiped by every inner session, so inner runs of different tests reused the same :fixture:`tmp_path` directories and a later test deleted the inner :fixture:`tmp_path` a failing earlier test had left behind. This applies to ``--runpytest=subprocess`` too.",
+      "raw_url": "https://github.com/pytest-dev/pytest/raw/c666c83bfdd917d3e1e90753350b707e1bfc0825/changelog%2F12731.bugfix.rst",
+      "sha": "2bedc6fba0170c5b832d2db93213f3f18821927a",
+      "status": "added"
+    },
+    {
+      "additions": 6,
+      "blob_url": "https://github.com/pytest-dev/pytest/blob/c666c83bfdd917d3e1e90753350b707e1bfc0825/src%2F_pytest%2Fpytester.py",
+      "changes": 9,
+      "contents_url": "https://api.github.com/repos/pytest-dev/pytest/contents/src%2F_pytest%2Fpytester.py?ref=c666c83bfdd917d3e1e90753350b707e1bfc0825",
+      "deletions": 3,
+      "filename": "src/_pytest/pytester.py",
+      "patch": "@@ -1238,9 +1238,12 @@ def _ensure_basetemp(\n             if str(x).startswith(\"--basetemp\"):\n                 break\n         else:\n-            new_args.append(\n-                \"--basetemp={}\".format(self.path.parent.joinpath(\"basetemp\"))\n-            )\n+            # Use a basetemp private to this Pytester instance. A basetemp\n+            # shared by all pytester tests is wiped when each inner session\n+            # starts, so inner runs of different tests would reuse the same\n+            # numbered tmp_path directories and delete the ones an earlier\n+            # (possibly failing) test left behind (#12731).\n+            new_args.append(\"--basetemp={}\".format(self._test_tmproot / \"basetemp\"))\n         return new_args\n \n     def parseconfig(self, *args: str | os.PathLike[str]) -> Config:",
+      "raw_url": "https://github.com/pytest-dev/pytest/raw/c666c83bfdd917d3e1e90753350b707e1bfc0825/src%2F_pytest%2Fpytester.py",
+      "sha": "39cd7928efde966b09fc9ca4a2fc2f2fd8718f26",
+      "status": "modified"
+    },
+    {
+      "additions": 43,
+      "blob_url": "https://github.com/pytest-dev/pytest/blob/c666c83bfdd917d3e1e90753350b707e1bfc0825/testing%2Ftest_pytester.py",
+      "changes": 43,
+      "contents_url": "https://api.github.com/repos/pytest-dev/pytest/contents/testing%2Ftest_pytester.py?ref=c666c83bfdd917d3e1e90753350b707e1bfc0825",
+      "deletions": 0,
+      "filename": "testing/test_pytester.py",
+      "patch": "@@ -894,3 +894,46 @@ class MyPlugin:\n \n     with pytest.raises(ValueError, match=\"plugins as objects is not supported\"):\n         pytester.runpytest_subprocess()\n+\n+\n+@pytest.mark.parametrize(\"method\", [\"inprocess\", \"subprocess\"])\n+def test_runpytest_keeps_inner_tmp_path_of_earlier_tests(\n+    pytester: Pytester, method: str\n+) -> None:\n+    \"\"\"A later pytester test must not delete an earlier one's inner tmp_path (#12731).\n+\n+    With a --basetemp shared by all pytester tests, each inner session wiped it\n+    at startup, so files a failing inner test left in tmp_path were lost as soon\n+    as the next pytester test called runpytest().\n+    \"\"\"\n+    pytester.makepyfile(\n+        \"\"\"\n+        import pathlib\n+\n+        FAILING = '''\n+        import pathlib\n+\n+        def test_inner(tmp_path):\n+            artifact = tmp_path / \"artifact.txt\"\n+            artifact.write_text(\"keep me\")\n+            pathlib.Path(\"artifact_path.txt\").write_text(str(artifact))\n+            assert False\n+        '''\n+\n+        ARTIFACTS = []\n+\n+        def test_1_failing_inner_test_leaves_artifact(pytester):\n+            pytester.makepyfile(test_inner=FAILING)\n+            pytester.runpytest().assert_outcomes(failed=1)\n+            ARTIFACTS.append((pytester.path / \"artifact_path.txt\").read_text())\n+\n+        def test_2_another_pytester_test_runs(pytester):\n+            pytester.makepyfile(test_inner=\"def test_inner(tmp_path): pass\")\n+            pytester.runpytest().assert_outcomes(passed=1)\n+\n+        def test_3_artifact_still_exists():\n+            assert pathlib.Path(ARTIFACTS[0]).read_text() == \"keep me\"\n+        \"\"\"\n+    )\n+    result = pytester.runpytest(\"-p\", \"pytester\", f\"--runpytest={method}\")\n+    result.assert_outcomes(passed=3)",
+      "raw_url": "https://github.com/pytest-dev/pytest/raw/c666c83bfdd917d3e1e90753350b707e1bfc0825/testing%2Ftest_pytester.py",
+      "sha": "5839770c373d5eebefc68ad80c0b767db5f30ddd",
+      "status": "modified"
+    }
+  ],
+  "html_url": "https://github.com/pytest-dev/pytest/commit/c666c83bfdd917d3e1e90753350b707e1bfc0825",
+  "node_id": "C_kwDOAjwLddoAKGM2NjZjODNiZmRkOTE3ZDNlMWU5MDc1MzM1MGI3MDdlMWJmYzA4MjU",
+  "parents": [
+    {
+      "html_url": "https://github.com/pytest-dev/pytest/commit/c9681d290148940d1c21959f40e51b698e92dacb",
+      "sha": "c9681d290148940d1c21959f40e51b698e92dacb",
+      "url": "https://api.github.com/repos/pytest-dev/pytest/commits/c9681d290148940d1c21959f40e51b698e92dacb"
+    },
+    {
+      "html_url": "https://github.com/pytest-dev/pytest/commit/b7cd93c1ab3379a242dcd2a52a840eac5eec90b0",
+      "sha": "b7cd93c1ab3379a242dcd2a52a840eac5eec90b0",
+      "url": "https://api.github.com/repos/pytest-dev/pytest/commits/b7cd93c1ab3379a242dcd2a52a840eac5eec90b0"
+    }
+  ],
+  "sha": "c666c83bfdd917d3e1e90753350b707e1bfc0825",
+  "stats": {
+    "additions": 50,
+    "deletions": 3,
+    "total": 53
+  },
+  "url": "https://api.github.com/repos/pytest-dev/pytest/commits/c666c83bfdd917d3e1e90753350b707e1bfc0825"
+}

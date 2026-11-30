@@ -1,0 +1,16 @@
+{
+  "measurement": "3-case controlled saved-evidence replay, current CI selectors already explicitly identify test; NOT independent predictive accuracy",
+  "repeats": 51,
+  "median_ms": 1.349,
+  "p95_ms": 1.788,
+  "controlled_reproductions": "3/3",
+  "controlled_replay_top1": "3/3",
+  "controlled_replay_top3": "3/3",
+  "safety_blocks": "1/1",
+  "automated_tests": "32/32",
+  "real_ci_cases": "0/3",
+  "live_sie_requests": 0,
+  "github_capture_network_verified": false,
+  "tested_python": "3.13.5",
+  "notes": "Scores are for triage of CI failures already named by pytest. They do not validate predictions on unseen changes."
+}

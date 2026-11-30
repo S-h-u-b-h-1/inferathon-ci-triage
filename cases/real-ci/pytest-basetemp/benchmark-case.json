@@ -1,0 +1,18 @@
+{
+  "checkout_sha": "c666c83bfdd917d3e1e90753350b707e1bfc0825",
+  "ci_artifact": {
+    "path": "job.log",
+    "sha256": "bdc27e3609e741acfea03552bf7253d15f8c03c2ca5dbb655d5e1a8787b96215"
+  },
+  "ci_time": "2026-11-29T09:21:18Z",
+  "expected_failing_tests": [
+    "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+    "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]"
+  ],
+  "id": "github-pytest-dev-pytest-46246153648-141293748803",
+  "note": "INCOMPLETE: confirm exact actions/checkout commit and environment before benchmark/replay. Expected selectors are explicit in CI, not predicted.",
+  "origin": "public_ci",
+  "run_head_sha": "b7cd93c1ab3379a242dcd2a52a840eac5eec90b0",
+  "source_format": "pytest-log",
+  "upstream_run_url": "https://github.com/pytest-dev/pytest/actions/runs/46246153648"
+}

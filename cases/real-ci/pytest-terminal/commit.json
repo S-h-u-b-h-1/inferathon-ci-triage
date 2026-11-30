@@ -1,0 +1,142 @@
+{
+  "author": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/271575338?v=4",
+    "events_url": "https://api.github.com/users/rokkalababu-dotcom/events{/privacy}",
+    "followers_url": "https://api.github.com/users/rokkalababu-dotcom/followers",
+    "following_url": "https://api.github.com/users/rokkalababu-dotcom/following{/other_user}",
+    "gists_url": "https://api.github.com/users/rokkalababu-dotcom/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/rokkalababu-dotcom",
+    "id": 271575338,
+    "login": "rokkalababu-dotcom",
+    "node_id": "U_kgDOEC_pKg",
+    "organizations_url": "https://api.github.com/users/rokkalababu-dotcom/orgs",
+    "received_events_url": "https://api.github.com/users/rokkalababu-dotcom/received_events",
+    "repos_url": "https://api.github.com/users/rokkalababu-dotcom/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/rokkalababu-dotcom/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/rokkalababu-dotcom/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/rokkalababu-dotcom",
+    "user_view_type": "public"
+  },
+  "comments_url": "https://api.github.com/repos/pytest-dev/pytest/commits/c484767c1180c3394b5f86c74a72a9a672544dc7/comments",
+  "commit": {
+    "author": {
+      "date": "2026-11-16T19:07:23Z",
+      "email": "rokkala.babu@iitgn.ac.in",
+      "name": "Mithesh"
+    },
+    "comment_count": 0,
+    "committer": {
+      "date": "2026-11-16T19:07:23Z",
+      "email": "noreply@github.com",
+      "name": "GitHub"
+    },
+    "message": "Merge 58b8dae40e486b3b4c3b826f0ad501d992ab5778 into 50234b4e670064c42a4c29cb6258115a2079ba4c",
+    "tree": {
+      "sha": "93f6bff8466fd90ecb0ca1de9ae20338883c1fd9",
+      "url": "https://api.github.com/repos/pytest-dev/pytest/git/trees/93f6bff8466fd90ecb0ca1de9ae20338883c1fd9"
+    },
+    "url": "https://api.github.com/repos/pytest-dev/pytest/git/commits/c484767c1180c3394b5f86c74a72a9a672544dc7",
+    "verification": {
+      "payload": "tree 93f6bff8466fd90ecb0ca1de9ae20338883c1fd9\nparent 50234b4e670064c42a4c29cb6258115a2079ba4c\nparent 58b8dae40e486b3b4c3b826f0ad501d992ab5778\nauthor Mithesh <rokkala.babu@iitgn.ac.in> 1794856043 +0530\ncommitter GitHub <noreply@github.com> 1794856043 +0530\n\nMerge 58b8dae40e486b3b4c3b826f0ad501d992ab5778 into 50234b4e670064c42a4c29cb6258115a2079ba4c\n",
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJq+1RrCRC1aQ7uu5UhlAAATogQACWTKxXLyvL7nyGe8Cleacun\nhpXuK3yA2HAPhM8QkJBeJJI4on5f9VwKSL4a3NW2bdLUIjalx1YpgTcGY4CPFzsT\nwc9eJIpdj0bfWAHCeOkWMH8SbjL32C1W3NcbCx5QsB6mxPVqMFt3EAULoo7jk5IP\nFwZ0k44xkuJe7S9P29W9wJ5yyPNcAxHAngyLCXwVwMNGIIe1y0h+yz1NdFOjkAvC\nxVR68qL8AOizzf51ZJL3kIX0VExgpxRwk0YmIbVm+3BW/9IlxUUr6gd/7avbgEVM\nDj+mQzSkJ5y1ms7PNZk2/RqJUEsLqx33TLdZeGdEICjvM6S641W3INpXhxiSTGlW\nXtGq53Ms9C2ymbPpT7LNSRqCbT7QSWhMC78TW7EYXHjeBegh0TQ7EDiaHS1pu1be\nZhK87l8Ig8Ym3XaskXDgXnwn+zkIeDEfIHeNJ6mvn/s72hgykTeLENTb59AxkkiK\ntOi41a50KQiJIArJzOPz+7D+oWwarHd3UFaUrwS/OsStk5BaEuu0b3DziNuWmfQc\negOGYytPAnr2uyovV2BO8glu0uwzl3uYDdIt32IhzSGHoFuvEvhHWS1Kk7/PknzK\nUZ4VTJvCblALxjq+HW3GJo1jsQqR1dkcFrO7AUJlIzWvOaz6bXcZuPcN4ShpDN54\ntRqDJHj4vRFmsyLfuE7O\n=6Mq+\n-----END PGP SIGNATURE-----\n",
+      "verified": true,
+      "verified_at": "2026-11-16T19:07:24Z"
+    }
+  },
+  "committer": {
+    "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+    "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+    "followers_url": "https://api.github.com/users/web-flow/followers",
+    "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+    "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+    "gravatar_id": "",
+    "html_url": "https://github.com/web-flow",
+    "id": 19864447,
+    "login": "web-flow",
+    "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+    "organizations_url": "https://api.github.com/users/web-flow/orgs",
+    "received_events_url": "https://api.github.com/users/web-flow/received_events",
+    "repos_url": "https://api.github.com/users/web-flow/repos",
+    "site_admin": false,
+    "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+    "type": "User",
+    "url": "https://api.github.com/users/web-flow",
+    "user_view_type": "public"
+  },
+  "files": [
+    {
+      "additions": 1,
+      "blob_url": "https://github.com/pytest-dev/pytest/blob/c484767c1180c3394b5f86c74a72a9a672544dc7/AUTHORS",
+      "changes": 1,
+      "contents_url": "https://api.github.com/repos/pytest-dev/pytest/contents/AUTHORS?ref=c484767c1180c3394b5f86c74a72a9a672544dc7",
+      "deletions": 0,
+      "filename": "AUTHORS",
+      "patch": "@@ -434,6 +434,7 @@ Roberto Polli\n Roland Puntaier\n Romain Dorgueil\n Roman Bolshakov\n+rokkalababu-dotcom\n Ronny Pfannschmidt\n Roqia Salah\n Ross Lawley",
+      "raw_url": "https://github.com/pytest-dev/pytest/raw/c484767c1180c3394b5f86c74a72a9a672544dc7/AUTHORS",
+      "sha": "526c8a65be34c4f3362026c99c345eeb735a2488",
+      "status": "modified"
+    },
+    {
+      "additions": 1,
+      "blob_url": "https://github.com/pytest-dev/pytest/blob/c484767c1180c3394b5f86c74a72a9a672544dc7/changelog%2F15406.improvement.rst",
+      "changes": 1,
+      "contents_url": "https://api.github.com/repos/pytest-dev/pytest/contents/changelog%2F15406.improvement.rst?ref=c484767c1180c3394b5f86c74a72a9a672544dc7",
+      "deletions": 0,
+      "filename": "changelog/15406.improvement.rst",
+      "patch": "@@ -0,0 +1 @@\n+Avoid quadratic report scanning when displaying captured teardown output in passed, xpassed, and failed test summaries.",
+      "raw_url": "https://github.com/pytest-dev/pytest/raw/c484767c1180c3394b5f86c74a72a9a672544dc7/changelog%2F15406.improvement.rst",
+      "sha": "40e06553dca71fe832006cabb5e6dd8d5d742629",
+      "status": "added"
+    },
+    {
+      "additions": 16,
+      "blob_url": "https://github.com/pytest-dev/pytest/blob/c484767c1180c3394b5f86c74a72a9a672544dc7/src%2F_pytest%2Fterminal.py",
+      "changes": 29,
+      "contents_url": "https://api.github.com/repos/pytest-dev/pytest/contents/src%2F_pytest%2Fterminal.py?ref=c484767c1180c3394b5f86c74a72a9a672544dc7",
+      "deletions": 13,
+      "filename": "src/_pytest/terminal.py",
+      "patch": "@@ -1186,23 +1186,25 @@ def summary_passes_combined(\n                 if not reports:\n                     return\n                 self.write_sep(\"=\", sep_title)\n+                teardown_reports = self._get_teardown_reports()\n                 for rep in reports:\n                     if rep.sections:\n                         msg = self._getfailureheadline(rep)\n                         self.write_sep(\"_\", msg, green=True, bold=True)\n                         self._outrep_summary(rep)\n-                    self._handle_teardown_sections(rep.id)\n-\n-    def _get_teardown_reports(self, node_id: NodeId) -> list[TestReport]:\n-        reports = self.getreports(\"\")\n-        return [\n-            report\n-            for report in reports\n-            if report.when == \"teardown\" and report.id == node_id\n-        ]\n-\n-    def _handle_teardown_sections(self, node_id: NodeId) -> None:\n-        for report in self._get_teardown_reports(node_id):\n+                    self._handle_teardown_sections(rep.id, teardown_reports)\n+\n+    def _get_teardown_reports(self) -> dict[NodeId, list[TestReport]]:\n+        reports: dict[NodeId, list[TestReport]] = {}\n+        for report in self.getreports(\"\"):\n+            if report.when == \"teardown\":\n+                reports.setdefault(report.id, []).append(report)\n+        return reports\n+\n+    def _handle_teardown_sections(\n+        self, node_id: NodeId, reports: Mapping[NodeId, list[TestReport]]\n+    ) -> None:\n+        for report in reports.get(node_id, ()):\n             self.print_teardown_sections(report)\n \n     def print_teardown_sections(self, rep: TestReport) -> None:\n@@ -1247,11 +1249,12 @@ def summary_failures_combined(\n                         self._outrep_summary(rep)\n                         self.write_line(line)\n                 else:\n+                    teardown_reports = self._get_teardown_reports()\n                     for rep in reports:\n                         msg = self._getfailureheadline(rep)\n                         self.write_sep(\"_\", msg, red=True, bold=True)\n                         self._outrep_summary(rep)\n-                        self._handle_teardown_sections(rep.id)\n+                        self._handle_teardown_sections(rep.id, teardown_reports)\n \n     def summary_errors(self) -> None:\n         if self.config.option.tbstyle != \"no\":",
+      "raw_url": "https://github.com/pytest-dev/pytest/raw/c484767c1180c3394b5f86c74a72a9a672544dc7/src%2F_pytest%2Fterminal.py",
+      "sha": "89648f854ba626b383f74fc650f9e4fbac20995f",
+      "status": "modified"
+    },
+    {
+      "additions": 58,
+      "blob_url": "https://github.com/pytest-dev/pytest/blob/c484767c1180c3394b5f86c74a72a9a672544dc7/testing%2Ftest_terminal.py",
+      "changes": 58,
+      "contents_url": "https://api.github.com/repos/pytest-dev/pytest/contents/testing%2Ftest_terminal.py?ref=c484767c1180c3394b5f86c74a72a9a672544dc7",
+      "deletions": 0,
+      "filename": "testing/test_terminal.py",
+      "patch": "@@ -1469,6 +1469,64 @@ def test_pass_no_output():\n     )\n \n \n+@pytest.mark.parametrize(\n+    (\"report_chars\", \"outcome\", \"mark\", \"statement\"),\n+    [\n+        (\"P\", \"passed\", \"\", \"pass\"),\n+        (\"X\", \"xpassed\", \"@pytest.mark.xfail(strict=False)\", \"pass\"),\n+        (\"f\", \"failed\", \"\", \"assert False\"),\n+    ],\n+)\n+def test_teardown_output_summary_scans_reports_linearly(\n+    pytester: Pytester, report_chars: str, outcome: str, mark: str, statement: str\n+) -> None:\n+    pytester.makeconftest(\n+        \"\"\"\n+        from pathlib import Path\n+        import pytest\n+\n+        class CountingReports(list):\n+            visits = 0\n+\n+            def __iter__(self):\n+                for report in super().__iter__():\n+                    self.visits += 1\n+                    yield report\n+\n+        @pytest.hookimpl(wrapper=True, tryfirst=True)\n+        def pytest_terminal_summary(terminalreporter):\n+            reports = CountingReports(terminalreporter.stats.get(\"\", ()))\n+            terminalreporter.stats[\"\"] = reports\n+            yield\n+            Path(\"report-visits.txt\").write_text(f\"{reports.visits} {len(reports)}\")\n+        \"\"\"\n+    )\n+    pytester.makepyfile(\n+        f\"\"\"\n+        import pytest\n+\n+        @pytest.fixture(autouse=True)\n+        def teardown_output(request):\n+            yield\n+            print(f\"teardown-{{request.node.callspec.params['number']}}\")\n+\n+        @pytest.mark.parametrize(\"number\", range(30))\n+        {mark}\n+        def test_case(number):\n+            {statement}\n+        \"\"\"\n+    )\n+    result = pytester.runpytest(f\"-r{report_chars}\")\n+    result.assert_outcomes(**{outcome: 30})\n+    lines = result.stdout.lines\n+    for number in range(30):\n+        assert lines.count(f\"teardown-{number}\") == 1\n+    visits, count = map(int, (pytester.path / \"report-visits.txt\").read_text().split())\n+    # Count work instead of timing it: each report should be visited a bounded\n+    # number of times, rather than once for every test whose output is shown.\n+    assert visits <= 10 * count\n+\n+\n def test_color_yes(pytester: Pytester, color_mapping) -> None:\n     p1 = pytester.makepyfile(\n         \"\"\"",
+      "raw_url": "https://github.com/pytest-dev/pytest/raw/c484767c1180c3394b5f86c74a72a9a672544dc7/testing%2Ftest_terminal.py",
+      "sha": "c9dacf006aecffce771dc9e9149fe74598c66bb9",
+      "status": "modified"
+    }
+  ],
+  "html_url": "https://github.com/pytest-dev/pytest/commit/c484767c1180c3394b5f86c74a72a9a672544dc7",
+  "node_id": "C_kwDOAjwLddoAKGM0ODQ3NjdjMTE4MGMzMzk0YjVmODZjNzRhNzJhOWE2NzI1NDRkYzc",
+  "parents": [
+    {
+      "html_url": "https://github.com/pytest-dev/pytest/commit/50234b4e670064c42a4c29cb6258115a2079ba4c",
+      "sha": "50234b4e670064c42a4c29cb6258115a2079ba4c",
+      "url": "https://api.github.com/repos/pytest-dev/pytest/commits/50234b4e670064c42a4c29cb6258115a2079ba4c"
+    },
+    {
+      "html_url": "https://github.com/pytest-dev/pytest/commit/58b8dae40e486b3b4c3b826f0ad501d992ab5778",
+      "sha": "58b8dae40e486b3b4c3b826f0ad501d992ab5778",
+      "url": "https://api.github.com/repos/pytest-dev/pytest/commits/58b8dae40e486b3b4c3b826f0ad501d992ab5778"
+    }
+  ],
+  "sha": "c484767c1180c3394b5f86c74a72a9a672544dc7",
+  "stats": {
+    "additions": 76,
+    "deletions": 13,
+    "total": 89
+  },
+  "url": "https://api.github.com/repos/pytest-dev/pytest/commits/c484767c1180c3394b5f86c74a72a9a672544dc7"
+}

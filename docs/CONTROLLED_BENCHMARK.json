@@ -1,0 +1,111 @@
+{
+  "abstentions": 0,
+  "case_count": 3,
+  "cases": [
+    {
+      "abstained": false,
+      "candidate_evidence": {
+        "current_ci_failing_selectors": 1,
+        "historically_supported_selectors": [
+          "tests/test_rules.py::test_shipping"
+        ],
+        "historically_supported_tests": 1
+      },
+      "checkout_sha": null,
+      "chronology_checked": false,
+      "ci_artifact_sha256": "7a12d5aa900ef62b0066d8d9c7b6c492104b503a5561fd18928a2f673093abef",
+      "elapsed_ms": 0.127,
+      "expected_failing_tests": [
+        "tests/test_rules.py::test_shipping"
+      ],
+      "id": "owned-shipping",
+      "origin": "controlled",
+      "predicted_tests": [
+        "tests/test_rules.py::test_shipping"
+      ],
+      "sie": {
+        "reason": "fixture mode",
+        "used": false
+      },
+      "sie_model_called": false,
+      "top1_hit": true,
+      "top3_hit": true
+    },
+    {
+      "abstained": false,
+      "candidate_evidence": {
+        "current_ci_failing_selectors": 1,
+        "historically_supported_selectors": [
+          "tests/test_rules.py::test_surcharge",
+          "tests/test_rules.py::test_pickup",
+          "tests/test_rules.py::test_shipping"
+        ],
+        "historically_supported_tests": 3
+      },
+      "checkout_sha": null,
+      "chronology_checked": false,
+      "ci_artifact_sha256": "cc1322277a5928431392007adde7668b659e6b57ce90354a2159c49a03d72f2c",
+      "elapsed_ms": 0.13,
+      "expected_failing_tests": [
+        "tests/test_rules.py::test_surcharge"
+      ],
+      "id": "owned-surcharge",
+      "origin": "controlled",
+      "predicted_tests": [
+        "tests/test_rules.py::test_surcharge",
+        "tests/test_rules.py::test_pickup",
+        "tests/test_rules.py::test_shipping"
+      ],
+      "sie": {
+        "reason": "fixture mode",
+        "used": false
+      },
+      "sie_model_called": false,
+      "top1_hit": true,
+      "top3_hit": true
+    },
+    {
+      "abstained": false,
+      "candidate_evidence": {
+        "current_ci_failing_selectors": 1,
+        "historically_supported_selectors": [
+          "tests/test_rules.py::test_pickup"
+        ],
+        "historically_supported_tests": 1
+      },
+      "checkout_sha": null,
+      "chronology_checked": false,
+      "ci_artifact_sha256": "1ad47b7dcaffdc798e96cc25d277a8e08d189c64eb748e875a5a2e6b6e647298",
+      "elapsed_ms": 0.11,
+      "expected_failing_tests": [
+        "tests/test_rules.py::test_pickup"
+      ],
+      "id": "owned-pickup",
+      "origin": "controlled",
+      "predicted_tests": [
+        "tests/test_rules.py::test_pickup"
+      ],
+      "sie": {
+        "reason": "fixture mode",
+        "used": false
+      },
+      "sie_model_called": false,
+      "top1_hit": true,
+      "top3_hit": true
+    }
+  ],
+  "caveat": "Replay of saved evidence; does not execute tests or independently authenticate upstream CI URLs.",
+  "median_ms": 0.127,
+  "mode": "fixture",
+  "origin_counts": {
+    "controlled": 3,
+    "private_ci": 0,
+    "public_ci": 0
+  },
+  "p95_ms": 0.13,
+  "regression_cases": 3,
+  "schema_version": "1",
+  "sie_calls": 0,
+  "top1_hits": 3,
+  "top3_hits": 3
+}

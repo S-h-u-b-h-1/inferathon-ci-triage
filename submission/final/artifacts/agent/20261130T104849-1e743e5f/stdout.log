@@ -1,0 +1,1146 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-10.0.0.dev37+gc484767c1, pluggy-1.7.0
+rootdir: /tmp/checkout
+configfile: pyproject.toml
+collected 3 items
+
+testing/test_terminal.py FFF                                             [100%]
+
+=================================== FAILURES ===================================
+_____ test_teardown_output_summary_scans_reports_linearly[P-passed--pass] ______
+
+pytester = <Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/test_teardown_output_summary_scans_reports_linearly0')>
+report_chars = 'P', outcome = 'passed', mark = '', statement = 'pass'
+
+    @pytest.mark.parametrize(
+        ("report_chars", "outcome", "mark", "statement"),
+        [
+            ("P", "passed", "", "pass"),
+            ("X", "xpassed", "@pytest.mark.xfail(strict=False)", "pass"),
+            ("f", "failed", "", "assert False"),
+        ],
+    )
+    def test_teardown_output_summary_scans_reports_linearly(
+        pytester: Pytester, report_chars: str, outcome: str, mark: str, statement: str
+    ) -> None:
+        pytester.makeconftest(
+            """
+            from pathlib import Path
+            import pytest
+    
+            class CountingReports(list):
+                visits = 0
+    
+                def __iter__(self):
+                    for report in super().__iter__():
+                        self.visits += 1
+                        yield report
+    
+            @pytest.hookimpl(wrapper=True, tryfirst=True)
+            def pytest_terminal_summary(terminalreporter):
+                reports = CountingReports(terminalreporter.stats.get("", ()))
+                terminalreporter.stats[""] = reports
+                yield
+                Path("report-visits.txt").write_text(f"{reports.visits} {len(reports)}")
+            """
+        )
+        pytester.makepyfile(
+            f"""
+            import pytest
+    
+            @pytest.fixture(autouse=True)
+            def teardown_output(request):
+                yield
+                print(f"teardown-{{request.node.callspec.params['number']}}")
+    
+            @pytest.mark.parametrize("number", range(30))
+            {mark}
+            def test_case(number):
+                {statement}
+            """
+        )
+        result = pytester.runpytest(f"-r{report_chars}")
+>       result.assert_outcomes(**{outcome: 30})
+
+/tmp/checkout/testing/test_terminal.py:1520: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/site-packages/_pytest/pytester.py:570: in parseoutcomes
+    return self.parse_summary_nouns(self.outlines)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class '_pytest.pytester.RunResult'>
+lines = ['============================= test session starts ==============================', 'platform linux -- Python 3.12.16...ly0', 'collected 30 items', '', 'test_teardown_output_summary_scans_reports_linearly.py ................. [ 56%]', ...]
+
+    @classmethod
+    def parse_summary_nouns(cls, lines) -> dict[str, int]:
+        """Extract the nouns from a pytest terminal summary line.
+    
+        It always returns the plural noun for consistency::
+    
+            ======= 1 failed, 1 passed, 1 warning, 1 error in 0.13s ====
+    
+        Will return ``{"failed": 1, "passed": 1, "warnings": 1, "errors": 1}``.
+        """
+        for line in reversed(lines):
+            if rex_session_duration.search(line):
+                outcomes = rex_outcome.findall(line)
+                ret = {noun: int(count) for (count, noun) in outcomes}
+                break
+        else:
+>           raise ValueError(
+                "Pytest terminal summary report not found. "
+                "Plugins that modify pytest's terminal output can break outcome "
+                "parsing. Disable the plugin for the test run, for example with "
+                "`-p no:<plugin>`, or disable plugin autoloading with "
+                "`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`."
+            )
+E           ValueError: Pytest terminal summary report not found. Plugins that modify pytest's terminal output can break outcome parsing. Disable the plugin for the test run, for example with `-p no:<plugin>`, or disable plugin autoloading with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`.
+
+/usr/local/lib/python3.12/site-packages/_pytest/pytester.py:588: ValueError
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-10.0.0.dev37+gc484767c1, pluggy-1.7.0
+rootdir: /tmp/pytest-of-nobody/pytest-0/test_teardown_output_summary_scans_reports_linearly0
+collected 30 items
+
+test_teardown_output_summary_scans_reports_linearly.py ................. [ 56%]
+.............                                                            [100%]
+
+==================================== PASSES ====================================
+--------------------------- Captured stdout teardown ---------------------------
+teardown-0
+--------------------------- Captured stdout teardown ---------------------------
+teardown-1
+--------------------------- Captured stdout teardown ---------------------------
+teardown-2
+--------------------------- Captured stdout teardown ---------------------------
+teardown-3
+--------------------------- Captured stdout teardown ---------------------------
+teardown-4
+--------------------------- Captured stdout teardown ---------------------------
+teardown-5
+--------------------------- Captured stdout teardown ---------------------------
+teardown-6
+--------------------------- Captured stdout teardown ---------------------------
+teardown-7
+--------------------------- Captured stdout teardown ---------------------------
+teardown-8
+--------------------------- Captured stdout teardown ---------------------------
+teardown-9
+--------------------------- Captured stdout teardown ---------------------------
+teardown-10
+--------------------------- Captured stdout teardown ---------------------------
+teardown-11
+--------------------------- Captured stdout teardown ---------------------------
+teardown-12
+--------------------------- Captured stdout teardown ---------------------------
+teardown-13
+--------------------------- Captured stdout teardown ---------------------------
+teardown-14
+--------------------------- Captured stdout teardown ---------------------------
+teardown-15
+--------------------------- Captured stdout teardown ---------------------------
+teardown-16
+--------------------------- Captured stdout teardown ---------------------------
+teardown-17
+--------------------------- Captured stdout teardown ---------------------------
+teardown-18
+--------------------------- Captured stdout teardown ---------------------------
+teardown-19
+--------------------------- Captured stdout teardown ---------------------------
+teardown-20
+--------------------------- Captured stdout teardown ---------------------------
+teardown-21
+--------------------------- Captured stdout teardown ---------------------------
+teardown-22
+--------------------------- Captured stdout teardown ---------------------------
+teardown-23
+--------------------------- Captured stdout teardown ---------------------------
+teardown-24
+--------------------------- Captured stdout teardown ---------------------------
+teardown-25
+--------------------------- Captured stdout teardown ---------------------------
+teardown-26
+--------------------------- Captured stdout teardown ---------------------------
+teardown-27
+--------------------------- Captured stdout teardown ---------------------------
+teardown-28
+--------------------------- Captured stdout teardown ---------------------------
+teardown-29
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/_pytest/pytester.py", line 1193, in runpytest_inprocess
+    reprec = self.inline_run(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/_pytest/pytester.py", line 1158, in inline_run
+    ret = main([str(x) for x in args], plugins=plugins)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py", line 231, in main
+    return _main(args=args, plugins=plugins, prog="pytest.main()")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py", line 262, in _main
+    ret: ExitCode | int = config.hook.pytest_cmdline_main(config=config)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_caller.py", line 197, in __call__
+    return self._hookexec(
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 183, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 195, in _multicall
+    raise exception
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 147, in _multicall
+    res = hook_impl.function(*args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/_pytest/main.py", line 380, in pytest_cmdline_main
+    return wrap_session(config, _main)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/_pytest/main.py", line 368, in wrap_session
+    config.hook.pytest_sessionfinish(
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_caller.py", line 197, in __call__
+    return self._hookexec(
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 183, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 598, in traced_hookexec
+    return outcome.get_result()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_result.py", line 103, in get_result
+    raise exc.with_traceback(tb)
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_result.py", line 62, in from_call
+    result = func()
+             ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 595, in <lambda>
+    lambda: oldcall(hook_name, hook_impls, caller_kwargs, firstresult)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 195, in _multicall
+    raise exception
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 167, in _multicall
+    teardown.throw(exception)
+  File "/usr/local/lib/python3.12/site-packages/_pytest/logging.py", line 901, in pytest_sessionfinish
+    return (yield)
+            ^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 180, in _multicall
+    teardown.send(result)
+  File "/usr/local/lib/python3.12/site-packages/_pytest/terminal.py", line 1006, in pytest_sessionfinish
+    self.config.hook.pytest_terminal_summary(
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_caller.py", line 197, in __call__
+    return self._hookexec(
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 183, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 598, in traced_hookexec
+    return outcome.get_result()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_result.py", line 103, in get_result
+    raise exc.with_traceback(tb)
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_result.py", line 62, in from_call
+    result = func()
+             ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 595, in <lambda>
+    lambda: oldcall(hook_name, hook_impls, caller_kwargs, firstresult)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 195, in _multicall
+    raise exception
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 180, in _multicall
+    teardown.send(result)
+  File "/tmp/pytest-of-nobody/pytest-0/test_teardown_output_summary_scans_reports_linearly0/conftest.py", line 17, in pytest_terminal_summary
+    Path("report-visits.txt").write_text(f"{reports.visits} {len(reports)}")
+  File "/usr/local/lib/python3.12/pathlib.py", line 1046, in write_text
+    encoding = io.text_encoding(encoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+EncodingWarning: 'encoding' argument not specified
+_ test_teardown_output_summary_scans_reports_linearly[X-xpassed-@pytest.mark.xfail(strict=False)-pass] _
+
+pytester = <Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/test_teardown_output_summary_scans_reports_linearly1')>
+report_chars = 'X', outcome = 'xpassed'
+mark = '@pytest.mark.xfail(strict=False)', statement = 'pass'
+
+    @pytest.mark.parametrize(
+        ("report_chars", "outcome", "mark", "statement"),
+        [
+            ("P", "passed", "", "pass"),
+            ("X", "xpassed", "@pytest.mark.xfail(strict=False)", "pass"),
+            ("f", "failed", "", "assert False"),
+        ],
+    )
+    def test_teardown_output_summary_scans_reports_linearly(
+        pytester: Pytester, report_chars: str, outcome: str, mark: str, statement: str
+    ) -> None:
+        pytester.makeconftest(
+            """
+            from pathlib import Path
+            import pytest
+    
+            class CountingReports(list):
+                visits = 0
+    
+                def __iter__(self):
+                    for report in super().__iter__():
+                        self.visits += 1
+                        yield report
+    
+            @pytest.hookimpl(wrapper=True, tryfirst=True)
+            def pytest_terminal_summary(terminalreporter):
+                reports = CountingReports(terminalreporter.stats.get("", ()))
+                terminalreporter.stats[""] = reports
+                yield
+                Path("report-visits.txt").write_text(f"{reports.visits} {len(reports)}")
+            """
+        )
+        pytester.makepyfile(
+            f"""
+            import pytest
+    
+            @pytest.fixture(autouse=True)
+            def teardown_output(request):
+                yield
+                print(f"teardown-{{request.node.callspec.params['number']}}")
+    
+            @pytest.mark.parametrize("number", range(30))
+            {mark}
+            def test_case(number):
+                {statement}
+            """
+        )
+        result = pytester.runpytest(f"-r{report_chars}")
+>       result.assert_outcomes(**{outcome: 30})
+
+/tmp/checkout/testing/test_terminal.py:1520: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/site-packages/_pytest/pytester.py:570: in parseoutcomes
+    return self.parse_summary_nouns(self.outlines)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class '_pytest.pytester.RunResult'>
+lines = ['============================= test session starts ==============================', 'platform linux -- Python 3.12.16...ly1', 'collected 30 items', '', 'test_teardown_output_summary_scans_reports_linearly.py XXXXXXXXXXXXXXXXX [ 56%]', ...]
+
+    @classmethod
+    def parse_summary_nouns(cls, lines) -> dict[str, int]:
+        """Extract the nouns from a pytest terminal summary line.
+    
+        It always returns the plural noun for consistency::
+    
+            ======= 1 failed, 1 passed, 1 warning, 1 error in 0.13s ====
+    
+        Will return ``{"failed": 1, "passed": 1, "warnings": 1, "errors": 1}``.
+        """
+        for line in reversed(lines):
+            if rex_session_duration.search(line):
+                outcomes = rex_outcome.findall(line)
+                ret = {noun: int(count) for (count, noun) in outcomes}
+                break
+        else:
+>           raise ValueError(
+                "Pytest terminal summary report not found. "
+                "Plugins that modify pytest's terminal output can break outcome "
+                "parsing. Disable the plugin for the test run, for example with "
+                "`-p no:<plugin>`, or disable plugin autoloading with "
+                "`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`."
+            )
+E           ValueError: Pytest terminal summary report not found. Plugins that modify pytest's terminal output can break outcome parsing. Disable the plugin for the test run, for example with `-p no:<plugin>`, or disable plugin autoloading with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`.
+
+/usr/local/lib/python3.12/site-packages/_pytest/pytester.py:588: ValueError
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-10.0.0.dev37+gc484767c1, pluggy-1.7.0
+rootdir: /tmp/pytest-of-nobody/pytest-0/test_teardown_output_summary_scans_reports_linearly1
+collected 30 items
+
+test_teardown_output_summary_scans_reports_linearly.py XXXXXXXXXXXXXXXXX [ 56%]
+XXXXXXXXXXXXX                                                            [100%]
+
+=================================== XPASSES ====================================
+--------------------------- Captured stdout teardown ---------------------------
+teardown-0
+--------------------------- Captured stdout teardown ---------------------------
+teardown-1
+--------------------------- Captured stdout teardown ---------------------------
+teardown-2
+--------------------------- Captured stdout teardown ---------------------------
+teardown-3
+--------------------------- Captured stdout teardown ---------------------------
+teardown-4
+--------------------------- Captured stdout teardown ---------------------------
+teardown-5
+--------------------------- Captured stdout teardown ---------------------------
+teardown-6
+--------------------------- Captured stdout teardown ---------------------------
+teardown-7
+--------------------------- Captured stdout teardown ---------------------------
+teardown-8
+--------------------------- Captured stdout teardown ---------------------------
+teardown-9
+--------------------------- Captured stdout teardown ---------------------------
+teardown-10
+--------------------------- Captured stdout teardown ---------------------------
+teardown-11
+--------------------------- Captured stdout teardown ---------------------------
+teardown-12
+--------------------------- Captured stdout teardown ---------------------------
+teardown-13
+--------------------------- Captured stdout teardown ---------------------------
+teardown-14
+--------------------------- Captured stdout teardown ---------------------------
+teardown-15
+--------------------------- Captured stdout teardown ---------------------------
+teardown-16
+--------------------------- Captured stdout teardown ---------------------------
+teardown-17
+--------------------------- Captured stdout teardown ---------------------------
+teardown-18
+--------------------------- Captured stdout teardown ---------------------------
+teardown-19
+--------------------------- Captured stdout teardown ---------------------------
+teardown-20
+--------------------------- Captured stdout teardown ---------------------------
+teardown-21
+--------------------------- Captured stdout teardown ---------------------------
+teardown-22
+--------------------------- Captured stdout teardown ---------------------------
+teardown-23
+--------------------------- Captured stdout teardown ---------------------------
+teardown-24
+--------------------------- Captured stdout teardown ---------------------------
+teardown-25
+--------------------------- Captured stdout teardown ---------------------------
+teardown-26
+--------------------------- Captured stdout teardown ---------------------------
+teardown-27
+--------------------------- Captured stdout teardown ---------------------------
+teardown-28
+--------------------------- Captured stdout teardown ---------------------------
+teardown-29
+=========================== short test summary info ============================
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[0]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[1]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[2]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[3]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[4]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[5]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[6]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[7]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[8]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[9]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[10]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[11]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[12]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[13]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[14]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[15]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[16]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[17]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[18]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[19]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[20]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[21]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[22]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[23]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[24]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[25]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[26]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[27]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[28]
+XPASS test_teardown_output_summary_scans_reports_linearly.py::test_case[29]
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/_pytest/pytester.py", line 1193, in runpytest_inprocess
+    reprec = self.inline_run(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/_pytest/pytester.py", line 1158, in inline_run
+    ret = main([str(x) for x in args], plugins=plugins)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py", line 231, in main
+    return _main(args=args, plugins=plugins, prog="pytest.main()")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py", line 262, in _main
+    ret: ExitCode | int = config.hook.pytest_cmdline_main(config=config)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_caller.py", line 197, in __call__
+    return self._hookexec(
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 183, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 195, in _multicall
+    raise exception
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 147, in _multicall
+    res = hook_impl.function(*args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/_pytest/main.py", line 380, in pytest_cmdline_main
+    return wrap_session(config, _main)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/_pytest/main.py", line 368, in wrap_session
+    config.hook.pytest_sessionfinish(
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_caller.py", line 197, in __call__
+    return self._hookexec(
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 183, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 598, in traced_hookexec
+    return outcome.get_result()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_result.py", line 103, in get_result
+    raise exc.with_traceback(tb)
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_result.py", line 62, in from_call
+    result = func()
+             ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 595, in <lambda>
+    lambda: oldcall(hook_name, hook_impls, caller_kwargs, firstresult)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 195, in _multicall
+    raise exception
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 167, in _multicall
+    teardown.throw(exception)
+  File "/usr/local/lib/python3.12/site-packages/_pytest/logging.py", line 901, in pytest_sessionfinish
+    return (yield)
+            ^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 180, in _multicall
+    teardown.send(result)
+  File "/usr/local/lib/python3.12/site-packages/_pytest/terminal.py", line 1006, in pytest_sessionfinish
+    self.config.hook.pytest_terminal_summary(
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_caller.py", line 197, in __call__
+    return self._hookexec(
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 183, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 598, in traced_hookexec
+    return outcome.get_result()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_result.py", line 103, in get_result
+    raise exc.with_traceback(tb)
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_result.py", line 62, in from_call
+    result = func()
+             ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 595, in <lambda>
+    lambda: oldcall(hook_name, hook_impls, caller_kwargs, firstresult)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 195, in _multicall
+    raise exception
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 180, in _multicall
+    teardown.send(result)
+  File "/tmp/pytest-of-nobody/pytest-0/test_teardown_output_summary_scans_reports_linearly1/conftest.py", line 17, in pytest_terminal_summary
+    Path("report-visits.txt").write_text(f"{reports.visits} {len(reports)}")
+  File "/usr/local/lib/python3.12/pathlib.py", line 1046, in write_text
+    encoding = io.text_encoding(encoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+EncodingWarning: 'encoding' argument not specified
+_ test_teardown_output_summary_scans_reports_linearly[f-failed--assert False] __
+
+pytester = <Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/test_teardown_output_summary_scans_reports_linearly2')>
+report_chars = 'f', outcome = 'failed', mark = '', statement = 'assert False'
+
+    @pytest.mark.parametrize(
+        ("report_chars", "outcome", "mark", "statement"),
+        [
+            ("P", "passed", "", "pass"),
+            ("X", "xpassed", "@pytest.mark.xfail(strict=False)", "pass"),
+            ("f", "failed", "", "assert False"),
+        ],
+    )
+    def test_teardown_output_summary_scans_reports_linearly(
+        pytester: Pytester, report_chars: str, outcome: str, mark: str, statement: str
+    ) -> None:
+        pytester.makeconftest(
+            """
+            from pathlib import Path
+            import pytest
+    
+            class CountingReports(list):
+                visits = 0
+    
+                def __iter__(self):
+                    for report in super().__iter__():
+                        self.visits += 1
+                        yield report
+    
+            @pytest.hookimpl(wrapper=True, tryfirst=True)
+            def pytest_terminal_summary(terminalreporter):
+                reports = CountingReports(terminalreporter.stats.get("", ()))
+                terminalreporter.stats[""] = reports
+                yield
+                Path("report-visits.txt").write_text(f"{reports.visits} {len(reports)}")
+            """
+        )
+        pytester.makepyfile(
+            f"""
+            import pytest
+    
+            @pytest.fixture(autouse=True)
+            def teardown_output(request):
+                yield
+                print(f"teardown-{{request.node.callspec.params['number']}}")
+    
+            @pytest.mark.parametrize("number", range(30))
+            {mark}
+            def test_case(number):
+                {statement}
+            """
+        )
+        result = pytester.runpytest(f"-r{report_chars}")
+>       result.assert_outcomes(**{outcome: 30})
+
+/tmp/checkout/testing/test_terminal.py:1520: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/site-packages/_pytest/pytester.py:570: in parseoutcomes
+    return self.parse_summary_nouns(self.outlines)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = <class '_pytest.pytester.RunResult'>
+lines = ['============================= test session starts ==============================', 'platform linux -- Python 3.12.16...ly2', 'collected 30 items', '', 'test_teardown_output_summary_scans_reports_linearly.py FFFFFFFFFFFFFFFFF [ 56%]', ...]
+
+    @classmethod
+    def parse_summary_nouns(cls, lines) -> dict[str, int]:
+        """Extract the nouns from a pytest terminal summary line.
+    
+        It always returns the plural noun for consistency::
+    
+            ======= 1 failed, 1 passed, 1 warning, 1 error in 0.13s ====
+    
+        Will return ``{"failed": 1, "passed": 1, "warnings": 1, "errors": 1}``.
+        """
+        for line in reversed(lines):
+            if rex_session_duration.search(line):
+                outcomes = rex_outcome.findall(line)
+                ret = {noun: int(count) for (count, noun) in outcomes}
+                break
+        else:
+>           raise ValueError(
+                "Pytest terminal summary report not found. "
+                "Plugins that modify pytest's terminal output can break outcome "
+                "parsing. Disable the plugin for the test run, for example with "
+                "`-p no:<plugin>`, or disable plugin autoloading with "
+                "`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`."
+            )
+E           ValueError: Pytest terminal summary report not found. Plugins that modify pytest's terminal output can break outcome parsing. Disable the plugin for the test run, for example with `-p no:<plugin>`, or disable plugin autoloading with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`.
+
+/usr/local/lib/python3.12/site-packages/_pytest/pytester.py:588: ValueError
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-10.0.0.dev37+gc484767c1, pluggy-1.7.0
+rootdir: /tmp/pytest-of-nobody/pytest-0/test_teardown_output_summary_scans_reports_linearly2
+collected 30 items
+
+test_teardown_output_summary_scans_reports_linearly.py FFFFFFFFFFFFFFFFF [ 56%]
+FFFFFFFFFFFFF                                                            [100%]
+
+=================================== FAILURES ===================================
+_________________________________ test_case[0] _________________________________
+
+number = 0
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-0
+_________________________________ test_case[1] _________________________________
+
+number = 1
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-1
+_________________________________ test_case[2] _________________________________
+
+number = 2
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-2
+_________________________________ test_case[3] _________________________________
+
+number = 3
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-3
+_________________________________ test_case[4] _________________________________
+
+number = 4
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-4
+_________________________________ test_case[5] _________________________________
+
+number = 5
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-5
+_________________________________ test_case[6] _________________________________
+
+number = 6
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-6
+_________________________________ test_case[7] _________________________________
+
+number = 7
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-7
+_________________________________ test_case[8] _________________________________
+
+number = 8
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-8
+_________________________________ test_case[9] _________________________________
+
+number = 9
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-9
+________________________________ test_case[10] _________________________________
+
+number = 10
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-10
+________________________________ test_case[11] _________________________________
+
+number = 11
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-11
+________________________________ test_case[12] _________________________________
+
+number = 12
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-12
+________________________________ test_case[13] _________________________________
+
+number = 13
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-13
+________________________________ test_case[14] _________________________________
+
+number = 14
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-14
+________________________________ test_case[15] _________________________________
+
+number = 15
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-15
+________________________________ test_case[16] _________________________________
+
+number = 16
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-16
+________________________________ test_case[17] _________________________________
+
+number = 17
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-17
+________________________________ test_case[18] _________________________________
+
+number = 18
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-18
+________________________________ test_case[19] _________________________________
+
+number = 19
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-19
+________________________________ test_case[20] _________________________________
+
+number = 20
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-20
+________________________________ test_case[21] _________________________________
+
+number = 21
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-21
+________________________________ test_case[22] _________________________________
+
+number = 22
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-22
+________________________________ test_case[23] _________________________________
+
+number = 23
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-23
+________________________________ test_case[24] _________________________________
+
+number = 24
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-24
+________________________________ test_case[25] _________________________________
+
+number = 25
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-25
+________________________________ test_case[26] _________________________________
+
+number = 26
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-26
+________________________________ test_case[27] _________________________________
+
+number = 27
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-27
+________________________________ test_case[28] _________________________________
+
+number = 28
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-28
+________________________________ test_case[29] _________________________________
+
+number = 29
+
+    @pytest.mark.parametrize("number", range(30))
+    
+    def test_case(number):
+>       assert False
+E       assert False
+
+test_teardown_output_summary_scans_reports_linearly.py:11: AssertionError
+--------------------------- Captured stdout teardown ---------------------------
+teardown-29
+=========================== short test summary info ============================
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[0]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[1]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[2]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[3]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[4]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[5]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[6]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[7]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[8]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[9]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[10]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[11]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[12]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[13]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[14]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[15]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[16]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[17]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[18]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[19]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[20]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[21]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[22]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[23]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[24]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[25]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[26]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[27]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[28]
+FAILED test_teardown_output_summary_scans_reports_linearly.py::test_case[29]
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/_pytest/pytester.py", line 1193, in runpytest_inprocess
+    reprec = self.inline_run(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/_pytest/pytester.py", line 1158, in inline_run
+    ret = main([str(x) for x in args], plugins=plugins)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py", line 231, in main
+    return _main(args=args, plugins=plugins, prog="pytest.main()")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/_pytest/config/__init__.py", line 262, in _main
+    ret: ExitCode | int = config.hook.pytest_cmdline_main(config=config)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_caller.py", line 197, in __call__
+    return self._hookexec(
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 183, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 195, in _multicall
+    raise exception
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 147, in _multicall
+    res = hook_impl.function(*args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/_pytest/main.py", line 380, in pytest_cmdline_main
+    return wrap_session(config, _main)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/_pytest/main.py", line 368, in wrap_session
+    config.hook.pytest_sessionfinish(
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_caller.py", line 197, in __call__
+    return self._hookexec(
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 183, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 598, in traced_hookexec
+    return outcome.get_result()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_result.py", line 103, in get_result
+    raise exc.with_traceback(tb)
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_result.py", line 62, in from_call
+    result = func()
+             ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 595, in <lambda>
+    lambda: oldcall(hook_name, hook_impls, caller_kwargs, firstresult)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 195, in _multicall
+    raise exception
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 167, in _multicall
+    teardown.throw(exception)
+  File "/usr/local/lib/python3.12/site-packages/_pytest/logging.py", line 901, in pytest_sessionfinish
+    return (yield)
+            ^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 180, in _multicall
+    teardown.send(result)
+  File "/usr/local/lib/python3.12/site-packages/_pytest/terminal.py", line 1006, in pytest_sessionfinish
+    self.config.hook.pytest_terminal_summary(
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_caller.py", line 197, in __call__
+    return self._hookexec(
+           ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 183, in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 598, in traced_hookexec
+    return outcome.get_result()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_result.py", line 103, in get_result
+    raise exc.with_traceback(tb)
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_result.py", line 62, in from_call
+    result = func()
+             ^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_manager.py", line 595, in <lambda>
+    lambda: oldcall(hook_name, hook_impls, caller_kwargs, firstresult)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 195, in _multicall
+    raise exception
+  File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 180, in _multicall
+    teardown.send(result)
+  File "/tmp/pytest-of-nobody/pytest-0/test_teardown_output_summary_scans_reports_linearly2/conftest.py", line 17, in pytest_terminal_summary
+    Path("report-visits.txt").write_text(f"{reports.visits} {len(reports)}")
+  File "/usr/local/lib/python3.12/pathlib.py", line 1046, in write_text
+    encoding = io.text_encoding(encoding)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+EncodingWarning: 'encoding' argument not specified
+--------------------- generated xml file: /tmp/results.xml ---------------------
+=========================== short test summary info ============================
+FAILED testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[P-passed--pass] - ValueError: Pytest terminal summary report not found. Plugins that modify pytest's terminal output can break outcome parsing. Disable the plugin for the test run, for example with `-p no:<plugin>`, or disable plugin autoloading with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`.
+FAILED testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[X-xpassed-@pytest.mark.xfail(strict=False)-pass] - ValueError: Pytest terminal summary report not found. Plugins that modify pytest's terminal output can break outcome parsing. Disable the plugin for the test run, for example with `-p no:<plugin>`, or disable plugin autoloading with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`.
+FAILED testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[f-failed--assert False] - ValueError: Pytest terminal summary report not found. Plugins that modify pytest's terminal output can break outcome parsing. Disable the plugin for the test run, for example with `-p no:<plugin>`, or disable plugin autoloading with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`.
+============================== 3 failed in 1.47s ===============================

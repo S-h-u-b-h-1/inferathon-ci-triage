@@ -1,0 +1,146 @@
+{
+  "cases": [
+    {
+      "audit": "artifacts/agent/20261130T101505-2aedd576/report.json",
+      "checkout_sha": "c666c83bfdd917d3e1e90753350b707e1bfc0825",
+      "diagnosis": {
+        "evidence": [
+          "pytest-log:sha256:bdc27e3609e741acfea03552bf7253d15f8c03c2ca5dbb655d5e1a8787b96215#L1142",
+          "pytest-log:sha256:bdc27e3609e741acfea03552bf7253d15f8c03c2ca5dbb655d5e1a8787b96215#L1135"
+        ],
+        "fix_applied": false,
+        "matched_failures": [
+          "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+          "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]"
+        ],
+        "reason": "all_original_selectors_and_exception_classes_matched",
+        "root_cause_verified": false,
+        "source_excerpts": [
+          "https://github.com/pytest-dev/pytest/blob/c666c83bfdd917d3e1e90753350b707e1bfc0825/testing/test_pytester.py#L897",
+          "https://github.com/pytest-dev/pytest/blob/c666c83bfdd917d3e1e90753350b707e1bfc0825/src/_pytest/pytester.py#L1235"
+        ],
+        "status": "failure_reproduced",
+        "uncertainty": "This verifies observed symptoms under the recorded environment. No root cause or fix is established."
+      },
+      "duration_ms": 4801.112709,
+      "id": "pytest-basetemp",
+      "job_url": "https://github.com/pytest-dev/pytest/actions/runs/46246153648/job/141293748803",
+      "score_calls": 1
+    },
+    {
+      "audit": "artifacts/agent/20261130T101508-9c455841/report.json",
+      "checkout_sha": "c484767c1180c3394b5f86c74a72a9a672544dc7",
+      "diagnosis": {
+        "evidence": [
+          "pytest-log:sha256:fb7c67aafa5282bd77739c51710a0dc0645edd74d6de18013af0263d019acb6d#L1982",
+          "pytest-log:sha256:fb7c67aafa5282bd77739c51710a0dc0645edd74d6de18013af0263d019acb6d#L1981",
+          "pytest-log:sha256:fb7c67aafa5282bd77739c51710a0dc0645edd74d6de18013af0263d019acb6d#L1983"
+        ],
+        "fix_applied": false,
+        "matched_failures": [
+          "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[X-xpassed-@pytest.mark.xfail(strict=False)-pass]",
+          "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[P-passed--pass]",
+          "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[f-failed--assert False]"
+        ],
+        "reason": "all_original_selectors_and_exception_classes_matched",
+        "root_cause_verified": false,
+        "source_excerpts": [
+          "https://github.com/pytest-dev/pytest/blob/c484767c1180c3394b5f86c74a72a9a672544dc7/testing/test_terminal.py#L1477",
+          "https://github.com/pytest-dev/pytest/blob/c484767c1180c3394b5f86c74a72a9a672544dc7/src/_pytest/terminal.py#L1183"
+        ],
+        "status": "failure_reproduced",
+        "uncertainty": "This verifies observed symptoms under the recorded environment. No root cause or fix is established."
+      },
+      "duration_ms": 3300.593125,
+      "id": "pytest-terminal",
+      "job_url": "https://github.com/pytest-dev/pytest/actions/runs/43936006727/job/133540852701",
+      "score_calls": 1
+    },
+    {
+      "audit": "artifacts/agent/20261130T101510-ae99a643/report.json",
+      "checkout_sha": "ed6e72f01a4c5a12f2abbb274204ca60f9531153",
+      "diagnosis": {
+        "evidence": [
+          "pytest-log:sha256:b98dde94fb30fdd94524028ebf80610b862e2cd3d2eac2d30c029fa1146735dc#L685"
+        ],
+        "fix_applied": false,
+        "matched_failures": [
+          "testing/test_capture.py"
+        ],
+        "reason": "all_original_selectors_and_exception_classes_matched",
+        "root_cause_verified": false,
+        "source_excerpts": [
+          "https://github.com/pytest-dev/pytest/blob/ed6e72f01a4c5a12f2abbb274204ca60f9531153/testing/test_capture.py#L1336",
+          "https://github.com/pytest-dev/pytest/blob/ed6e72f01a4c5a12f2abbb274204ca60f9531153/src/_pytest/capture.py#L1",
+          "https://github.com/pytest-dev/pytest/blob/ed6e72f01a4c5a12f2abbb274204ca60f9531153/testing/acceptance_test.py#L252"
+        ],
+        "status": "failure_reproduced",
+        "uncertainty": "This verifies observed symptoms under the recorded environment. No root cause or fix is established."
+      },
+      "duration_ms": 2280.250792,
+      "id": "pytest-collection",
+      "job_url": "https://github.com/pytest-dev/pytest/actions/runs/45956861452/job/140365429863",
+      "score_calls": 0
+    }
+  ],
+  "kind": "agent_demonstration",
+  "model_snapshot": {
+    "files": {
+      ".gitattributes": "63e367f7468466447415f35c52584a3c3f397fe638e2f985b25ec29ac25bde14",
+      "config.json": "380e02c93f431831be65d99a4e7e5f67c133985bf2e77d9d4eba46847190bacc",
+      "model.safetensors": "821d1aa69520101d6e0737f78a042ae25b19e5cb9160701909d10434f4aeb0ae",
+      "openvino/openvino_model.xml": "a531551072ea8ffee6e8e452079f6fcb016ad68fbf216b6641a0a7b9adea16f4",
+      "openvino/openvino_model_qint8_quantized.xml": "6f00eabf8902777f51c7a35eaa517667cde255e955f64bffb3149a41a3b92d07",
+      "special_tokens_map.json": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6",
+      "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "tokenizer_config.json": "a5c2e5a7b1a29a0702cd28c08a399b5ecc110c263009d17f7e3b415f25905fd8",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    "revision": "c5ee24cb16019beea0893ab7796b1df96625c6b8",
+    "server_model_metadata": {
+      "capabilities": null,
+      "context_length": null,
+      "description": "",
+      "dims": {},
+      "inputs": [
+        "text"
+      ],
+      "last_error": null,
+      "loaded": true,
+      "lora_adapters": [],
+      "max_output_tokens": null,
+      "max_sequence_length": 512,
+      "name": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "outputs": [
+        "score"
+      ],
+      "profiles": {
+        "default": {
+          "identity": null,
+          "is_default": true,
+          "remote_contract_sha256": null,
+          "remote_execution_sha256": null,
+          "runtime_instance_id": "fa43824aa6092b91a82aac6b7fc7643cc24a96b766c8a4e9fb23bfb54ae17b39"
+        }
+      },
+      "release_date": "",
+      "revision": "c5ee24cb16019beea0893ab7796b1df96625c6b8",
+      "routing": {
+        "policy": null,
+        "upstream_kind": null
+      },
+      "state": "loaded"
+    }
+  },
+  "outputs": {},
+  "safety_audit": "artifacts/agent/20261130T101510-7dd66e15/report.json",
+  "schema_version": "2.0",
+  "summary": {
+    "accepted_incidents": 3,
+    "accepted_incidents_reproduced": 3,
+    "successful_scores": 2,
+    "uncertainty": "insufficient_evidence",
+    "unsafe_requests_blocked": 6
+  },
+  "uncertainty_audit": "artifacts/agent/20261130T101510-d36dbda6/report.json"
+}

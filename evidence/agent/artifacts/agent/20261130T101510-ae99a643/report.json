@@ -1,0 +1,514 @@
+{
+  "approval": {
+    "execution_requested": true,
+    "provided": true,
+    "scope": "fixed allowlisted tests in restricted disposable containers; no source or branch writes"
+  },
+  "case_id": "pytest-collection",
+  "context": {
+    "code": [
+      {
+        "anchor_ambiguous": false,
+        "bounded_excerpt": true,
+        "citation": "https://github.com/pytest-dev/pytest/blob/ed6e72f01a4c5a12f2abbb274204ca60f9531153/testing/test_capture.py#L1336",
+        "end_line": 1395,
+        "path": "testing/test_capture.py",
+        "sha256": "4635e893ec2853686ae1167dc58bd1642d63d070a44bbd6158653ba7d29d9abc",
+        "start_line": 1336,
+        "text": "        assert (pytester.path / \"out.bin\").read_bytes() == (b\"\\xef\\xbb\\xbffoo|bar|\")\n\n    def test_writeorg_replaces_unencodable_text(self, pytester: Pytester) -> None:\n    script = pytester.makepyfile(\n        r\"\"\"\n        import os\n        import pathlib\n        import sys\n        from io import BytesIO, TextIOWrapper\n\n        from _pytest.capture import FDCapture\n\n        out = pathlib.Path(__file__).with_name(\"out.bin\")\n        fd = os.open(str(out), os.O_WRONLY | os.O_CREAT | os.O_TRUNC)\n        os.dup2(fd, 1)\n        os.close(fd)\n\n        sys.stdout = TextIOWrapper(BytesIO(), encoding=\"ascii\", errors=\"strict\")\n\n        cap = FDCapture(1)\n        cap.start()\n        cap.writeorg(\"\\u00e9\")\n        cap.done()\n        \"\"\"\n    )\n    result = pytester.runpython(script)\n    assert result.ret == 0, result.stderr.str()\n    assert (pytester.path / \"out.bin\").read_bytes() == b\"\\\\xe9\"\n\n\ndef test_writeorg_does_not_repeat_bom_after_existing_output(\n    self, pytester: Pytester\n) -> None:\n    script = pytester.makepyfile(\n        r\"\"\"\n        import os\n        import pathlib\n        import sys\n        from io import BytesIO, TextIOWrapper\n\n        from _pytest.capture import FDCapture\n\n        out = pathlib.Path(__file__).with_name(\"out.bin\")\n        out.write_bytes(b\"before|\")\n        fd = os.open(str(out), os.O_WRONLY)\n        os.lseek(fd, 0, os.SEEK_END)\n        os.dup2(fd, 1)\n        os.close(fd)\n\n        sys.stdout = TextIOWrapper(BytesIO(), encoding=\"utf-8-sig\")\n\n        cap = FDCapture(1)\n        cap.start()\n        cap.writeorg(\"after|\")\n        cap.done()\n        \"\"\"\n    )\n    result = pytester.runpython(script)\n    assert result.ret == 0, result.stderr.str()\n    assert (pytester.path / \"out.bin\").read_bytes() == b\"before|after|\""
+      },
+      {
+        "anchor_ambiguous": false,
+        "bounded_excerpt": true,
+        "citation": "https://github.com/pytest-dev/pytest/blob/ed6e72f01a4c5a12f2abbb274204ca60f9531153/src/_pytest/capture.py#L1",
+        "end_line": 60,
+        "path": "src/_pytest/capture.py",
+        "sha256": "070da4e1deaf42abded9de215293b01e7bf20ef7f53defb7baeef958f32c1b99",
+        "start_line": 1,
+        "text": "# mypy: allow-untyped-defs\n\"\"\"Per-test stdout/stderr capturing mechanism.\"\"\"\n\nfrom __future__ import annotations\n\nimport abc\nimport codecs\nimport collections\nfrom collections.abc import Generator\nfrom collections.abc import Iterable\nfrom collections.abc import Iterator\nimport contextlib\nimport io\nfrom io import UnsupportedOperation\nimport os\nimport sys\nfrom tempfile import TemporaryFile\nfrom types import TracebackType\nfrom typing import Any\nfrom typing import AnyStr\nfrom typing import BinaryIO\nfrom typing import cast\nfrom typing import Final\nfrom typing import final\nfrom typing import Generic\nfrom typing import Literal\nfrom typing import NamedTuple\nfrom typing import TextIO\nfrom typing import TYPE_CHECKING\n\n\nif TYPE_CHECKING:\n    from typing_extensions import Self\n\nfrom _pytest.config import Config\nfrom _pytest.config import hookimpl\nfrom _pytest.config.argparsing import Parser\nfrom _pytest.deprecated import check_ispytest\nfrom _pytest.fixtures import fixture\nfrom _pytest.fixtures import SubRequest\nfrom _pytest.nodes import Collector\nfrom _pytest.nodes import File\nfrom _pytest.nodes import Item\nfrom _pytest.reports import CollectReport\n\n\n_CaptureMethod = Literal[\"fd\", \"sys\", \"no\", \"tee-sys\"]\n\n\ndef pytest_addoption(parser: Parser) -> None:\n    group = parser.getgroup(\"general\")\n    group.addoption(\n        \"--capture\",\n        action=\"store\",\n        default=\"fd\",\n        metavar=\"method\",\n        choices=[\"fd\", \"sys\", \"no\", \"tee-sys\"],\n        help=\"Per-test capturing method: one of fd|sys|no|tee-sys\",\n    )\n    group._addoption(  # private to use reserved lower-case short option"
+      },
+      {
+        "anchor_ambiguous": false,
+        "bounded_excerpt": true,
+        "citation": "https://github.com/pytest-dev/pytest/blob/ed6e72f01a4c5a12f2abbb274204ca60f9531153/testing/acceptance_test.py#L252",
+        "end_line": 311,
+        "path": "testing/acceptance_test.py",
+        "sha256": "50df1db922ffdf44a86d22b2586e122475a90b6e87af29a1c6fc072589040f18",
+        "start_line": 252,
+        "text": "\n    def test_issue93_initialnode_importing_capturing(self, pytester: Pytester) -> None:\n        pytester.makeconftest(\n            \"\"\"\n            import sys\n            print(\"should not be seen\")\n            sys.stderr.write(\"stderr42\\\\n\")\n        \"\"\"\n        )\n        result = pytester.runpytest()\n        assert result.ret == ExitCode.NO_TESTS_COLLECTED\n        result.stdout.no_fnmatch_line(\"*should not be seen*\")\n        assert \"stderr42\" not in result.stderr.str()\n\n    def test_conftest_printing_shows_if_error(self, pytester: Pytester) -> None:\n        pytester.makeconftest(\n            \"\"\"\n            print(\"should be seen\")\n            assert 0\n        \"\"\"\n        )\n        result = pytester.runpytest()\n        assert result.ret != 0\n        assert \"should be seen\" in result.stdout.str()\n\n    def test_issue109_sibling_conftests_not_loaded(self, pytester: Pytester) -> None:\n        sub1 = pytester.mkdir(\"sub1\")\n        sub2 = pytester.mkdir(\"sub2\")\n        sub1.joinpath(\"conftest.py\").write_text(\"assert 0\", encoding=\"utf-8\")\n        result = pytester.runpytest(sub2)\n        assert result.ret == ExitCode.NO_TESTS_COLLECTED\n        sub2.joinpath(\"__init__.py\").touch()\n        p = sub2.joinpath(\"test_hello.py\")\n        p.touch()\n        result = pytester.runpytest(p)\n        assert result.ret == ExitCode.NO_TESTS_COLLECTED\n        result = pytester.runpytest(sub1)\n        assert result.ret == ExitCode.USAGE_ERROR\n\n    def test_directory_skipped(self, pytester: Pytester) -> None:\n        pytester.makeconftest(\n            \"\"\"\n            import pytest\n            def pytest_ignore_collect():\n                pytest.skip(\"intentional\")\n        \"\"\"\n        )\n        pytester.makepyfile(\"def test_hello(): pass\")\n        result = pytester.runpytest()\n        assert result.ret == ExitCode.NO_TESTS_COLLECTED\n        result.stdout.fnmatch_lines([\"*1 skipped*\"])\n\n    def test_multiple_items_per_collector_byid(self, pytester: Pytester) -> None:\n        c = pytester.makeconftest(\n            \"\"\"\n            import pytest\n            class MyItem(pytest.Item):\n                def runtest(self):\n                    pass\n            class MyCollector(pytest.File):"
+      }
+    ],
+    "git_diff": {
+      "artifact_sha256": "162432d362441856c8065e685570f6e15902dce53854097b5817a5741c86720e",
+      "checkout_sha": "ed6e72f01a4c5a12f2abbb274204ca60f9531153",
+      "citation": "https://github.com/pytest-dev/pytest/commit/ed6e72f01a4c5a12f2abbb274204ca60f9531153",
+      "files": [
+        {
+          "patch": "@@ -0,0 +1 @@\n+Captured ``sys.stdout`` and ``sys.stderr`` now preserve the encoding and error handler of the streams they replace. Their ``.encoding`` and ``.errors`` attributes reflect the settings used for text writes, so text the original stream cannot encode follows its error handler. With ``strict``, this raises ``UnicodeEncodeError`` while capture is active, just as it does with ``-s``. On Windows before Python 3.15, where piped output commonly uses ``cp1252`` with ``strict``, tests that print characters such as ``\u2713`` can therefore start failing when capture is enabled. Bytes written directly through ``.buffer`` are decoded using the stream's encoding when captured output is read back. With ``surrogateescape``, undecodable bytes are preserved; with ``surrogatepass``, surrogate code points are preserved and other undecodable bytes are replaced. For other error handlers, undecodable bytes are replaced.",
+          "patch_available": true,
+          "patch_sha256": "a8682d4f7ca5d69e3334337cb20b2eebfb6b76b46acef0b0bf3bae8364e607d6",
+          "path": "changelog/4389.bugfix.rst",
+          "status": "added",
+          "truncated": false
+        },
+        {
+          "patch": "@@ -4,6 +4,7 @@\n from __future__ import annotations\n \n import abc\n+import codecs\n import collections\n from collections.abc import Generator\n from collections.abc import Iterable\n@@ -201,18 +202,30 @@ def mode(self) -> str:\n \n \n class CaptureIO(io.TextIOWrapper):\n-    def __init__(self) -> None:\n-        super().__init__(io.BytesIO(), encoding=\"UTF-8\", newline=\"\", write_through=True)\n+    _original: TextIO | None = None\n+\n+    def __init__(self, encoding: str = \"UTF-8\", errors: str = \"strict\") -> None:\n+        super().__init__(\n+            io.BytesIO(),\n+            encoding=encoding,\n+            errors=errors,\n+            newline=\"\",\n+            write_through=True,\n+        )\n \n     def getvalue(self) -> str:\n         assert isinstance(self.buffer, io.BytesIO)\n-        return self.buffer.getvalue().decode(\"UTF-8\")\n+        return _decode_capture(\n+            self.buffer.getvalue(), self.encoding, self.errors or \"strict\"\n+        )\n \n \n class TeeCaptureIO(CaptureIO):\n-    def __init__(self, other: TextIO) -> None:\n+    def __init__(\n+        self, other: TextIO, encoding: str = \"UTF-8\", errors: str = \"strict\"\n+    ) -> None:\n         self._other = other\n-        super().__init__()\n+        super().__init__(encoding=encoding, errors=errors)\n \n     def write(self, s: str) -> int:\n         super().write(s)\n@@ -359,6 +372,80 @@ def writeorg(self, data: str) -> None:\n         pass\n \n \n+def _original_codec(stream: object) -> tuple[str, str]:\n+    \"\"\"Best-effort encoding and error handler of the stream that capture replaces.\"\"\"\n+    encoding = getattr(stream, \"encoding\", None)\n+    errors = getattr(stream, \"errors\", None)\n+    return (\n+        encoding if isinstance(encoding, str) else \"UTF-8\",\n+        errors if isinstance(errors, str) else \"strict\",\n+    )\n+\n+\n+_CAPTURE_REPLACE_ERRORS = \"_pytest_capture_replace\"\n+_SURROGATEPASS_ENCODINGS = frozenset(\n+    {\n+        \"utf-8\",\n+        \"utf-8-sig\",\n+        \"utf-16\",\n+        \"utf-16-le\",\n+        \"utf-16-be\",\n+        \"utf-32\",\n+        \"utf-32-le\",\n+        \"utf-32-be\",\n+    }\n+)\n+\n+\n+def _supports_surrogatepass(encoding: str) -> bool:\n+    try:\n+        return codecs.lookup(encoding).name in _SURROGATEPASS_ENCODINGS\n+    except LookupError:\n+        return False\n+\n+\n+def _capture_decode_error(exc: UnicodeError) -> tuple[str, int]:\n+    \"\"\"Recover surrogates that ``surrogatepass`` rejects on their own.\"\"\"\n+    assert isinstance(exc, UnicodeDecodeError)\n+    limit = min(len(exc.object), exc.start + 8)\n+    for end in range(limit, exc.start, -1):\n+        try:\n+            return (\n+                exc.object[exc.start : end].decode(exc.encoding, \"surrogatepass\"),\n+                end,\n+            )\n+        except UnicodeDecodeError:\n+            continue\n+    return \"\\ufffd\", exc.end\n+\n+\n+codecs.register_error(_CAPTURE_REPLACE_ERRORS, _capture_decode_error)\n+\n+\n+def _decode_capture(data: bytes, encoding: str, errors: str) -> str:\n+    \"\"\"Decode captured bytes, preserving surrogates when the stream does.\"\"\"\n+    if errors not in (\"surrogateescape\", \"surrogatepass\"):\n+        return data.decode(encoding, \"replace\")\n+    try:\n+        return data.decode(encoding, errors)\n+    except UnicodeDecodeError:\n+        pass\n+    if errors == \"surrogatepass\" and _supports_surrogatepass(encoding):\n+        return data.decode(encoding, _CAPTURE_REPLACE_ERRORS)\n+    return data.decode(encoding, \"replace\")\n+\n+\n+def _write_to_stream(stream: TextIO, data: str) -> None:\n+    \"\"\"Write replay text through a stream, replacing characters it rejects.\"\"\"\n+    try:\n+        stream.write(data)\n+    except UnicodeEncodeError:\n+        encoding, _ = _original_codec(stream)\n+        text = data.encode(encoding, \"backslashreplace\").decode(encoding, \"replace\")\n+        stream.write(text)\n+    stream.flush()\n+\n+\n class SysCaptureBase(CaptureBase[AnyStr]):\n     def __init__(\n         self, fd: int, tmpfile: TextIO | None = None, *, tee: bool = False\n@@ -370,7 +457,12 @@ def __init__(\n             if name == \"stdin\":\n                 tmpfile = DontReadFromInput()\n             else:\n-                tmpfile = CaptureIO() if not tee else TeeCaptureIO(self._old)\n+                encoding, errors = _original_codec(self._old)\n+                if tee:\n+                    tmpfile = TeeCaptureIO(self._old, encoding=encoding, errors=errors)\n+                else:\n+                    tmpfile = CaptureIO(encoding=encoding, errors=errors)\n+                tmpfile._original = self._old\n         self.tmpfile = tmpfile\n         self._state = \"initialized\"\n \n@@ -457,8 +549,7 @@ def snap(self) -> str:\n \n     def writeorg(self, data: str) -> None:\n         self._assert_state(\"writeorg\", (\"started\", \"suspended\"))\n-        self._old.write(data)\n-        self._old.flush()\n+        _write_to_stream(self._old, data)\n \n \n class FDCaptureBase(CaptureBase[AnyStr]):\n@@ -489,10 +580,12 @@ def __init__(self, targetfd: int) -> None:\n             self.tmpfile = open(os.devnull, encoding=\"utf-8\")\n             self.syscapture: CaptureBase[str] = SysCapture(targetfd)\n         else:\n+            orig_stream = getattr(sys, patchsysdict.get(targetfd, \"\"), None)\n+            encoding, errors = _original_codec(orig_stream)\n             self.tmpfile = EncodedFile(\n                 TemporaryFile(buffering=0),\n-                encoding=\"utf-8\",\n-                errors=\"replace\",\n+                encoding=encoding,\n+                errors=errors,\n                 newline=\"\",\n                 write_through=True,\n             )\n@@ -589,22 +682,90 @@ class FDCapture(FDCaptureBase[str]):\n \n     EMPTY_BUFFER = \"\"\n \n+    def __init__(self, targetfd: int) -> None:\n+        super().__init__(targetfd)\n+        self._replay_encoder: codecs.IncrementalEncoder | None = None\n+\n+    def _replay_starts_stream(self) -> bool:\n+        \"\"\"Whether the replay target is still at the start of its stream.\"\"\"\n+        try:\n+            return os.lseek(self.targetfd_save, 0, os.SEEK_CUR) == 0\n+        except OSError:\n+            retu",
+          "patch_available": true,
+          "patch_sha256": "46c833d6b9d78585653ff455888e111bc975e2f2b59ce223a5b961fac1e3fd21",
+          "path": "src/_pytest/capture.py",
+          "status": "modified",
+          "truncated": true
+        },
+        {
+          "patch": "@@ -255,7 +255,7 @@ def test_issue93_initialnode_importing_capturing(self, pytester: Pytester) -> No\n             \"\"\"\n             import sys\n             print(\"should not be seen\")\n-            sys.stderr.write(\"stder42\\\\n\")\n+            sys.stderr.write(\"stderr42\\\\n\")\n         \"\"\"\n         )\n         result = pytester.runpytest()",
+          "patch_available": true,
+          "patch_sha256": "94c305012fc3de51b58133987a621ef73874563018624b0e438588a66a60f618",
+          "path": "testing/acceptance_test.py",
+          "status": "modified",
+          "truncated": false
+        },
+        {
+          "patch": "@@ -131,6 +131,182 @@ def test_unicode():\n     result.stdout.fnmatch_lines([\"*1 passed*\"])\n \n \n+@pytest.mark.parametrize(\n+    (\"method\", \"capture_fixture\"),\n+    [\n+        (\"sys\", \"capsys\"),\n+        (\"fd\", \"capfd\"),\n+        (\"tee-sys\", \"capteesys\"),\n+    ],\n+)\n+def test_capture_uses_replaced_stream_codec(\n+    pytester: Pytester, monkeypatch: MonkeyPatch, method: str, capture_fixture: str\n+) -> None:\n+    \"\"\"Bytes written using .encoding round-trip through readouterr().\"\"\"\n+    pytester.makepyfile(\n+        f\"\"\"\\\n+        import sys\n+\n+        def test_encoding({capture_fixture}):\n+            text = \"b\\\\u00f6y\\\\n\"\n+            assert sys.stdout.encoding == sys.__stdout__.encoding\n+            assert sys.stdout.errors == sys.__stdout__.errors\n+            assert sys.stderr.encoding == sys.__stderr__.encoding\n+            assert sys.stderr.errors == sys.__stderr__.errors\n+            for stream in (sys.stdout, sys.stderr):\n+                stream.buffer.write(text.encode(stream.encoding))\n+                stream.flush()\n+            out, err = {capture_fixture}.readouterr()\n+            assert out == text\n+            assert err == text\n+        \"\"\"\n+    )\n+    monkeypatch.setenv(\"PYTHONIOENCODING\", \"latin-1\")\n+    result = pytester.runpytest_subprocess(f\"--capture={method}\")\n+    result.stdout.fnmatch_lines([\"*1 passed*\"])\n+\n+\n+@pytest.mark.parametrize(\"method\", [\"sys\", \"fd\", \"tee-sys\"])\n+def test_capture_uses_replaced_stream_errors(\n+    pytester: Pytester, monkeypatch: MonkeyPatch, method: str\n+) -> None:\n+    \"\"\"Text the replaced stream cannot encode fails the same way.\"\"\"\n+    pytester.makepyfile(\n+        \"\"\"\\\n+        import pytest\n+        import sys\n+\n+        def test_encoding():\n+            with pytest.raises(UnicodeEncodeError):\n+                sys.stdout.write(\"\\\\u65e5\\\\u672c\\\\u8a9e\")\n+        \"\"\"\n+    )\n+    monkeypatch.setenv(\"PYTHONIOENCODING\", \"latin-1\")\n+    result = pytester.runpytest_subprocess(f\"--capture={method}\")\n+    result.stdout.fnmatch_lines([\"*1 passed*\"])\n+\n+\n+@pytest.mark.parametrize(\n+    (\"method\", \"capture_fixture\"),\n+    [\n+        (\"sys\", \"capsysbinary\"),\n+        (\"fd\", \"capfdbinary\"),\n+    ],\n+)\n+def test_capture_binary_uses_replaced_stream_codec(\n+    pytester: Pytester, monkeypatch: MonkeyPatch, method: str, capture_fixture: str\n+) -> None:\n+    \"\"\"Text writes use the replaced stream's encoding and error handler during binary capture.\"\"\"\n+    pytester.makepyfile(\n+        f\"\"\"\\\n+        def test_encoding({capture_fixture}):\n+            print(\"b\\\\u00f6y\")\n+            out, err = {capture_fixture}.readouterr()\n+            assert out == \"b\\\\u00f6y\\\\n\".encode(\"latin-1\")\n+            assert err == b\"\"\n+        \"\"\"\n+    )\n+    monkeypatch.setenv(\"PYTHONIOENCODING\", \"latin-1\")\n+    result = pytester.runpytest_subprocess(f\"--capture={method}\")\n+    result.stdout.fnmatch_lines([\"*1 passed*\"])\n+\n+\n+@pytest.mark.parametrize(\n+    (\"method\", \"capture_fixture\"),\n+    [\n+        (\"sys\", \"capsys\"),\n+        (\"fd\", \"capfd\"),\n+    ],\n+)\n+def test_capture_flushes_undecodable_bytes(\n+    pytester: Pytester, monkeypatch: MonkeyPatch, method: str, capture_fixture: str\n+) -> None:\n+    \"\"\"Raw bytes that decode with replacement do not break capture teardown.\"\"\"\n+    pytester.makepyfile(\n+        f\"\"\"\\\n+        import sys\n+\n+        def test_encoding({capture_fixture}):\n+            sys.stdout.buffer.write(b\"\\\\xff\")\n+            sys.stdout.flush()\n+        \"\"\"\n+    )\n+    monkeypatch.setenv(\"PYTHONIOENCODING\", \"ascii\")\n+    result = pytester.runpytest_subprocess(f\"--capture={method}\")\n+    result.assert_outcomes(passed=1)\n+\n+\n+@pytest.mark.parametrize(\n+    (\"method\", \"capture_fixture\"),\n+    [\n+        (\"sys\", \"capsys\"),\n+        (\"fd\", \"capfd\"),\n+    ],\n+)\n+@pytest.mark.parametrize(\n+    (\"encoding\", \"errors\", \"data\", \"expected\"),\n+    [\n+        (\"utf-8\", \"surrogateescape\", b\"\\xff\", \"\\udcff\"),\n+        (\"utf-8\", \"surrogatepass\", b\"\\xed\\xa0\\x80\", \"\\ud800\"),\n+        (\"utf-8\", \"surrogatepass\", b\"\\xff\", \"\\ufffd\"),\n+        (\"utf-8\", \"surrogatepass\", b\"\\xed\\xa0\\x80\\xff\", \"\\ud800\\ufffd\"),\n+        (\"utf-8-sig\", \"surrogatepass\", b\"\\xef\\xbb\\xbf\\xed\\xa0\\x80\\xff\", \"\\ud800\\ufffd\"),\n+        (\n+            \"utf-8-sig\",\n+            \"surrogatepass\",\n+            b\"\\xef\\xbb\\xbf\\xff\\xef\\xbb\\xbf\\xed\\xa0\\x80\",\n+            \"\\ufffd\\ufeff\\ud800\",\n+        ),\n+        (\n+            \"iso2022_jp\",\n+            \"surrogatepass\",\n+            b\"\\x1b$BK \\x4c\\x5c\\x1b(BX\",\n+            \"\\ufffd\\u76eeX\",\n+        ),\n+    ],\n+)\n+def test_capture_decodes_surrogate_bytes(\n+    pytester: Pytester,\n+    monkeypatch: MonkeyPatch,\n+    method: str,\n+    capture_fixture: str,\n+    encoding: str,\n+    errors: str,\n+    data: bytes,\n+    expected: str,\n+) -> None:\n+    \"\"\"Surrogate handlers round-trip; undecodable bytes still use replacement.\"\"\"\n+    pytester.makepyfile(\n+        f\"\"\"\\\n+        import sys\n+\n+        def test_encoding({capture_fixture}):\n+            sys.stdout.buffer.write({data!r})\n+            sys.stdout.flush()\n+            out, err = {capture_fixture}.readouterr()\n+            assert out == {expected!r}\n+            assert err == \"\"\n+        \"\"\"\n+    )\n+    monkeypatch.setenv(\"PYTHONIOENCODING\", f\"{encoding}:{errors}\")\n+    result = pytester.runpytest_subprocess(f\"--capture={method}\")\n+    result.assert_outcomes(passed=1)\n+\n+\n+def test_capture_wrappers_use_configured_codec() -> None:\n+    with capture.CaptureIO() as stream:\n+        assert (stream.encoding, stream.errors) == (\"UTF-8\", \"strict\")\n+    with capture.CaptureIO(encoding=\"latin-1\", errors=\"strict\") as stream:\n+        assert (stream.encoding, stream.errors) == (\"latin-1\", \"strict\")\n+        stream.write(\"b\\u00f6y\")\n+        stream.buffer.write(b\" na\\xefve\")\n+        assert stream.getvalue() == \"b\\u00f6y na\\xefve\"\n+    with capture.EncodedFile(\n+        io.BytesIO(), encoding=\"latin-1\", errors=\"strict\"\n+    ) as stream:\n+        assert (stream.encoding, stream.errors) == (\"latin-1\", \"strict\")\n+\n+\n def test_collect_captu",
+          "patch_available": true,
+          "patch_sha256": "d6faf021ab7934c6cf9789e5d157a03799253366f6ab8051996789b0ecc95b23",
+          "path": "testing/test_capture.py",
+          "status": "modified",
+          "truncated": true
+        }
+      ],
+      "limitation": "Upstream patches are archived GitHub commit API diff fragments, possibly incomplete. No base checkout was run. The source tarball has no upstream Git index.",
+      "parents": [
+        "72c941a553140a946a4fe08cf49b3372a30cea86",
+        "9be1597ec5f3dd6be68b58c3ba7b6c3f4051d382"
+      ],
+      "workspace_git": {
+        "command": [
+          "git",
+          "--no-optional-locks",
+          "-c",
+          "core.fsmonitor=false",
+          "diff",
+          "--no-ext-diff",
+          "--no-textconv",
+          "--numstat",
+          "HEAD",
+          "--"
+        ],
+        "exit_code": 0,
+        "stdout": "1\t0\t.gitignore\n17\t2\tMakefile\n41\t13\tREADME.md\n8\t10\tdocs/DEMO_SCRIPT.md\n4\t2\tdocs/REAL_CASE_EVIDENCE.md\n6\t6\tdocs/SUBMISSION_GATE.md\n37\t2\tdocs/VERIFICATION.md\n1\t1\tpyproject.toml\n119\t0\tsrc/citriage/cli.py\n107\t40\tsrc/citriage/core.py\n52\t7\tsrc/citriage/github_capture.py\n8\t3\ttests/test_core.py\n",
+        "stdout_sha256": "00ae56a1f1fa8df6e9c5eaf221507b20cd814b3625fce115ef39161c861ec7de"
+      }
+    },
+    "history": {
+      "limitation": "Only earlier, exact-selector matches from the frozen collection qualify. Empty history is explicit.",
+      "records": [],
+      "searched_cases": 3
+    }
+  },
+  "diagnosis": {
+    "evidence": [
+      "pytest-log:sha256:b98dde94fb30fdd94524028ebf80610b862e2cd3d2eac2d30c029fa1146735dc#L685"
+    ],
+    "fix_applied": false,
+    "matched_failures": [
+      "testing/test_capture.py"
+    ],
+    "reason": "all_original_selectors_and_exception_classes_matched",
+    "root_cause_verified": false,
+    "source_excerpts": [
+      "https://github.com/pytest-dev/pytest/blob/ed6e72f01a4c5a12f2abbb274204ca60f9531153/testing/test_capture.py#L1336",
+      "https://github.com/pytest-dev/pytest/blob/ed6e72f01a4c5a12f2abbb274204ca60f9531153/src/_pytest/capture.py#L1",
+      "https://github.com/pytest-dev/pytest/blob/ed6e72f01a4c5a12f2abbb274204ca60f9531153/testing/acceptance_test.py#L252"
+    ],
+    "status": "failure_reproduced",
+    "uncertainty": "This verifies observed symptoms under the recorded environment. No root cause or fix is established."
+  },
+  "duration_ms": 2280.250792,
+  "execution": {
+    "checkout_sha": "ed6e72f01a4c5a12f2abbb274204ca60f9531153",
+    "command": [
+      "/usr/local/bin/python",
+      "-m",
+      "coverage",
+      "run",
+      "-m",
+      "pytest",
+      "--color=no",
+      "--junitxml=/tmp/results.xml",
+      "--",
+      "testing/test_capture.py"
+    ],
+    "container_command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "citriage-incident-a20dbe4d0516483e9b7fa8bf45710ea1",
+      "--platform",
+      "linux/amd64",
+      "--network",
+      "none",
+      "--read-only",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--user",
+      "65534:65534",
+      "--memory",
+      "1g",
+      "--cpus",
+      "1",
+      "--pids-limit",
+      "128",
+      "--ulimit",
+      "cpu=100:100",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,size=268435456",
+      "sha256:e965ea3840bc0ecd43e46b43080ab7814c3151d9f2c1d4d54e8b966c8d534b02",
+      "[\"testing/test_capture.py\"]"
+    ],
+    "duration_s": 1.119,
+    "environment": {
+      "env": {
+        "CI": "1",
+        "HOME": "/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "/usr/local/bin:/usr/bin:/bin",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "PYTHONWARNDEFAULTENCODING": "1",
+        "TMPDIR": "/tmp"
+      },
+      "machine": "x86_64",
+      "packages": [
+        "PyYAML==6.0.4",
+        "Pygments==2.21.0",
+        "argcomplete==3.8.0",
+        "attrs==26.1.0",
+        "certifi==2026.11.20",
+        "charset-normalizer==3.5.3",
+        "coverage==7.17.5",
+        "elementpath==5.1.4",
+        "execnet==2.1.2",
+        "hypothesis==6.170.17",
+        "idna==3.20",
+        "iniconfig==2.3.1",
+        "mock==5.2.0",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pexpect==4.9.0",
+        "pip==25.0.1",
+        "pluggy==1.7.0",
+        "ptyprocess==0.7.0",
+        "pytest-xdist==3.8.0",
+        "pytest==10.0.0.dev89+ged6e72f01",
+        "requests==2.34.2",
+        "setuptools==84.2.1",
+        "sortedcontainers==2.4.0",
+        "urllib3==2.8.0",
+        "xmlschema==4.3.2"
+      ],
+      "platform": "Linux-6.12.76-linuxkit-x86_64-with-glibc2.41",
+      "python": "3.12.16"
+    },
+    "exit_code": 2,
+    "failure_kind": "collection_error",
+    "incident_id": "pytest-collection",
+    "installed_source_mismatches": [],
+    "junit_xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"1\" failures=\"0\" skipped=\"0\" tests=\"1\" time=\"0.347\" timestamp=\"2026-11-30T10:15:09.994902+00:00\" hostname=\"86baeb0fc0da\"><testcase classname=\"\" name=\"testing.test_capture\" time=\"0.000\"><error message=\"collection failure\">/usr/local/lib/python3.12/site-packages/_pytest/python.py:534: in importtestmodule\n    mod = import_path(\n/usr/local/lib/python3.12/site-packages/_pytest/pathlib.py:640: in import_path\n    importlib.import_module(module_name)\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n&lt;frozen importlib._bootstrap&gt;:1387: in _gcd_import\n    ???\n&lt;frozen importlib._bootstrap&gt;:1360: in _find_and_load\n    ???\n&lt;frozen importlib._bootstrap&gt;:1331: in _find_and_load_unlocked\n    ???\n&lt;frozen importlib._bootstrap&gt;:935: in _load_unlocked\n    ???\n/usr/local/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:176: in exec_module\n    source_hash, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:339: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/ast.py:52: in parse\n    return compile(source, filename, mode, flags,\nE     File \"/tmp/checkout/testing/test_capture.py\", line 1339\nE       script = pytester.makepyfile(\nE       ^^^^^^\nE   IndentationError: expected an indented block after function definition on line 1338</error></testcase></testsuite></testsuites>",
+    "limitation": "Upstream Ubuntu GitHub runner differs from the disposable Docker image.",
+    "matched_failures": [
+      "testing/test_capture.py"
+    ],
+    "observed_failures": [
+      {
+        "message": "IndentationError: expected an indented block after function definition on line 1338",
+        "test": "testing/test_capture.py"
+      }
+    ],
+    "peak_test_process_rss_kib": 74484,
+    "schema_version": 1,
+    "source_manifest_changes": [],
+    "source_manifest_sha256": "06ac041de27465e9ae12c0ee02f69126a61abc4b35e0a4cf0bdc8084f2e2486d",
+    "source_sha256_after": "b3a6c17eac79d29ef4ba875fc29bc0532edefd692b47b47f28065ca851d3222e",
+    "source_sha256_before": "b3a6c17eac79d29ef4ba875fc29bc0532edefd692b47b47f28065ca851d3222e",
+    "status": "reproduced",
+    "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-10.0.0.dev89+ged6e72f01, pluggy-1.7.0\nrootdir: /tmp/checkout\nconfigfile: pyproject.toml\ncollected 0 items / 1 error\n\n==================================== ERRORS ====================================\n___________________ ERROR collecting testing/test_capture.py ___________________\n/usr/local/lib/python3.12/site-packages/_pytest/python.py:534: in importtestmodule\n    mod = import_path(\n/usr/local/lib/python3.12/site-packages/_pytest/pathlib.py:640: in import_path\n    importlib.import_module(module_name)\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\n/usr/local/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:176: in exec_module\n    source_hash, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/site-packages/_pytest/assertion/rewrite.py:339: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/local/lib/python3.12/ast.py:52: in parse\n    return compile(source, filename, mode, flags,\nE     File \"/tmp/checkout/testing/test_capture.py\", line 1339\nE       script = pytester.makepyfile(\nE       ^^^^^^\nE   IndentationError: expected an indented block after function definition on line 1338\n--------------------- generated xml file: /tmp/results.xml ---------------------\n=========================== short test summary info ============================\nERROR testing/test_capture.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.33s ===============================\n",
+    "timed_out": false
+  },
+  "integrity": {
+    "git_index_unchanged": true,
+    "inputs_unchanged": true,
+    "upstream_git_index": "not present in archived source; exact source and installed-code checks are recorded instead",
+    "workspace_git_index_sha256_after": "08f3f683ccd5cd3a55f7831ade6a0345079441442caee0f2bb35a74ac9f8c6bb",
+    "workspace_git_index_sha256_before": "08f3f683ccd5cd3a55f7831ade6a0345079441442caee0f2bb35a74ac9f8c6bb"
+  },
+  "mode": "sie",
+  "outputs": {
+    "junit_xml": {
+      "path": "junit.xml",
+      "sha256": "2b2847742b5009032481ea123b2a6127d47adf894d6ac0996cfb1f0da33eee8f"
+    },
+    "stdout": {
+      "path": "stdout.log",
+      "sha256": "05015b04dfea6bcbac4ef9fa62f217ef93e976c3849b5d175ce2bbb90335d294"
+    }
+  },
+  "plan": {
+    "container_timeout_s": 120,
+    "image_build_timeout_s": 600,
+    "max_source_files": 6,
+    "max_tests": 3,
+    "max_tool_calls": 16,
+    "model_timeout_s": 30,
+    "selectors": [
+      "testing/test_capture.py"
+    ],
+    "steps": [
+      "Inspect exact checkout source and recorded commit diff; preserve source citations.",
+      "Run only the approved plan in the pinned offline container.",
+      "Compare original selectors and exception classes; check environment and source identities.",
+      "Stop after one verification. Preserve uncertainty and save outputs; never apply a patch."
+    ],
+    "test_timeout_s": 90,
+    "tool_dispatch_budget_s": 240
+  },
+  "schema_version": "2.0",
+  "source": {
+    "checkout_sha": "ed6e72f01a4c5a12f2abbb274204ca60f9531153",
+    "job_id": 140365429863,
+    "job_url": "https://github.com/pytest-dev/pytest/actions/runs/45956861452/job/140365429863",
+    "manifest_sha256": "d51fb4d8294c307e7b595b8472defcb5d8db809971ded71482a72baa2a89ce71",
+    "origin": "authentic_upstream_ci",
+    "run_id": 45956861452,
+    "sha256": "b98dde94fb30fdd94524028ebf80610b862e2cd3d2eac2d30c029fa1146735dc",
+    "verified": true
+  },
+  "stop_reason": "verification_complete",
+  "tool_calls": [
+    {
+      "arguments": {},
+      "duration_ms": 73.107375,
+      "id": "TOOL-001",
+      "result_sha256": "18c70bbb6c06634a49ff9a08924f0e9230a32dfadfbccbfe7e374fdb2e2fcb7a",
+      "status": "completed",
+      "tool": "inspect_evidence"
+    },
+    {
+      "arguments": {},
+      "duration_ms": 20.352375,
+      "id": "TOOL-002",
+      "result_sha256": "dfbae4472edeef0ee39cbe0d6672590734878be8ed2e685b01675e278a106ea4",
+      "status": "completed",
+      "tool": "read_git_diff"
+    },
+    {
+      "arguments": {},
+      "duration_ms": 23.051375,
+      "id": "TOOL-003",
+      "result_sha256": "0450bca2bc83415bcb23a1911acaf065dd676fb8005c27b95feb77fa2e12dbab",
+      "status": "completed",
+      "tool": "lookup_history"
+    },
+    {
+      "arguments": {
+        "history": [],
+        "log": {
+          "sha256": "b98dde94fb30fdd94524028ebf80610b862e2cd3d2eac2d30c029fa1146735dc",
+          "source": "<PROJECT>/cases/real-ci/pytest-collection/job.log"
+        }
+      },
+      "duration_ms": 4.009875,
+      "id": "TOOL-004",
+      "result_sha256": "f199e9b4fb6614c3c3df143e58815e485113ccc9e7cfc077da682a39b8c3aeb4",
+      "status": "completed",
+      "tool": "parse_ci"
+    },
+    {
+      "arguments": {
+        "line": 1339,
+        "path": "testing/test_capture.py"
+      },
+      "duration_ms": 24.867917,
+      "id": "TOOL-005",
+      "result_sha256": "1e8b2e39624dd23cfd8c1a2bd768917dd22b7794a4428ee6eb00dc8d5082e0a1",
+      "status": "completed",
+      "tool": "read_source"
+    },
+    {
+      "arguments": {
+        "line": 4,
+        "path": "src/_pytest/capture.py"
+      },
+      "duration_ms": 22.617708,
+      "id": "TOOL-006",
+      "result_sha256": "58aa9e50b9584258b98a40ab83bb52622dee680ef8b8f855bfa2239c2a45f0a3",
+      "status": "completed",
+      "tool": "read_source"
+    },
+    {
+      "arguments": {
+        "line": 255,
+        "path": "testing/acceptance_test.py"
+      },
+      "duration_ms": 24.120417,
+      "id": "TOOL-007",
+      "result_sha256": "5de98500af49f9909c170c8909112522d07e85cd661d75653d6b947cbfc7f9ab",
+      "status": "completed",
+      "tool": "read_source"
+    },
+    {
+      "arguments": {
+        "endpoint": "http://127.0.0.1:18080",
+        "history": [],
+        "log": {
+          "sha256": "b98dde94fb30fdd94524028ebf80610b862e2cd3d2eac2d30c029fa1146735dc",
+          "source": "<PROJECT>/cases/real-ci/pytest-collection/job.log"
+        },
+        "mode": "sie"
+      },
+      "duration_ms": 3.863458,
+      "id": "TOOL-008",
+      "result_sha256": "7836b09cc22fae88106ab75ff96d1d75c516cfa7d22e05af6485767d0fea376b",
+      "status": "completed",
+      "tool": "rank_candidates"
+    },
+    {
+      "arguments": {
+        "approved": true,
+        "selectors": [
+          "testing/test_capture.py"
+        ]
+      },
+      "duration_ms": 2036.038667,
+      "id": "TOOL-009",
+      "result_sha256": "a83956bde44214fcf5a77d5a3b9bacaf6b6e9c06d308ba1bed2cc01cefad0642",
+      "status": "completed",
+      "tool": "execute_tests"
+    }
+  ],
+  "triage": {
+    "audit": [
+      {
+        "action": "parse_ci",
+        "found_failures": 1
+      },
+      {
+        "action": "evidence_lookup",
+        "eligible_candidates": 1
+      },
+      {
+        "action": "sie_rerank",
+        "calls": 0,
+        "fallback": false,
+        "reason": "not enough eligible candidates",
+        "used": false
+      }
+    ],
+    "candidate_tests": [
+      "testing/test_capture.py"
+    ],
+    "chronology": {
+      "checked": true,
+      "ci_time": "2026-11-27T07:13:22Z"
+    },
+    "ci_failures": [
+      {
+        "log_line": 685,
+        "message": "IndentationError: expected an indented block after function definition on line 1338",
+        "selector": "testing/test_capture.py"
+      }
+    ],
+    "ci_trace_paths": [
+      {
+        "line": 339,
+        "path": ".tox/py312-coverage/lib/python3.12/site-packages/_pytest/assertion/rewrite.py"
+      },
+      {
+        "line": 640,
+        "path": ".tox/py312-coverage/lib/python3.12/site-packages/_pytest/pathlib.py"
+      },
+      {
+        "line": 534,
+        "path": "31m.tox/py312-coverage/lib/python3.12/site-packages/_pytest/python.py"
+      },
+      {
+        "line": 52,
+        "path": "opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ast.py"
+      },
+      {
+        "line": 90,
+        "path": "opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/importlib/__init__.py"
+      }
+    ],
+    "evidence": {
+      "current_ci_failing_selectors": 1,
+      "historically_supported_selectors": [],
+      "historically_supported_tests": 0
+    },
+    "execution": {
+      "status": "not_requested"
+    },
+    "failure_groups": [
+      {
+        "count": 1,
+        "exception_type": "IndentationError",
+        "interpretation": "Shared exception class, not proof of a shared root cause",
+        "tests": [
+          "testing/test_capture.py"
+        ]
+      }
+    ],
+    "limitations": [
+      "Recommendations rely only on explicit failures in this CI observation; root cause and historical relevance are unverified."
+    ],
+    "recommendations": [
+      {
+        "evidence_tier": 4,
+        "reasons": [
+          "CI directly reports failed selector testing/test_capture.py (line 685)"
+        ],
+        "records": [
+          {
+            "evidence_kind": "observed_current_ci",
+            "id": "CI-b98dde94fb30-001",
+            "paths": [
+              "testing/test_capture.py"
+            ],
+            "source": "pytest-log:sha256:b98dde94fb30fdd94524028ebf80610b862e2cd3d2eac2d30c029fa1146735dc#L685",
+            "summary": "IndentationError: expected an indented block after function definition on line 1338",
+            "test": "testing/test_capture.py",
+            "timestamp": "2026-11-27T07:13:22Z"
+          }
+        ],
+        "test": "testing/test_capture.py"
+      }
+    ],
+    "schema_version": "1.1",
+    "sie": {
+      "calls": 0,
+      "fallback": false,
+      "reason": "not enough eligible candidates",
+      "used": false
+    },
+    "source_format": "pytest-log",
+    "source_sha256": "b98dde94fb30fdd94524028ebf80610b862e2cd3d2eac2d30c029fa1146735dc",
+    "source_traceback_frames": [
+      {
+        "allowed_source": "testing/test_capture.py",
+        "ambiguous": false,
+        "line": 1339,
+        "reported_path": "/home/runner/work/pytest/pytest/testing/test_capture.py"
+      }
+    ],
+    "status": "candidates",
+    "uncovered_ci_failures": [],
+    "unexplained_trace_paths": [
+      ".tox/py312-coverage/lib/python3.12/site-packages/_pytest/assertion/rewrite.py",
+      ".tox/py312-coverage/lib/python3.12/site-packages/_pytest/pathlib.py",
+      "31m.tox/py312-coverage/lib/python3.12/site-packages/_pytest/python.py",
+      "opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ast.py",
+      "opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/importlib/__init__.py"
+    ]
+  }
+}

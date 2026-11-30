@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "id": "pytest-basetemp",
+      "manifest": "pytest-basetemp/manifest.json",
+      "sha256": "189232f05283351422cb3554e0798202483f00bf366f4b0433d78ffb4dd15191"
+    },
+    {
+      "id": "pytest-terminal",
+      "manifest": "pytest-terminal/manifest.json",
+      "sha256": "43596c44e649284475e5f2377b2d256af5351b8b625b8f2469973ea664360d2d"
+    },
+    {
+      "id": "pytest-collection",
+      "manifest": "pytest-collection/manifest.json",
+      "sha256": "d51fb4d8294c307e7b595b8472defcb5d8db809971ded71482a72baa2a89ce71"
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,132 @@
+{
+  "check_run_url": "https://api.github.com/repos/pytest-dev/pytest/check-runs/141293748803",
+  "completed_at": "2026-11-29T09:21:18Z",
+  "conclusion": "failure",
+  "created_at": "2026-11-29T09:11:45Z",
+  "head_branch": "fix-12731-pytester-basetemp",
+  "head_sha": "b7cd93c1ab3379a242dcd2a52a840eac5eec90b0",
+  "html_url": "https://github.com/pytest-dev/pytest/actions/runs/46246153648/job/141293748803",
+  "id": 141293748803,
+  "labels": [
+    "ubuntu-latest"
+  ],
+  "name": "build (ubuntu-py312)",
+  "node_id": "CR_kwDOAjwLdc8AAAAg5cOCQw",
+  "run_attempt": 1,
+  "run_id": 46246153648,
+  "run_url": "https://api.github.com/repos/pytest-dev/pytest/actions/runs/46246153648",
+  "runner_group_id": 0,
+  "runner_group_name": "GitHub Actions",
+  "runner_id": 1000470967,
+  "runner_name": "GitHub Actions 1000470967",
+  "started_at": "2026-11-29T09:13:44Z",
+  "status": "completed",
+  "steps": [
+    {
+      "completed_at": "2026-11-29T09:13:46Z",
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1,
+      "started_at": "2026-11-29T09:13:44Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-29T09:13:50Z",
+      "conclusion": "success",
+      "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 2,
+      "started_at": "2026-11-29T09:13:46Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-29T09:13:51Z",
+      "conclusion": "success",
+      "name": "Download Package",
+      "number": 3,
+      "started_at": "2026-11-29T09:13:50Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-29T09:13:52Z",
+      "conclusion": "success",
+      "name": "Set up Python 3.12",
+      "number": 4,
+      "started_at": "2026-11-29T09:13:51Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-29T09:13:54Z",
+      "conclusion": "success",
+      "name": "Set up tox",
+      "number": 5,
+      "started_at": "2026-11-29T09:13:52Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-29T09:13:54Z",
+      "conclusion": "skipped",
+      "name": "Test without coverage",
+      "number": 6,
+      "started_at": "2026-11-29T09:13:54Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-29T09:21:17Z",
+      "conclusion": "failure",
+      "name": "Test with coverage",
+      "number": 7,
+      "started_at": "2026-11-29T09:13:54Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-29T09:21:17Z",
+      "conclusion": "skipped",
+      "name": "Upload coverage to Codecov",
+      "number": 8,
+      "started_at": "2026-11-29T09:21:17Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-29T09:21:17Z",
+      "conclusion": "skipped",
+      "name": "Upload JUnit report to Codecov",
+      "number": 9,
+      "started_at": "2026-11-29T09:21:17Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-29T09:21:17Z",
+      "conclusion": "success",
+      "name": "Post Set up tox",
+      "number": 16,
+      "started_at": "2026-11-29T09:21:17Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-29T09:21:17Z",
+      "conclusion": "skipped",
+      "name": "Post Set up Python 3.12",
+      "number": 17,
+      "started_at": "2026-11-29T09:21:17Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-29T09:21:17Z",
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "number": 18,
+      "started_at": "2026-11-29T09:21:17Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-11-29T09:21:17Z",
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 19,
+      "started_at": "2026-11-29T09:21:17Z",
+      "status": "completed"
+    }
+  ],
+  "url": "https://api.github.com/repos/pytest-dev/pytest/actions/jobs/141293748803",
+  "workflow_name": "test"
+}

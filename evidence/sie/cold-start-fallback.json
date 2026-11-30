@@ -1,0 +1,276 @@
+{
+  "schema_version": "1.1",
+  "status": "candidates",
+  "source_format": "pytest-log",
+  "source_sha256": "bdc27e3609e741acfea03552bf7253d15f8c03c2ca5dbb655d5e1a8787b96215",
+  "ci_failures": [
+    {
+      "selector": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+      "message": "AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}",
+      "log_line": 1135
+    },
+    {
+      "selector": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+      "message": "AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}",
+      "log_line": 1142
+    }
+  ],
+  "failure_groups": [
+    {
+      "exception_type": "AssertionError",
+      "tests": [
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]"
+      ],
+      "count": 2,
+      "interpretation": "Shared exception class, not proof of a shared root cause"
+    }
+  ],
+  "ci_trace_paths": [
+    {
+      "path": "home/runner/work/pytest/pytest/.tox/py312-coverage/lib/python3.12/site-packages/_pytest/fixtures.py",
+      "line": 2114
+    },
+    {
+      "path": "opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py",
+      "line": 1026
+    },
+    {
+      "path": "tmp/pytest-of-runner/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py",
+      "line": 18
+    },
+    {
+      "path": "tmp/pytest-of-runner/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py",
+      "line": 18
+    },
+    {
+      "path": "tmp/pytest-of-runner/pytest-0/test_show_fixtures_deprecated_nodeid_fixture0/conftest.py",
+      "line": 4
+    },
+    {
+      "path": "tmp/pytest-of-runner/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0/test_inner.py",
+      "line": 6
+    }
+  ],
+  "chronology": {
+    "ci_time": null,
+    "checked": false
+  },
+  "evidence": {
+    "current_ci_failing_selectors": 2,
+    "historically_supported_tests": 0,
+    "historically_supported_selectors": []
+  },
+  "recommendations": [
+    {
+      "test": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+      "evidence_tier": 4,
+      "reasons": [
+        "CI directly reports failed selector testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess] (line 1135)",
+        "recorded path for failing selector testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]"
+      ],
+      "records": [
+        {
+          "id": "CI-bdc27e3609e7-001",
+          "test": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+          "paths": [
+            "testing/test_pytester.py"
+          ],
+          "summary": "AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}",
+          "source": "pytest-log:sha256:bdc27e3609e741acfea03552bf7253d15f8c03c2ca5dbb655d5e1a8787b96215#L1135",
+          "timestamp": "not-provided",
+          "evidence_kind": "observed_current_ci"
+        }
+      ]
+    },
+    {
+      "test": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+      "evidence_tier": 4,
+      "reasons": [
+        "recorded path for failing selector testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+        "CI directly reports failed selector testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess] (line 1142)"
+      ],
+      "records": [
+        {
+          "id": "CI-bdc27e3609e7-002",
+          "test": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+          "paths": [
+            "testing/test_pytester.py"
+          ],
+          "summary": "AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}",
+          "source": "pytest-log:sha256:bdc27e3609e741acfea03552bf7253d15f8c03c2ca5dbb655d5e1a8787b96215#L1142",
+          "timestamp": "not-provided",
+          "evidence_kind": "observed_current_ci"
+        }
+      ]
+    }
+  ],
+  "uncovered_ci_failures": [],
+  "unexplained_trace_paths": [
+    "home/runner/work/pytest/pytest/.tox/py312-coverage/lib/python3.12/site-packages/_pytest/fixtures.py",
+    "opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py",
+    "tmp/pytest-of-runner/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py",
+    "tmp/pytest-of-runner/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py",
+    "tmp/pytest-of-runner/pytest-0/test_show_fixtures_deprecated_nodeid_fixture0/conftest.py",
+    "tmp/pytest-of-runner/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0/test_inner.py"
+  ],
+  "sie": {
+    "used": false,
+    "calls": 0,
+    "fallback": true,
+    "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "endpoint": "http://127.0.0.1:18080",
+    "input_count": 2,
+    "not_scored": 0,
+    "query": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]: AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}\ntesting/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]: AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}",
+    "input_candidates": [
+      {
+        "id": "TEST-74483a7ab9555d66b1d88cd3",
+        "test": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+        "tier": 4,
+        "record_ids": [
+          "CI-bdc27e3609e7-001"
+        ],
+        "text": "test=testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]\nAssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}"
+      },
+      {
+        "id": "TEST-c631133b709c308228ce9317",
+        "test": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+        "tier": 4,
+        "record_ids": [
+          "CI-bdc27e3609e7-002"
+        ],
+        "text": "test=testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]\nAssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}"
+      }
+    ],
+    "http_attempts": [
+      {
+        "status": 503,
+        "latency_ms": 14.225791,
+        "authorization_present": false
+      },
+      {
+        "status": 503,
+        "latency_ms": 8.077917,
+        "authorization_present": false
+      },
+      {
+        "status": 503,
+        "latency_ms": 6.689875,
+        "authorization_present": false
+      },
+      {
+        "status": 503,
+        "latency_ms": 7.675083,
+        "authorization_present": false
+      },
+      {
+        "status": 503,
+        "latency_ms": 4.492708,
+        "authorization_present": false
+      },
+      {
+        "status": 503,
+        "latency_ms": 4.69,
+        "authorization_present": false
+      },
+      {
+        "status": 503,
+        "latency_ms": 3.654167,
+        "authorization_present": false
+      }
+    ],
+    "sdk_version": "0.11.3",
+    "reason": "sie_unavailable",
+    "error_type": "ModelLoadingError",
+    "duration_ms": 30203.144875
+  },
+  "execution": {
+    "status": "not_requested"
+  },
+  "audit": [
+    {
+      "action": "parse_ci",
+      "found_failures": 2
+    },
+    {
+      "action": "evidence_lookup",
+      "eligible_candidates": 2
+    },
+    {
+      "action": "sie_rerank",
+      "used": false,
+      "calls": 0,
+      "fallback": true,
+      "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "endpoint": "http://127.0.0.1:18080",
+      "input_count": 2,
+      "not_scored": 0,
+      "query": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]: AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}\ntesting/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]: AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}",
+      "input_candidates": [
+        {
+          "id": "TEST-74483a7ab9555d66b1d88cd3",
+          "test": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+          "tier": 4,
+          "record_ids": [
+            "CI-bdc27e3609e7-001"
+          ],
+          "text": "test=testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]\nAssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}"
+        },
+        {
+          "id": "TEST-c631133b709c308228ce9317",
+          "test": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+          "tier": 4,
+          "record_ids": [
+            "CI-bdc27e3609e7-002"
+          ],
+          "text": "test=testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]\nAssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}"
+        }
+      ],
+      "http_attempts": [
+        {
+          "status": 503,
+          "latency_ms": 14.225791,
+          "authorization_present": false
+        },
+        {
+          "status": 503,
+          "latency_ms": 8.077917,
+          "authorization_present": false
+        },
+        {
+          "status": 503,
+          "latency_ms": 6.689875,
+          "authorization_present": false
+        },
+        {
+          "status": 503,
+          "latency_ms": 7.675083,
+          "authorization_present": false
+        },
+        {
+          "status": 503,
+          "latency_ms": 4.492708,
+          "authorization_present": false
+        },
+        {
+          "status": 503,
+          "latency_ms": 4.69,
+          "authorization_present": false
+        },
+        {
+          "status": 503,
+          "latency_ms": 3.654167,
+          "authorization_present": false
+        }
+      ],
+      "sdk_version": "0.11.3",
+      "reason": "sie_unavailable",
+      "error_type": "ModelLoadingError",
+      "duration_ms": 30203.144875
+    }
+  ],
+  "limitations": [
+    "Recommendations rely only on explicit failures in this CI observation; root cause and historical relevance are unverified."
+  ]
+}

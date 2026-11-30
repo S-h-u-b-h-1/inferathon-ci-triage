@@ -1,0 +1,4 @@
+pytest-basetemp · c666c83bfdd917d3e1e90753350b707e1bfc0825 · reproduced
+pytest-terminal · c484767c1180c3394b5f86c74a72a9a672544dc7 · reproduced
+pytest-collection · ed6e72f01a4c5a12f2abbb274204ca60f9531153 · reproduced
+Evidence valid 3/3; reproduced 3/3; results saved; evidence unchanged True

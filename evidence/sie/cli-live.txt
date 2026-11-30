@@ -1,0 +1,9 @@
+CI Triage Agent — evidence-backed incident report
+Status: candidates
+1. testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess] (tier 4)
+   [observed_current_ci] CI-bdc27e3609e7-002: pytest-log:sha256:bdc27e3609e741acfea03552bf7253d15f8c03c2ca5dbb655d5e1a8787b96215#L1142 | AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}
+2. testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess] (tier 4)
+   [observed_current_ci] CI-bdc27e3609e7-001: pytest-log:sha256:bdc27e3609e741acfea03552bf7253d15f8c03c2ca5dbb655d5e1a8787b96215#L1135 | AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}
+Limit: Recommendations rely only on explicit failures in this CI observation; root cause and historical relevance are unverified.
+SIE used: True
+Verification: not_requested

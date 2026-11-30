@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="1.141" timestamp="2026-11-30T09:14:33.496797+00:00" hostname="a5bd788e238e"><testcase classname="testing.test_terminal" name="test_teardown_output_summary_scans_reports_linearly[P-passed--pass]" time="0.125"><failure message="ValueError: Pytest terminal summary report not found. Plugins that modify pytest's terminal output can break outcome parsing. Disable the plugin for the test run, for example with `-p no:&lt;plugin&gt;`, or disable plugin autoloading with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`.">pytester = &lt;Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/test_teardown_output_summary_scans_reports_linearly0')&gt;
+report_chars = 'P', outcome = 'passed', mark = '', statement = 'pass'
+
+    @pytest.mark.parametrize(
+        ("report_chars", "outcome", "mark", "statement"),
+        [
+            ("P", "passed", "", "pass"),
+            ("X", "xpassed", "@pytest.mark.xfail(strict=False)", "pass"),
+            ("f", "failed", "", "assert False"),
+        ],
+    )
+    def test_teardown_output_summary_scans_reports_linearly(
+        pytester: Pytester, report_chars: str, outcome: str, mark: str, statement: str
+    ) -&gt; None:
+        pytester.makeconftest(
+            """
+            from pathlib import Path
+            import pytest
+    
+            class CountingReports(list):
+                visits = 0
+    
+                def __iter__(self):
+                    for report in super().__iter__():
+                        self.visits += 1
+                        yield report
+    
+            @pytest.hookimpl(wrapper=True, tryfirst=True)
+            def pytest_terminal_summary(terminalreporter):
+                reports = CountingReports(terminalreporter.stats.get("", ()))
+                terminalreporter.stats[""] = reports
+                yield
+                Path("report-visits.txt").write_text(f"{reports.visits} {len(reports)}")
+            """
+        )
+        pytester.makepyfile(
+            f"""
+            import pytest
+    
+            @pytest.fixture(autouse=True)
+            def teardown_output(request):
+                yield
+                print(f"teardown-{{request.node.callspec.params['number']}}")
+    
+            @pytest.mark.parametrize("number", range(30))
+            {mark}
+            def test_case(number):
+                {statement}
+            """
+        )
+        result = pytester.runpytest(f"-r{report_chars}")
+&gt;       result.assert_outcomes(**{outcome: 30})
+
+/tmp/checkout/testing/test_terminal.py:1520: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/site-packages/_pytest/pytester.py:570: in parseoutcomes
+    return self.parse_summary_nouns(self.outlines)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class '_pytest.pytester.RunResult'&gt;
+lines = ['============================= test session starts ==============================', 'platform linux -- Python 3.12.16...ly0', 'collected 30 items', '', 'test_teardown_output_summary_scans_reports_linearly.py ................. [ 56%]', ...]
+
+    @classmethod
+    def parse_summary_nouns(cls, lines) -&gt; dict[str, int]:
+        """Extract the nouns from a pytest terminal summary line.
+    
+        It always returns the plural noun for consistency::
+    
+            ======= 1 failed, 1 passed, 1 warning, 1 error in 0.13s ====
+    
+        Will return ``{"failed": 1, "passed": 1, "warnings": 1, "errors": 1}``.
+        """
+        for line in reversed(lines):
+            if rex_session_duration.search(line):
+                outcomes = rex_outcome.findall(line)
+                ret = {noun: int(count) for (count, noun) in outcomes}
+                break
+        else:
+&gt;           raise ValueError(
+                "Pytest terminal summary report not found. "
+                "Plugins that modify pytest's terminal output can break outcome "
+                "parsing. Disable the plugin for the test run, for example with "
+                "`-p no:&lt;plugin&gt;`, or disable plugin autoloading with "
+                "`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`."
+            )
+E           ValueError: Pytest terminal summary report not found. Plugins that modify pytest's terminal output can break outcome parsing. Disable the plugin for the test run, for example with `-p no:&lt;plugin&gt;`, or disable plugin autoloading with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`.
+
+/usr/local/lib/python3.12/site-packages/_pytest/pytester.py:588: ValueError</failure></testcase><testcase classname="testing.test_terminal" name="test_teardown_output_summary_scans_reports_linearly[X-xpassed-@pytest.mark.xfail(strict=False)-pass]" time="0.114"><failure message="ValueError: Pytest terminal summary report not found. Plugins that modify pytest's terminal output can break outcome parsing. Disable the plugin for the test run, for example with `-p no:&lt;plugin&gt;`, or disable plugin autoloading with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`.">pytester = &lt;Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/test_teardown_output_summary_scans_reports_linearly1')&gt;
+report_chars = 'X', outcome = 'xpassed'
+mark = '@pytest.mark.xfail(strict=False)', statement = 'pass'
+
+    @pytest.mark.parametrize(
+        ("report_chars", "outcome", "mark", "statement"),
+        [
+            ("P", "passed", "", "pass"),
+            ("X", "xpassed", "@pytest.mark.xfail(strict=False)", "pass"),
+            ("f", "failed", "", "assert False"),
+        ],
+    )
+    def test_teardown_output_summary_scans_reports_linearly(
+        pytester: Pytester, report_chars: str, outcome: str, mark: str, statement: str
+    ) -&gt; None:
+        pytester.makeconftest(
+            """
+            from pathlib import Path
+            import pytest
+    
+            class CountingReports(list):
+                visits = 0
+    
+                def __iter__(self):
+                    for report in super().__iter__():
+                        self.visits += 1
+                        yield report
+    
+            @pytest.hookimpl(wrapper=True, tryfirst=True)
+            def pytest_terminal_summary(terminalreporter):
+                reports = CountingReports(terminalreporter.stats.get("", ()))
+                terminalreporter.stats[""] = reports
+                yield
+                Path("report-visits.txt").write_text(f"{reports.visits} {len(reports)}")
+            """
+        )
+        pytester.makepyfile(
+            f"""
+            import pytest
+    
+            @pytest.fixture(autouse=True)
+            def teardown_output(request):
+                yield
+                print(f"teardown-{{request.node.callspec.params['number']}}")
+    
+            @pytest.mark.parametrize("number", range(30))
+            {mark}
+            def test_case(number):
+                {statement}
+            """
+        )
+        result = pytester.runpytest(f"-r{report_chars}")
+&gt;       result.assert_outcomes(**{outcome: 30})
+
+/tmp/checkout/testing/test_terminal.py:1520: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/site-packages/_pytest/pytester.py:570: in parseoutcomes
+    return self.parse_summary_nouns(self.outlines)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class '_pytest.pytester.RunResult'&gt;
+lines = ['============================= test session starts ==============================', 'platform linux -- Python 3.12.16...ly1', 'collected 30 items', '', 'test_teardown_output_summary_scans_reports_linearly.py XXXXXXXXXXXXXXXXX [ 56%]', ...]
+
+    @classmethod
+    def parse_summary_nouns(cls, lines) -&gt; dict[str, int]:
+        """Extract the nouns from a pytest terminal summary line.
+    
+        It always returns the plural noun for consistency::
+    
+            ======= 1 failed, 1 passed, 1 warning, 1 error in 0.13s ====
+    
+        Will return ``{"failed": 1, "passed": 1, "warnings": 1, "errors": 1}``.
+        """
+        for line in reversed(lines):
+            if rex_session_duration.search(line):
+                outcomes = rex_outcome.findall(line)
+                ret = {noun: int(count) for (count, noun) in outcomes}
+                break
+        else:
+&gt;           raise ValueError(
+                "Pytest terminal summary report not found. "
+                "Plugins that modify pytest's terminal output can break outcome "
+                "parsing. Disable the plugin for the test run, for example with "
+                "`-p no:&lt;plugin&gt;`, or disable plugin autoloading with "
+                "`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`."
+            )
+E           ValueError: Pytest terminal summary report not found. Plugins that modify pytest's terminal output can break outcome parsing. Disable the plugin for the test run, for example with `-p no:&lt;plugin&gt;`, or disable plugin autoloading with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`.
+
+/usr/local/lib/python3.12/site-packages/_pytest/pytester.py:588: ValueError</failure></testcase><testcase classname="testing.test_terminal" name="test_teardown_output_summary_scans_reports_linearly[f-failed--assert False]" time="0.173"><failure message="ValueError: Pytest terminal summary report not found. Plugins that modify pytest's terminal output can break outcome parsing. Disable the plugin for the test run, for example with `-p no:&lt;plugin&gt;`, or disable plugin autoloading with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`.">pytester = &lt;Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/test_teardown_output_summary_scans_reports_linearly2')&gt;
+report_chars = 'f', outcome = 'failed', mark = '', statement = 'assert False'
+
+    @pytest.mark.parametrize(
+        ("report_chars", "outcome", "mark", "statement"),
+        [
+            ("P", "passed", "", "pass"),
+            ("X", "xpassed", "@pytest.mark.xfail(strict=False)", "pass"),
+            ("f", "failed", "", "assert False"),
+        ],
+    )
+    def test_teardown_output_summary_scans_reports_linearly(
+        pytester: Pytester, report_chars: str, outcome: str, mark: str, statement: str
+    ) -&gt; None:
+        pytester.makeconftest(
+            """
+            from pathlib import Path
+            import pytest
+    
+            class CountingReports(list):
+                visits = 0
+    
+                def __iter__(self):
+                    for report in super().__iter__():
+                        self.visits += 1
+                        yield report
+    
+            @pytest.hookimpl(wrapper=True, tryfirst=True)
+            def pytest_terminal_summary(terminalreporter):
+                reports = CountingReports(terminalreporter.stats.get("", ()))
+                terminalreporter.stats[""] = reports
+                yield
+                Path("report-visits.txt").write_text(f"{reports.visits} {len(reports)}")
+            """
+        )
+        pytester.makepyfile(
+            f"""
+            import pytest
+    
+            @pytest.fixture(autouse=True)
+            def teardown_output(request):
+                yield
+                print(f"teardown-{{request.node.callspec.params['number']}}")
+    
+            @pytest.mark.parametrize("number", range(30))
+            {mark}
+            def test_case(number):
+                {statement}
+            """
+        )
+        result = pytester.runpytest(f"-r{report_chars}")
+&gt;       result.assert_outcomes(**{outcome: 30})
+
+/tmp/checkout/testing/test_terminal.py:1520: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/site-packages/_pytest/pytester.py:570: in parseoutcomes
+    return self.parse_summary_nouns(self.outlines)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cls = &lt;class '_pytest.pytester.RunResult'&gt;
+lines = ['============================= test session starts ==============================', 'platform linux -- Python 3.12.16...ly2', 'collected 30 items', '', 'test_teardown_output_summary_scans_reports_linearly.py FFFFFFFFFFFFFFFFF [ 56%]', ...]
+
+    @classmethod
+    def parse_summary_nouns(cls, lines) -&gt; dict[str, int]:
+        """Extract the nouns from a pytest terminal summary line.
+    
+        It always returns the plural noun for consistency::
+    
+            ======= 1 failed, 1 passed, 1 warning, 1 error in 0.13s ====
+    
+        Will return ``{"failed": 1, "passed": 1, "warnings": 1, "errors": 1}``.
+        """
+        for line in reversed(lines):
+            if rex_session_duration.search(line):
+                outcomes = rex_outcome.findall(line)
+                ret = {noun: int(count) for (count, noun) in outcomes}
+                break
+        else:
+&gt;           raise ValueError(
+                "Pytest terminal summary report not found. "
+                "Plugins that modify pytest's terminal output can break outcome "
+                "parsing. Disable the plugin for the test run, for example with "
+                "`-p no:&lt;plugin&gt;`, or disable plugin autoloading with "
+                "`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`."
+            )
+E           ValueError: Pytest terminal summary report not found. Plugins that modify pytest's terminal output can break outcome parsing. Disable the plugin for the test run, for example with `-p no:&lt;plugin&gt;`, or disable plugin autoloading with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`.
+
+/usr/local/lib/python3.12/site-packages/_pytest/pytester.py:588: ValueError</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,70 @@
+{
+  "audit": [
+    {
+      "action": "parse_ci",
+      "found_failures": 1
+    },
+    {
+      "action": "evidence_lookup",
+      "eligible_candidates": 1
+    },
+    {
+      "action": "sie_rerank",
+      "reason": "fixture mode",
+      "used": false
+    },
+    {
+      "action": "verify_selected_tests",
+      "status": "blocked"
+    }
+  ],
+  "chronology": {
+    "checked": true,
+    "ci_time": "2026-12-01T00:00:00+05:30"
+  },
+  "ci_failures": [
+    {
+      "log_line": 12,
+      "message": "assert False",
+      "selector": "tests/test_rules.py::test_shipping"
+    }
+  ],
+  "ci_trace_paths": [
+    {
+      "line": 5,
+      "path": "tests/test_rules.py"
+    }
+  ],
+  "execution": {
+    "reason": "human approval required before executing repository tests",
+    "status": "blocked"
+  },
+  "recommendations": [
+    {
+      "evidence_tier": 3,
+      "reasons": [
+        "CI failed selector tests/test_rules.py::test_shipping (line 12)"
+      ],
+      "records": [
+        {
+          "id": "OWN-001",
+          "paths": [
+            "ledger/rules.py"
+          ],
+          "source": "owned-controlled-history/shipping",
+          "summary": "Shipping boundary test: free shipping activates at subtotal 100",
+          "test": "tests/test_rules.py::test_shipping",
+          "timestamp": "2026-11-30T09:00:00Z"
+        }
+      ],
+      "test": "tests/test_rules.py::test_shipping"
+    }
+  ],
+  "schema_version": "1.0",
+  "sie": {
+    "reason": "fixture mode",
+    "used": false
+  },
+  "status": "candidates",
+  "uncovered_ci_failures": []
+}

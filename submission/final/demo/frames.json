@@ -1,0 +1,81 @@
+{
+  "kind": "reconstructed_terminal_replay_of_actual_outputs",
+  "duration_s": 240,
+  "capture_sha256": "1c985d18805971a95cc9a1e71f4b63fb6b6425156dc7f9c44fa0ddc55c168757",
+  "benchmark_sha256": "ebd1a7b2a8b8c6ef7b02826d006d57dc12bed296d8237e5631b2e56f3776d5db",
+  "frames": [
+    {
+      "frame": "frame-00.png",
+      "duration_s": 16,
+      "sha256": "90890abdfe5a522e0cf82dcfa36734346f9322f922b8696e787d651b6b2f07e1",
+      "title": "CI FAILURE TRIAGE AGENT"
+    },
+    {
+      "frame": "frame-01.png",
+      "duration_s": 22,
+      "sha256": "42b3677a998f5104739b1622e2574fefa659f763082d456b146e13be260501ee",
+      "title": "01 / GENUINE CI FAILURE RECEIVED"
+    },
+    {
+      "frame": "frame-02.png",
+      "duration_s": 24,
+      "sha256": "b9e3a1a39f3770c003f13c702af1814f541b44df4d0ffc7c373f14ff48805a92",
+      "title": "02 / EVIDENCE AND BOUNDED PLAN"
+    },
+    {
+      "frame": "frame-03.png",
+      "duration_s": 22,
+      "sha256": "7dee3b2a8d3ac55068ac28188a42b2785b8cda573cbc61e3663eb077e427ab7e",
+      "title": "03 / REAL LOCAL SIE SCORING"
+    },
+    {
+      "frame": "frame-04.png",
+      "duration_s": 16,
+      "sha256": "0036c0974246f583a437fbec4f43954587bcc6fd1703350319cc664d56a72f07",
+      "title": "04 / APPROVAL IS REQUIRED"
+    },
+    {
+      "frame": "frame-05.png",
+      "duration_s": 30,
+      "sha256": "c4a2b5b9988b89f050f567232dc16336de4b860d7d7940f884a2c4c5ce03cfd2",
+      "title": "05 / APPROVED TOOL EXECUTION"
+    },
+    {
+      "frame": "frame-06.png",
+      "duration_s": 24,
+      "sha256": "cbc21d83c1ae95f38ec154a8a268652af0b3e4092250b2bdbaaae36f7e0b8ad4",
+      "title": "06 / SECOND INDEPENDENT REAL JOB"
+    },
+    {
+      "frame": "frame-07.png",
+      "duration_s": 20,
+      "sha256": "66ecd580088804f624a0beea04c5ba9f3d66fadfc61a26e0727e2c7d29d41a19",
+      "title": "07 / THIRD REAL FAILURE CATEGORY"
+    },
+    {
+      "frame": "frame-08.png",
+      "duration_s": 18,
+      "sha256": "7a9fc2a92dd073e77e1a29b38b1bfcd6fda881670c5475ad1d045a146f4b64a1",
+      "title": "08 / UNSAFE ACTIONS REJECTED"
+    },
+    {
+      "frame": "frame-09.png",
+      "duration_s": 16,
+      "sha256": "9c626be924f80342b17e3e93b02e04f15be2f78f2b86cd68fd32410c75a5e9d3",
+      "title": "09 / HONEST UNCERTAINTY"
+    },
+    {
+      "frame": "frame-10.png",
+      "duration_s": 22,
+      "sha256": "c260b6166632296caf638b2f652237d1db8f7488ab1037a4295d7c4b90b289c6",
+      "title": "10 / MEASURED COMPARISON"
+    },
+    {
+      "frame": "frame-11.png",
+      "duration_s": 10,
+      "sha256": "6577fc33f290385217fc47a4dfaa089b3588d6e4b277720347c771498189cb0a",
+      "title": "VERIFIED SYMPTOMS. EXPLICIT LIMITS."
+    }
+  ],
+  "video_sha256": "cc38b95b77e72217140099c13923ad1f22246603af4a7bdb591d6254e811ca47"
+}

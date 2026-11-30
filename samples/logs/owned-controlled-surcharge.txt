@@ -1,0 +1,23 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________________ test_surcharge ________________________________
+
+    def test_surcharge():
+>       assert surcharge(100) == 105
+               ^^^^^^^^^^^^^^
+
+tests/test_rules.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+total = 100
+
+    def surcharge(total: int) -> int:
+>       return total + missing_fee
+                       ^^^^^^^^^^^
+E       NameError: name 'missing_fee' is not defined
+
+ledger/rules.py:6: NameError
+=========================== short test summary info ============================
+FAILED tests/test_rules.py::test_surcharge - NameError: name 'missing_fee' is not defined
+1 failed in 0.02s
+

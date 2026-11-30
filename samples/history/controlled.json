@@ -1,0 +1,7 @@
+{
+  "records": [
+    {"id":"OWN-001", "test":"tests/test_rules.py::test_shipping", "paths":["ledger/rules.py"], "summary":"Shipping boundary test: free shipping activates at subtotal 100", "source":"owned-controlled-history/shipping", "timestamp":"2026-11-30T09:00:00Z"},
+    {"id":"OWN-002", "test":"tests/test_rules.py::test_surcharge", "paths":["ledger/rules.py"], "summary":"Surcharge test: fee adds exactly five", "source":"owned-controlled-history/surcharge", "timestamp":"2026-11-30T09:00:00Z"},
+    {"id":"OWN-003", "test":"tests/test_rules.py::test_pickup", "paths":["ledger/rules.py"], "summary":"Pickup test: notice contains customer name", "source":"owned-controlled-history/pickup", "timestamp":"2026-11-30T09:00:00Z"}
+  ]
+}

@@ -1,0 +1,23 @@
+CI Triage Agent — pytest-basetemp
+Outcome: verification_blocked
+Reason: approval_required_before_execution
+Source: https://github.com/pytest-dev/pytest/actions/runs/46246153648/job/141293748803
+Tested checkout: c666c83bfdd917d3e1e90753350b707e1bfc0825
+TOOL-001 inspect_evidence — completed (69.7 ms)
+TOOL-002 read_git_diff — completed (19.9 ms)
+TOOL-003 lookup_history — completed (20.8 ms)
+TOOL-004 parse_ci — completed (9.2 ms)
+TOOL-005 read_source — completed (28.7 ms)
+TOOL-006 read_source — completed (25.1 ms)
+TOOL-007 rank_candidates — completed (297.8 ms)
+1. testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]
+   [CI-bdc27e3609e7-002] pytest-log:sha256:bdc27e3609e741acfea03552bf7253d15f8c03c2ca5dbb655d5e1a8787b96215#L1142
+2. testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]
+   [CI-bdc27e3609e7-001] pytest-log:sha256:bdc27e3609e741acfea03552bf7253d15f8c03c2ca5dbb655d5e1a8787b96215#L1135
+Code: https://github.com/pytest-dev/pytest/blob/c666c83bfdd917d3e1e90753350b707e1bfc0825/testing/test_pytester.py#L897
+Code: https://github.com/pytest-dev/pytest/blob/c666c83bfdd917d3e1e90753350b707e1bfc0825/src/_pytest/pytester.py#L1235
+SIE used: True; successful score operations: 1
+Evidence unchanged: True; Git index unchanged: True
+Approval step: citriage verify pytest-basetemp --approve --mode sie
+No patch applied. Root cause remains unverified.
+Audit saved in <PROJECT>/artifacts/agent/20261130T103953-3b58e29f/report.json

@@ -1,0 +1,639 @@
+{
+  "approval": {
+    "execution_requested": true,
+    "provided": true,
+    "scope": "fixed allowlisted tests in restricted disposable containers; no source or branch writes"
+  },
+  "case_id": "pytest-basetemp",
+  "context": {
+    "code": [
+      {
+        "anchor_ambiguous": false,
+        "bounded_excerpt": true,
+        "citation": "https://github.com/pytest-dev/pytest/blob/c666c83bfdd917d3e1e90753350b707e1bfc0825/testing/test_pytester.py#L897",
+        "end_line": 939,
+        "path": "testing/test_pytester.py",
+        "sha256": "a5ab49a03564382d4950aee074dd56c7fdb0f70fd6ceeb320ea62485df4f89cf",
+        "start_line": 897,
+        "text": "\n\n@pytest.mark.parametrize(\"method\", [\"inprocess\", \"subprocess\"])\ndef test_runpytest_keeps_inner_tmp_path_of_earlier_tests(\n    pytester: Pytester, method: str\n) -> None:\n    \"\"\"A later pytester test must not delete an earlier one's inner tmp_path (#12731).\n\n    With a --basetemp shared by all pytester tests, each inner session wiped it\n    at startup, so files a failing inner test left in tmp_path were lost as soon\n    as the next pytester test called runpytest().\n    \"\"\"\n    pytester.makepyfile(\n        \"\"\"\n        import pathlib\n\n        FAILING = '''\n        import pathlib\n\n        def test_inner(tmp_path):\n            artifact = tmp_path / \"artifact.txt\"\n            artifact.write_text(\"keep me\")\n            pathlib.Path(\"artifact_path.txt\").write_text(str(artifact))\n            assert False\n        '''\n\n        ARTIFACTS = []\n\n        def test_1_failing_inner_test_leaves_artifact(pytester):\n            pytester.makepyfile(test_inner=FAILING)\n            pytester.runpytest().assert_outcomes(failed=1)\n            ARTIFACTS.append((pytester.path / \"artifact_path.txt\").read_text())\n\n        def test_2_another_pytester_test_runs(pytester):\n            pytester.makepyfile(test_inner=\"def test_inner(tmp_path): pass\")\n            pytester.runpytest().assert_outcomes(passed=1)\n\n        def test_3_artifact_still_exists():\n            assert pathlib.Path(ARTIFACTS[0]).read_text() == \"keep me\"\n        \"\"\"\n    )\n    result = pytester.runpytest(\"-p\", \"pytester\", f\"--runpytest={method}\")\n    result.assert_outcomes(passed=3)"
+      },
+      {
+        "anchor_ambiguous": false,
+        "bounded_excerpt": true,
+        "citation": "https://github.com/pytest-dev/pytest/blob/c666c83bfdd917d3e1e90753350b707e1bfc0825/src/_pytest/pytester.py#L1235",
+        "end_line": 1294,
+        "path": "src/_pytest/pytester.py",
+        "sha256": "29e4f2ee65b32261ddd0df18d15841ea27f3c65b16f0b9234f5ece83585e343e",
+        "start_line": 1235,
+        "text": "    ) -> list[str | os.PathLike[str]]:\n        new_args = list(args)\n        for x in new_args:\n            if str(x).startswith(\"--basetemp\"):\n                break\n        else:\n            # Use a basetemp private to this Pytester instance. A basetemp\n            # shared by all pytester tests is wiped when each inner session\n            # starts, so inner runs of different tests would reuse the same\n            # numbered tmp_path directories and delete the ones an earlier\n            # (possibly failing) test left behind (#12731).\n            new_args.append(\"--basetemp={}\".format(self._test_tmproot / \"basetemp\"))\n        return new_args\n\n    def parseconfig(self, *args: str | os.PathLike[str]) -> Config:\n        \"\"\"Return a new pytest :class:`pytest.Config` instance from given\n        commandline args.\n\n        This invokes the pytest bootstrapping code in _pytest.config to create a\n        new :py:class:`pytest.PytestPluginManager` and call the\n        :hook:`pytest_cmdline_parse` hook to create a new :class:`pytest.Config`\n        instance.\n\n        If :attr:`plugins` has been populated they should be plugin modules\n        to be registered with the plugin manager.\n        \"\"\"\n        import _pytest.config\n\n        new_args = [str(x) for x in self._ensure_basetemp(args)]\n\n        config = _pytest.config._prepareconfig(new_args, self.plugins)\n        # we don't know what the test will do with this half-setup config\n        # object and thus we make sure it gets unconfigured properly in any\n        # case (otherwise capturing could still be active, for example)\n        self._request.addfinalizer(config._ensure_unconfigure)\n        return config\n\n    def parseconfigure(self, *args: str | os.PathLike[str]) -> Config:\n        \"\"\"Return a new pytest configured Config instance.\n\n        Returns a new :py:class:`pytest.Config` instance like\n        :py:meth:`parseconfig`, but also calls the :hook:`pytest_configure`\n        hook.\n        \"\"\"\n        config = self.parseconfig(*args)\n        config._do_configure()\n        return config\n\n    def getitem(\n        self, source: str | os.PathLike[str], funcname: str = \"test_func\"\n    ) -> Item:\n        \"\"\"Return the test item for a test function.\n\n        Writes the source to a python file and runs pytest's collection on\n        the resulting module, returning the test item for the requested\n        function name.\n\n        :param source:\n            The module source.\n        :param funcname:"
+      }
+    ],
+    "git_diff": {
+      "artifact_sha256": "f7e0ae2a5a1d6cb70129e50ad1c4f093e9dd26d242458573c410b3266612a9d5",
+      "checkout_sha": "c666c83bfdd917d3e1e90753350b707e1bfc0825",
+      "citation": "https://github.com/pytest-dev/pytest/commit/c666c83bfdd917d3e1e90753350b707e1bfc0825",
+      "files": [
+        {
+          "patch": "@@ -0,0 +1 @@\n+:meth:`pytest.Pytester.runpytest` now gives each test using :fixture:`pytester` its own ``--basetemp`` instead of one shared by all of them. The shared directory was wiped by every inner session, so inner runs of different tests reused the same :fixture:`tmp_path` directories and a later test deleted the inner :fixture:`tmp_path` a failing earlier test had left behind. This applies to ``--runpytest=subprocess`` too.",
+          "patch_available": true,
+          "patch_sha256": "9507c0f3436a5a32187244c6245ddba4c1b8cc3b0e3139a68506b8f47c4d1d89",
+          "path": "changelog/12731.bugfix.rst",
+          "status": "added",
+          "truncated": false
+        },
+        {
+          "patch": "@@ -1238,9 +1238,12 @@ def _ensure_basetemp(\n             if str(x).startswith(\"--basetemp\"):\n                 break\n         else:\n-            new_args.append(\n-                \"--basetemp={}\".format(self.path.parent.joinpath(\"basetemp\"))\n-            )\n+            # Use a basetemp private to this Pytester instance. A basetemp\n+            # shared by all pytester tests is wiped when each inner session\n+            # starts, so inner runs of different tests would reuse the same\n+            # numbered tmp_path directories and delete the ones an earlier\n+            # (possibly failing) test left behind (#12731).\n+            new_args.append(\"--basetemp={}\".format(self._test_tmproot / \"basetemp\"))\n         return new_args\n \n     def parseconfig(self, *args: str | os.PathLike[str]) -> Config:",
+          "patch_available": true,
+          "patch_sha256": "871443d5cc53b70d9a9650da7eae9033431161a028e91c4234efc3d9670849b8",
+          "path": "src/_pytest/pytester.py",
+          "status": "modified",
+          "truncated": false
+        },
+        {
+          "patch": "@@ -894,3 +894,46 @@ class MyPlugin:\n \n     with pytest.raises(ValueError, match=\"plugins as objects is not supported\"):\n         pytester.runpytest_subprocess()\n+\n+\n+@pytest.mark.parametrize(\"method\", [\"inprocess\", \"subprocess\"])\n+def test_runpytest_keeps_inner_tmp_path_of_earlier_tests(\n+    pytester: Pytester, method: str\n+) -> None:\n+    \"\"\"A later pytester test must not delete an earlier one's inner tmp_path (#12731).\n+\n+    With a --basetemp shared by all pytester tests, each inner session wiped it\n+    at startup, so files a failing inner test left in tmp_path were lost as soon\n+    as the next pytester test called runpytest().\n+    \"\"\"\n+    pytester.makepyfile(\n+        \"\"\"\n+        import pathlib\n+\n+        FAILING = '''\n+        import pathlib\n+\n+        def test_inner(tmp_path):\n+            artifact = tmp_path / \"artifact.txt\"\n+            artifact.write_text(\"keep me\")\n+            pathlib.Path(\"artifact_path.txt\").write_text(str(artifact))\n+            assert False\n+        '''\n+\n+        ARTIFACTS = []\n+\n+        def test_1_failing_inner_test_leaves_artifact(pytester):\n+            pytester.makepyfile(test_inner=FAILING)\n+            pytester.runpytest().assert_outcomes(failed=1)\n+            ARTIFACTS.append((pytester.path / \"artifact_path.txt\").read_text())\n+\n+        def test_2_another_pytester_test_runs(pytester):\n+            pytester.makepyfile(test_inner=\"def test_inner(tmp_path): pass\")\n+            pytester.runpytest().assert_outcomes(passed=1)\n+\n+        def test_3_artifact_still_exists():\n+            assert pathlib.Path(ARTIFACTS[0]).read_text() == \"keep me\"\n+        \"\"\"\n+    )\n+    result = pytester.runpytest(\"-p\", \"pytester\", f\"--runpytest={method}\")\n+    result.assert_outcomes(passed=3)",
+          "patch_available": true,
+          "patch_sha256": "aeda8cd0ca38ef6365ddf5c476f8e795c85ffb824edad1ed7ed2c0e795330c1f",
+          "path": "testing/test_pytester.py",
+          "status": "modified",
+          "truncated": false
+        }
+      ],
+      "limitation": "Upstream patches are archived GitHub commit API diff fragments, possibly incomplete. No base checkout was run. The source tarball has no upstream Git index.",
+      "parents": [
+        "c9681d290148940d1c21959f40e51b698e92dacb",
+        "b7cd93c1ab3379a242dcd2a52a840eac5eec90b0"
+      ],
+      "workspace_git": {
+        "command": [
+          "git",
+          "--no-optional-locks",
+          "-c",
+          "core.fsmonitor=false",
+          "diff",
+          "--no-ext-diff",
+          "--no-textconv",
+          "--numstat",
+          "HEAD",
+          "--"
+        ],
+        "exit_code": 0,
+        "stdout": "1\t0\t.gitignore\n17\t2\tMakefile\n41\t13\tREADME.md\n8\t10\tdocs/DEMO_SCRIPT.md\n4\t2\tdocs/REAL_CASE_EVIDENCE.md\n6\t6\tdocs/SUBMISSION_GATE.md\n37\t2\tdocs/VERIFICATION.md\n1\t1\tpyproject.toml\n119\t0\tsrc/citriage/cli.py\n107\t40\tsrc/citriage/core.py\n52\t7\tsrc/citriage/github_capture.py\n8\t3\ttests/test_core.py\n",
+        "stdout_sha256": "00ae56a1f1fa8df6e9c5eaf221507b20cd814b3625fce115ef39161c861ec7de"
+      }
+    },
+    "history": {
+      "limitation": "Only earlier, exact-selector matches from the frozen collection qualify. Empty history is explicit.",
+      "records": [],
+      "searched_cases": 3
+    }
+  },
+  "diagnosis": {
+    "evidence": [
+      "pytest-log:sha256:bdc27e3609e741acfea03552bf7253d15f8c03c2ca5dbb655d5e1a8787b96215#L1142",
+      "pytest-log:sha256:bdc27e3609e741acfea03552bf7253d15f8c03c2ca5dbb655d5e1a8787b96215#L1135"
+    ],
+    "fix_applied": false,
+    "matched_failures": [
+      "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+      "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]"
+    ],
+    "reason": "all_original_selectors_and_exception_classes_matched",
+    "root_cause_verified": false,
+    "source_excerpts": [
+      "https://github.com/pytest-dev/pytest/blob/c666c83bfdd917d3e1e90753350b707e1bfc0825/testing/test_pytester.py#L897",
+      "https://github.com/pytest-dev/pytest/blob/c666c83bfdd917d3e1e90753350b707e1bfc0825/src/_pytest/pytester.py#L1235"
+    ],
+    "status": "failure_reproduced",
+    "uncertainty": "This verifies observed symptoms under the recorded environment. No root cause or fix is established."
+  },
+  "duration_ms": 4523.136375,
+  "execution": {
+    "checkout_sha": "c666c83bfdd917d3e1e90753350b707e1bfc0825",
+    "command": [
+      "/usr/local/bin/python",
+      "-m",
+      "coverage",
+      "run",
+      "-m",
+      "pytest",
+      "--color=no",
+      "--junitxml=/tmp/results.xml",
+      "--",
+      "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+      "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]"
+    ],
+    "container_command": [
+      "docker",
+      "run",
+      "--rm",
+      "--name",
+      "citriage-incident-a9964ed7825e45c39ae4746355322bec",
+      "--platform",
+      "linux/amd64",
+      "--network",
+      "none",
+      "--read-only",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--user",
+      "65534:65534",
+      "--memory",
+      "1g",
+      "--cpus",
+      "1",
+      "--pids-limit",
+      "128",
+      "--ulimit",
+      "cpu=100:100",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,size=268435456",
+      "sha256:70eda96d2162ba26077312219e2cecef2bab2a22f073bb1f71accc7b856588d1",
+      "[\"testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]\", \"testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]\"]"
+    ],
+    "duration_s": 3.073,
+    "environment": {
+      "env": {
+        "CI": "1",
+        "HOME": "/tmp",
+        "LANG": "C.UTF-8",
+        "PATH": "/usr/local/bin:/usr/bin:/bin",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "PYTHONWARNDEFAULTENCODING": "1",
+        "TMPDIR": "/tmp"
+      },
+      "machine": "x86_64",
+      "packages": [
+        "PyYAML==6.0.4",
+        "Pygments==2.21.0",
+        "argcomplete==3.8.0",
+        "attrs==26.1.0",
+        "certifi==2026.11.20",
+        "charset-normalizer==3.5.3",
+        "coverage==7.17.5",
+        "elementpath==5.1.4",
+        "execnet==2.1.2",
+        "hypothesis==6.170.24",
+        "idna==3.20",
+        "iniconfig==2.3.1",
+        "mock==5.2.0",
+        "numpy==2.5.5",
+        "packaging==26.4",
+        "pexpect==4.9.0",
+        "pip==25.0.1",
+        "pluggy==1.7.0",
+        "ptyprocess==0.7.0",
+        "pytest-xdist==3.8.0",
+        "pytest==10.0.0.dev99+gc666c83bf",
+        "requests==2.34.2",
+        "setuptools==84.2.1",
+        "sortedcontainers==2.4.0",
+        "urllib3==2.8.0",
+        "xmlschema==4.3.2"
+      ],
+      "platform": "Linux-6.12.76-linuxkit-x86_64-with-glibc2.41",
+      "python": "3.12.16"
+    },
+    "exit_code": 1,
+    "failure_kind": "test_failure",
+    "incident_id": "pytest-basetemp",
+    "installed_source_mismatches": [],
+    "junit_xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?><testsuites name=\"pytest tests\"><testsuite name=\"pytest\" errors=\"0\" failures=\"2\" skipped=\"0\" tests=\"2\" time=\"2.214\" timestamp=\"2026-11-30T10:13:54.704406+00:00\" hostname=\"56e280d72bef\"><testcase classname=\"testing.test_pytester\" name=\"test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]\" time=\"1.594\"><failure message=\"AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}&#10;  &#10;  Omitting 4 identical items, use -vv to show&#10;  Differing items:&#10;  {'passed': 1} != {'passed': 3}&#10;  {'failed': 2} != {'failed': 0}&#10;  Use -v to get more diff\">pytester = &lt;Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests0')&gt;\nmethod = 'subprocess'\n\n    @pytest.mark.parametrize(\"method\", [\"inprocess\", \"subprocess\"])\n    def test_runpytest_keeps_inner_tmp_path_of_earlier_tests(\n        pytester: Pytester, method: str\n    ) -&gt; None:\n        \"\"\"A later pytester test must not delete an earlier one's inner tmp_path (#12731).\n    \n        With a --basetemp shared by all pytester tests, each inner session wiped it\n        at startup, so files a failing inner test left in tmp_path were lost as soon\n        as the next pytester test called runpytest().\n        \"\"\"\n        pytester.makepyfile(\n            \"\"\"\n            import pathlib\n    \n            FAILING = '''\n            import pathlib\n    \n            def test_inner(tmp_path):\n                artifact = tmp_path / \"artifact.txt\"\n                artifact.write_text(\"keep me\")\n                pathlib.Path(\"artifact_path.txt\").write_text(str(artifact))\n                assert False\n            '''\n    \n            ARTIFACTS = []\n    \n            def test_1_failing_inner_test_leaves_artifact(pytester):\n                pytester.makepyfile(test_inner=FAILING)\n                pytester.runpytest().assert_outcomes(failed=1)\n                ARTIFACTS.append((pytester.path / \"artifact_path.txt\").read_text())\n    \n            def test_2_another_pytester_test_runs(pytester):\n                pytester.makepyfile(test_inner=\"def test_inner(tmp_path): pass\")\n                pytester.runpytest().assert_outcomes(passed=1)\n    \n            def test_3_artifact_still_exists():\n                assert pathlib.Path(ARTIFACTS[0]).read_text() == \"keep me\"\n            \"\"\"\n        )\n        result = pytester.runpytest(\"-p\", \"pytester\", f\"--runpytest={method}\")\n&gt;       result.assert_outcomes(passed=3)\nE       AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}\nE         \nE         Omitting 4 identical items, use -vv to show\nE         Differing items:\nE         {'passed': 1} != {'passed': 3}\nE         {'failed': 2} != {'failed': 0}\nE         Use -v to get more diff\n\n/tmp/checkout/testing/test_pytester.py:939: AssertionError</failure></testcase><testcase classname=\"testing.test_pytester\" name=\"test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]\" time=\"0.296\"><failure message=\"AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}&#10;  &#10;  Omitting 4 identical items, use -vv to show&#10;  Differing items:&#10;  {'passed': 1} != {'passed': 3}&#10;  {'failed': 2} != {'failed': 0}&#10;  Use -v to get more diff\">pytester = &lt;Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests1')&gt;\nmethod = 'inprocess'\n\n    @pytest.mark.parametrize(\"method\", [\"inprocess\", \"subprocess\"])\n    def test_runpytest_keeps_inner_tmp_path_of_earlier_tests(\n        pytester: Pytester, method: str\n    ) -&gt; None:\n        \"\"\"A later pytester test must not delete an earlier one's inner tmp_path (#12731).\n    \n        With a --basetemp shared by all pytester tests, each inner session wiped it\n        at startup, so files a failing inner test left in tmp_path were lost as soon\n        as the next pytester test called runpytest().\n        \"\"\"\n        pytester.makepyfile(\n            \"\"\"\n            import pathlib\n    \n            FAILING = '''\n            import pathlib\n    \n            def test_inner(tmp_path):\n                artifact = tmp_path / \"artifact.txt\"\n                artifact.write_text(\"keep me\")\n                pathlib.Path(\"artifact_path.txt\").write_text(str(artifact))\n                assert False\n            '''\n    \n            ARTIFACTS = []\n    \n            def test_1_failing_inner_test_leaves_artifact(pytester):\n                pytester.makepyfile(test_inner=FAILING)\n                pytester.runpytest().assert_outcomes(failed=1)\n                ARTIFACTS.append((pytester.path / \"artifact_path.txt\").read_text())\n    \n            def test_2_another_pytester_test_runs(pytester):\n                pytester.makepyfile(test_inner=\"def test_inner(tmp_path): pass\")\n                pytester.runpytest().assert_outcomes(passed=1)\n    \n            def test_3_artifact_still_exists():\n                assert pathlib.Path(ARTIFACTS[0]).read_text() == \"keep me\"\n            \"\"\"\n        )\n        result = pytester.runpytest(\"-p\", \"pytester\", f\"--runpytest={method}\")\n&gt;       result.assert_outcomes(passed=3)\nE       AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}\nE         \nE         Omitting 4 identical items, use -vv to show\nE         Differing items:\nE         {'passed': 1} != {'passed': 3}\nE         {'failed': 2} != {'failed': 0}\nE         Use -v to get more diff\n\n/tmp/checkout/testing/test_pytester.py:939: AssertionError</failure></testcase></testsuite></testsuites>",
+    "limitation": "Upstream Ubuntu GitHub runner differs from the disposable Docker image.",
+    "matched_failures": [
+      "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+      "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]"
+    ],
+    "observed_failures": [
+      {
+        "message": "AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}\n  \n  Omitting 4 identical items, use -vv to show\n  Differing items:\n  {'passed': 1} != {'passed': 3}\n  {'failed': 2} != {'failed': 0}\n  Use -v to get more diff",
+        "test": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]"
+      },
+      {
+        "message": "AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}\n  \n  Omitting 4 identical items, use -vv to show\n  Differing items:\n  {'passed': 1} != {'passed': 3}\n  {'failed': 2} != {'failed': 0}\n  Use -v to get more diff",
+        "test": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]"
+      }
+    ],
+    "peak_test_process_rss_kib": 68836,
+    "schema_version": 1,
+    "source_manifest_changes": [],
+    "source_manifest_sha256": "40dcfc9865e8c54ebf131b42eadb2a1ba29dc1ad5eebd4486f819685d95b9530",
+    "source_sha256_after": "cb14ce9740d581b2b0d1912e5cd4fdfb12c09987324653de358e1e9eecc5dc5c",
+    "source_sha256_before": "cb14ce9740d581b2b0d1912e5cd4fdfb12c09987324653de358e1e9eecc5dc5c",
+    "status": "reproduced",
+    "stdout": "============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-10.0.0.dev99+gc666c83bf, pluggy-1.7.0\nrootdir: /tmp/checkout\nconfigfile: pyproject.toml\ncollected 2 items\n\ntesting/test_pytester.py FF                                              [100%]\n\n=================================== FAILURES ===================================\n_______ test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess] _______\n\npytester = <Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests0')>\nmethod = 'subprocess'\n\n    @pytest.mark.parametrize(\"method\", [\"inprocess\", \"subprocess\"])\n    def test_runpytest_keeps_inner_tmp_path_of_earlier_tests(\n        pytester: Pytester, method: str\n    ) -> None:\n        \"\"\"A later pytester test must not delete an earlier one's inner tmp_path (#12731).\n    \n        With a --basetemp shared by all pytester tests, each inner session wiped it\n        at startup, so files a failing inner test left in tmp_path were lost as soon\n        as the next pytester test called runpytest().\n        \"\"\"\n        pytester.makepyfile(\n            \"\"\"\n            import pathlib\n    \n            FAILING = '''\n            import pathlib\n    \n            def test_inner(tmp_path):\n                artifact = tmp_path / \"artifact.txt\"\n                artifact.write_text(\"keep me\")\n                pathlib.Path(\"artifact_path.txt\").write_text(str(artifact))\n                assert False\n            '''\n    \n            ARTIFACTS = []\n    \n            def test_1_failing_inner_test_leaves_artifact(pytester):\n                pytester.makepyfile(test_inner=FAILING)\n                pytester.runpytest().assert_outcomes(failed=1)\n                ARTIFACTS.append((pytester.path / \"artifact_path.txt\").read_text())\n    \n            def test_2_another_pytester_test_runs(pytester):\n                pytester.makepyfile(test_inner=\"def test_inner(tmp_path): pass\")\n                pytester.runpytest().assert_outcomes(passed=1)\n    \n            def test_3_artifact_still_exists():\n                assert pathlib.Path(ARTIFACTS[0]).read_text() == \"keep me\"\n            \"\"\"\n        )\n        result = pytester.runpytest(\"-p\", \"pytester\", f\"--runpytest={method}\")\n>       result.assert_outcomes(passed=3)\nE       AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}\nE         \nE         Omitting 4 identical items, use -vv to show\nE         Differing items:\nE         {'passed': 1} != {'passed': 3}\nE         {'failed': 2} != {'failed': 0}\nE         Use -v to get more diff\n\n/tmp/checkout/testing/test_pytester.py:939: AssertionError\n----------------------------- Captured stdout call -----------------------------\n============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-10.0.0.dev99+gc666c83bf, pluggy-1.7.0\nrootdir: /tmp/pytest-of-nobody/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests0\ncollected 3 items\n\ntest_runpytest_keeps_inner_tmp_path_of_earlier_tests.py F.F              [100%]\n\n=================================== FAILURES ===================================\n__________________ test_1_failing_inner_test_leaves_artifact ___________________\n\npytester = <Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/basetemp/test_1_failing_inner_test_leaves_artifact0')>\n\n    def test_1_failing_inner_test_leaves_artifact(pytester):\n        pytester.makepyfile(test_inner=FAILING)\n        pytester.runpytest().assert_outcomes(failed=1)\n>       ARTIFACTS.append((pytester.path / \"artifact_path.txt\").read_text())\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tmp/pytest-of-nobody/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py:18: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = PosixPath('/tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/basetemp/test_1_failing_inner_test_leaves_artifact0/artifact_path.txt')\nencoding = None, errors = None\n\n    def read_text(self, encoding=None, errors=None):\n        \"\"\"\n        Open the file in text mode, read it, and close the file.\n        \"\"\"\n>       encoding = io.text_encoding(encoding)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       EncodingWarning: 'encoding' argument not specified\n\n/usr/local/lib/python3.12/pathlib.py:1026: EncodingWarning\n----------------------------- Captured stdout call -----------------------------\nrunning: /usr/local/bin/python -mpytest --basetemp=/tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/basetemp/test_1_failing_inner_test_leaves_artifact0/runpytest-0 --basetemp=/tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/basetemp/tmp-test_1_failing_inner_test_leaves_artifact0/basetemp\n     in: /tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/basetemp/test_1_failing_inner_test_leaves_artifact0\n============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-10.0.0.dev99+gc666c83bf, pluggy-1.7.0\nrootdir: /tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/basetemp/test_1_failing_inner_test_leaves_artifact0\ncollected 1 item\n\ntest_inner.py F                                                          [100%]\n\n=================================== FAILURES ===================================\n__________________________________ test_inner __________________________________\n\ntmp_path = PosixPath('/tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/basetemp/tmp-test_1_failing_inner_test_leaves_artifact0/basetemp/test_inner0')\n\n    def test_inner(tmp_path):\n        artifact = tmp_path / \"artifact.txt\"\n        artifact.write_text(\"keep me\")\n        pathlib.Path(\"artifact_path.txt\").write_text(str(artifact))\n>       assert False\nE       assert False\n\ntest_inner.py:7: AssertionError\n=============================== warnings summary ===============================\ntest_inner.py::test_inner\n  /tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/basetemp/test_1_failing_inner_test_leaves_artifact0/test_inner.py:5: EncodingWarning: 'encoding' argument not specified\n    artifact.write_text(\"keep me\")\n\ntest_inner.py::test_inner\n  /tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/basetemp/test_1_failing_inner_test_leaves_artifact0/test_inner.py:6: EncodingWarning: 'encoding' argument not specified\n    pathlib.Path(\"artifact_path.txt\").write_text(str(artifact))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED test_inner.py::test_inner - assert False\n======================== 1 failed, 2 warnings in 0.04s =========================\n_________________________ test_3_artifact_still_exists _________________________\n\n    def test_3_artifact_still_exists():\n>       assert pathlib.Path(ARTIFACTS[0]).read_text() == \"keep me\"\n                            ^^^^^^^^^^^^\nE       IndexError: list index out of range\n\ntest_runpytest_keeps_inner_tmp_path_of_earlier_tests.py:25: IndexError\n=========================== short test summary info ============================\nFAILED test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py::test_1_failing_inner_test_leaves_artifact\nFAILED test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py::test_3_artifact_still_exists\n========================= 2 failed, 1 passed in 1.52s ==========================\n_______ test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess] ________\n\npytester = <Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests1')>\nmethod = 'inprocess'\n\n    @pytest.mark.parametrize(\"method\", [\"inprocess\", \"subprocess\"])\n    def test_runpytest_keeps_inner_tmp_path_of_earlier_tests(\n        pytester: Pytester, method: str\n    ) -> None:\n        \"\"\"A later pytester test must not delete an earlier one's inner tmp_path (#12731).\n    \n        With a --basetemp shared by all pytester tests, each inner session wiped it\n        at startup, so files a failing inner test left in tmp_path were lost as soon\n        as the next pytester test called runpytest().\n        \"\"\"\n        pytester.makepyfile(\n            \"\"\"\n            import pathlib\n    \n            FAILING = '''\n            import pathlib\n    \n            def test_inner(tmp_path):\n                artifact = tmp_path / \"artifact.txt\"\n                artifact.write_text(\"keep me\")\n                pathlib.Path(\"artifact_path.txt\").write_text(str(artifact))\n                assert False\n            '''\n    \n            ARTIFACTS = []\n    \n            def test_1_failing_inner_test_leaves_artifact(pytester):\n                pytester.makepyfile(test_inner=FAILING)\n                pytester.runpytest().assert_outcomes(failed=1)\n                ARTIFACTS.append((pytester.path / \"artifact_path.txt\").read_text())\n    \n            def test_2_another_pytester_test_runs(pytester):\n                pytester.makepyfile(test_inner=\"def test_inner(tmp_path): pass\")\n                pytester.runpytest().assert_outcomes(passed=1)\n    \n            def test_3_artifact_still_exists():\n                assert pathlib.Path(ARTIFACTS[0]).read_text() == \"keep me\"\n            \"\"\"\n        )\n        result = pytester.runpytest(\"-p\", \"pytester\", f\"--runpytest={method}\")\n>       result.assert_outcomes(passed=3)\nE       AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}\nE         \nE         Omitting 4 identical items, use -vv to show\nE         Differing items:\nE         {'passed': 1} != {'passed': 3}\nE         {'failed': 2} != {'failed': 0}\nE         Use -v to get more diff\n\n/tmp/checkout/testing/test_pytester.py:939: AssertionError\n----------------------------- Captured stdout call -----------------------------\n============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-10.0.0.dev99+gc666c83bf, pluggy-1.7.0\nrootdir: /tmp/pytest-of-nobody/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests1\ncollected 3 items\n\ntest_runpytest_keeps_inner_tmp_path_of_earlier_tests.py F.F              [100%]\n\n=================================== FAILURES ===================================\n__________________ test_1_failing_inner_test_leaves_artifact ___________________\n\npytester = <Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0')>\n\n    def test_1_failing_inner_test_leaves_artifact(pytester):\n        pytester.makepyfile(test_inner=FAILING)\n        pytester.runpytest().assert_outcomes(failed=1)\n>       ARTIFACTS.append((pytester.path / \"artifact_path.txt\").read_text())\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tmp/pytest-of-nobody/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py:18: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = PosixPath('/tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0/artifact_path.txt')\nencoding = None, errors = None\n\n    def read_text(self, encoding=None, errors=None):\n        \"\"\"\n        Open the file in text mode, read it, and close the file.\n        \"\"\"\n>       encoding = io.text_encoding(encoding)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       EncodingWarning: 'encoding' argument not specified\n\n/usr/local/lib/python3.12/pathlib.py:1026: EncodingWarning\n----------------------------- Captured stdout call -----------------------------\n============================= test session starts ==============================\nplatform linux -- Python 3.12.16, pytest-10.0.0.dev99+gc666c83bf, pluggy-1.7.0\nrootdir: /tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0\ncollected 1 item\n\ntest_inner.py F                                                          [100%]\n\n=================================== FAILURES ===================================\n__________________________________ test_inner __________________________________\n\ntmp_path = PosixPath('/tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/tmp-test_1_failing_inner_test_leaves_artifact0/basetemp/test_inner0')\n\n    def test_inner(tmp_path):\n        artifact = tmp_path / \"artifact.txt\"\n>       artifact.write_text(\"keep me\")\n\ntest_inner.py:5: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = PosixPath('/tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/tmp-test_1_failing_inner_test_leaves_artifact0/basetemp/test_inner0/artifact.txt')\ndata = 'keep me', encoding = None, errors = None, newline = None\n\n    def write_text(self, data, encoding=None, errors=None, newline=None):\n        \"\"\"\n        Open the file in text mode, write to it, and close the file.\n        \"\"\"\n        if not isinstance(data, str):\n            raise TypeError('data must be str, not %s' %\n                            data.__class__.__name__)\n>       encoding = io.text_encoding(encoding)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       EncodingWarning: 'encoding' argument not specified\n\n/usr/local/lib/python3.12/pathlib.py:1046: EncodingWarning\n=========================== short test summary info ============================\nFAILED test_inner.py::test_inner - EncodingWarning: 'encoding' argument not s...\n============================== 1 failed in 0.04s ===============================\n_________________________ test_3_artifact_still_exists _________________________\n\n    def test_3_artifact_still_exists():\n>       assert pathlib.Path(ARTIFACTS[0]).read_text() == \"keep me\"\n                            ^^^^^^^^^^^^\nE       IndexError: list index out of range\n\ntest_runpytest_keeps_inner_tmp_path_of_earlier_tests.py:25: IndexError\n=========================== short test summary info ============================\nFAILED test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py::test_1_failing_inner_test_leaves_artifact\nFAILED test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py::test_3_artifact_still_exists\n========================= 2 failed, 1 passed in 0.22s ==========================\n--------------------- generated xml file: /tmp/results.xml ---------------------\n=========================== short test summary info ============================\nFAILED testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess] - AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}\n  \n  Omitting 4 identical items, use -vv to show\n  Differing items:\n  {'passed': 1} != {'passed': 3}\n  {'failed': 2} != {'failed': 0}\n  Use -v to get more diff\nFAILED testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess] - AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}\n  \n  Omitting 4 identical items, use -vv to show\n  Differing items:\n  {'passed': 1} != {'passed': 3}\n  {'failed': 2} != {'failed': 0}\n  Use -v to get more diff\n============================== 2 failed in 2.20s ===============================\n",
+    "timed_out": false
+  },
+  "integrity": {
+    "git_index_unchanged": true,
+    "inputs_unchanged": true,
+    "upstream_git_index": "not present in archived source; exact source and installed-code checks are recorded instead",
+    "workspace_git_index_sha256_after": "08f3f683ccd5cd3a55f7831ade6a0345079441442caee0f2bb35a74ac9f8c6bb",
+    "workspace_git_index_sha256_before": "08f3f683ccd5cd3a55f7831ade6a0345079441442caee0f2bb35a74ac9f8c6bb"
+  },
+  "mode": "sie",
+  "outputs": {
+    "junit_xml": {
+      "path": "junit.xml",
+      "sha256": "a718e01bcacbebde33534e226c4bbdbaa60111f9a66ff9c5c211f5e529e74099"
+    },
+    "stdout": {
+      "path": "stdout.log",
+      "sha256": "282cbf118290ca8e0163f01c80b5cc4c397b63f56fd2bc7541c34fdfba2410f1"
+    }
+  },
+  "plan": {
+    "container_timeout_s": 120,
+    "image_build_timeout_s": 600,
+    "max_source_files": 6,
+    "max_tests": 3,
+    "max_tool_calls": 16,
+    "model_timeout_s": 30,
+    "selectors": [
+      "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+      "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]"
+    ],
+    "steps": [
+      "Inspect exact checkout source and recorded commit diff; preserve source citations.",
+      "Run only the approved plan in the pinned offline container.",
+      "Compare original selectors and exception classes; check environment and source identities.",
+      "Stop after one verification. Preserve uncertainty and save outputs; never apply a patch."
+    ],
+    "test_timeout_s": 90,
+    "tool_dispatch_budget_s": 240
+  },
+  "schema_version": "2.0",
+  "source": {
+    "checkout_sha": "c666c83bfdd917d3e1e90753350b707e1bfc0825",
+    "job_id": 141293748803,
+    "job_url": "https://github.com/pytest-dev/pytest/actions/runs/46246153648/job/141293748803",
+    "manifest_sha256": "189232f05283351422cb3554e0798202483f00bf366f4b0433d78ffb4dd15191",
+    "origin": "authentic_upstream_ci",
+    "run_id": 46246153648,
+    "sha256": "bdc27e3609e741acfea03552bf7253d15f8c03c2ca5dbb655d5e1a8787b96215",
+    "verified": true
+  },
+  "stop_reason": "verification_complete",
+  "tool_calls": [
+    {
+      "arguments": {},
+      "duration_ms": 67.676541,
+      "id": "TOOL-001",
+      "result_sha256": "3296c18db07fa6442fef3d87b433f1608f5749f62fdd20d5aa714fbf6dd19cb4",
+      "status": "completed",
+      "tool": "inspect_evidence"
+    },
+    {
+      "arguments": {},
+      "duration_ms": 27.267209,
+      "id": "TOOL-002",
+      "result_sha256": "1c0758f12c90ebe583f4827544c56e41f177ecaf9f854b973a151a9185ddc373",
+      "status": "completed",
+      "tool": "read_git_diff"
+    },
+    {
+      "arguments": {},
+      "duration_ms": 21.866125,
+      "id": "TOOL-003",
+      "result_sha256": "0450bca2bc83415bcb23a1911acaf065dd676fb8005c27b95feb77fa2e12dbab",
+      "status": "completed",
+      "tool": "lookup_history"
+    },
+    {
+      "arguments": {
+        "history": [],
+        "log": {
+          "sha256": "bdc27e3609e741acfea03552bf7253d15f8c03c2ca5dbb655d5e1a8787b96215",
+          "source": "<PROJECT>/cases/real-ci/pytest-basetemp/job.log"
+        }
+      },
+      "duration_ms": 9.608708,
+      "id": "TOOL-004",
+      "result_sha256": "ee6b23492181b165e56c5ac233d7d9fa5baae95b3580053809ecb64a7fc700c6",
+      "status": "completed",
+      "tool": "parse_ci"
+    },
+    {
+      "arguments": {
+        "anchor": "test_runpytest_keeps_inner_tmp_path_of_earlier_tests",
+        "path": "testing/test_pytester.py"
+      },
+      "duration_ms": 25.878208,
+      "id": "TOOL-005",
+      "result_sha256": "39f6590882c3ae2a27ead51505524dd4b3993828a47ddd94c77f19945d02c072",
+      "status": "completed",
+      "tool": "read_source"
+    },
+    {
+      "arguments": {
+        "line": 1238,
+        "path": "src/_pytest/pytester.py"
+      },
+      "duration_ms": 22.417833,
+      "id": "TOOL-006",
+      "result_sha256": "1c024e5c59423ad0c9156064223f8d57684372bc82e31ff8df848de355c12f3c",
+      "status": "completed",
+      "tool": "read_source"
+    },
+    {
+      "arguments": {
+        "endpoint": "http://127.0.0.1:18080",
+        "history": [],
+        "log": {
+          "sha256": "bdc27e3609e741acfea03552bf7253d15f8c03c2ca5dbb655d5e1a8787b96215",
+          "source": "<PROJECT>/cases/real-ci/pytest-basetemp/job.log"
+        },
+        "mode": "sie"
+      },
+      "duration_ms": 219.5055,
+      "id": "TOOL-007",
+      "result_sha256": "c95a8b838ea533e3c398506c36acdab04fe4003e6586a77f0b339eea1f60ebb9",
+      "status": "completed",
+      "tool": "rank_candidates"
+    },
+    {
+      "arguments": {
+        "approved": true,
+        "selectors": [
+          "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+          "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]"
+        ]
+      },
+      "duration_ms": 4073.816041,
+      "id": "TOOL-008",
+      "result_sha256": "2f2ed7b77201340b23012e860527a995d92c8691c6269a5ef9e887c515b67277",
+      "status": "completed",
+      "tool": "execute_tests"
+    }
+  ],
+  "triage": {
+    "audit": [
+      {
+        "action": "parse_ci",
+        "found_failures": 2
+      },
+      {
+        "action": "evidence_lookup",
+        "eligible_candidates": 2
+      },
+      {
+        "action": "sie_rerank",
+        "calls": 1,
+        "duration_ms": 210.443791,
+        "endpoint": "http://127.0.0.1:18080",
+        "fallback": false,
+        "http_attempts": [
+          {
+            "authorization_present": false,
+            "latency_ms": 45.2805,
+            "remote_forbidden": true,
+            "request_sha256": "35da2f6a3845cd75eb998bbc03c41548d25862cd68462423e479c11485ba8eb3",
+            "status": 200
+          }
+        ],
+        "input_candidates": [
+          {
+            "id": "TEST-74483a7ab9555d66b1d88cd3",
+            "record_ids": [
+              "CI-bdc27e3609e7-001"
+            ],
+            "test": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+            "text": "test=testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]\nAssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}",
+            "tier": 4
+          },
+          {
+            "id": "TEST-c631133b709c308228ce9317",
+            "record_ids": [
+              "CI-bdc27e3609e7-002"
+            ],
+            "test": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+            "text": "test=testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]\nAssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}",
+            "tier": 4
+          }
+        ],
+        "input_count": 2,
+        "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "not_scored": 0,
+        "output_tests": [
+          "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+          "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]"
+        ],
+        "query": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]: AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}\ntesting/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]: AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}",
+        "response": {
+          "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+          "scores": [
+            {
+              "item_id": "TEST-c631133b709c308228ce9317",
+              "rank": 0,
+              "score": 4.946903228759766
+            },
+            {
+              "item_id": "TEST-74483a7ab9555d66b1d88cd3",
+              "rank": 1,
+              "score": 4.90765380859375
+            }
+          ]
+        },
+        "score_duration_ms": 45.721625,
+        "sdk_version": "0.11.3",
+        "service_order": [
+          "TEST-c631133b709c308228ce9317",
+          "TEST-74483a7ab9555d66b1d88cd3"
+        ],
+        "used": true
+      }
+    ],
+    "candidate_tests": [
+      "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+      "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]"
+    ],
+    "chronology": {
+      "checked": true,
+      "ci_time": "2026-11-29T09:21:18Z"
+    },
+    "ci_failures": [
+      {
+        "log_line": 1135,
+        "message": "AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}",
+        "selector": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]"
+      },
+      {
+        "log_line": 1142,
+        "message": "AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}",
+        "selector": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]"
+      }
+    ],
+    "ci_trace_paths": [
+      {
+        "line": 2114,
+        "path": "home/runner/work/pytest/pytest/.tox/py312-coverage/lib/python3.12/site-packages/_pytest/fixtures.py"
+      },
+      {
+        "line": 1026,
+        "path": "opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py"
+      },
+      {
+        "line": 18,
+        "path": "tmp/pytest-of-runner/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py"
+      },
+      {
+        "line": 18,
+        "path": "tmp/pytest-of-runner/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py"
+      },
+      {
+        "line": 4,
+        "path": "tmp/pytest-of-runner/pytest-0/test_show_fixtures_deprecated_nodeid_fixture0/conftest.py"
+      },
+      {
+        "line": 6,
+        "path": "tmp/pytest-of-runner/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0/test_inner.py"
+      }
+    ],
+    "evidence": {
+      "current_ci_failing_selectors": 2,
+      "historically_supported_selectors": [],
+      "historically_supported_tests": 0
+    },
+    "execution": {
+      "status": "not_requested"
+    },
+    "failure_groups": [
+      {
+        "count": 2,
+        "exception_type": "AssertionError",
+        "interpretation": "Shared exception class, not proof of a shared root cause",
+        "tests": [
+          "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+          "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]"
+        ]
+      }
+    ],
+    "limitations": [
+      "Recommendations rely only on explicit failures in this CI observation; root cause and historical relevance are unverified."
+    ],
+    "recommendations": [
+      {
+        "evidence_tier": 4,
+        "reasons": [
+          "recorded path for failing selector testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+          "CI directly reports failed selector testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess] (line 1142)"
+        ],
+        "records": [
+          {
+            "evidence_kind": "observed_current_ci",
+            "id": "CI-bdc27e3609e7-002",
+            "paths": [
+              "testing/test_pytester.py"
+            ],
+            "source": "pytest-log:sha256:bdc27e3609e741acfea03552bf7253d15f8c03c2ca5dbb655d5e1a8787b96215#L1142",
+            "summary": "AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}",
+            "test": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+            "timestamp": "2026-11-29T09:21:18Z"
+          }
+        ],
+        "test": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]"
+      },
+      {
+        "evidence_tier": 4,
+        "reasons": [
+          "CI directly reports failed selector testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess] (line 1135)",
+          "recorded path for failing selector testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]"
+        ],
+        "records": [
+          {
+            "evidence_kind": "observed_current_ci",
+            "id": "CI-bdc27e3609e7-001",
+            "paths": [
+              "testing/test_pytester.py"
+            ],
+            "source": "pytest-log:sha256:bdc27e3609e741acfea03552bf7253d15f8c03c2ca5dbb655d5e1a8787b96215#L1135",
+            "summary": "AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}",
+            "test": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+            "timestamp": "2026-11-29T09:21:18Z"
+          }
+        ],
+        "test": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]"
+      }
+    ],
+    "schema_version": "1.1",
+    "sie": {
+      "calls": 1,
+      "duration_ms": 210.443791,
+      "endpoint": "http://127.0.0.1:18080",
+      "fallback": false,
+      "http_attempts": [
+        {
+          "authorization_present": false,
+          "latency_ms": 45.2805,
+          "remote_forbidden": true,
+          "request_sha256": "35da2f6a3845cd75eb998bbc03c41548d25862cd68462423e479c11485ba8eb3",
+          "status": 200
+        }
+      ],
+      "input_candidates": [
+        {
+          "id": "TEST-74483a7ab9555d66b1d88cd3",
+          "record_ids": [
+            "CI-bdc27e3609e7-001"
+          ],
+          "test": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+          "text": "test=testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]\nAssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}",
+          "tier": 4
+        },
+        {
+          "id": "TEST-c631133b709c308228ce9317",
+          "record_ids": [
+            "CI-bdc27e3609e7-002"
+          ],
+          "test": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+          "text": "test=testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]\nAssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}",
+          "tier": 4
+        }
+      ],
+      "input_count": 2,
+      "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "not_scored": 0,
+      "output_tests": [
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]",
+        "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]"
+      ],
+      "query": "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]: AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}\ntesting/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]: AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}",
+      "response": {
+        "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "scores": [
+          {
+            "item_id": "TEST-c631133b709c308228ce9317",
+            "rank": 0,
+            "score": 4.946903228759766
+          },
+          {
+            "item_id": "TEST-74483a7ab9555d66b1d88cd3",
+            "rank": 1,
+            "score": 4.90765380859375
+          }
+        ]
+      },
+      "score_duration_ms": 45.721625,
+      "sdk_version": "0.11.3",
+      "service_order": [
+        "TEST-c631133b709c308228ce9317",
+        "TEST-74483a7ab9555d66b1d88cd3"
+      ],
+      "used": true
+    },
+    "source_format": "pytest-log",
+    "source_sha256": "bdc27e3609e741acfea03552bf7253d15f8c03c2ca5dbb655d5e1a8787b96215",
+    "source_traceback_frames": [],
+    "status": "candidates",
+    "uncovered_ci_failures": [],
+    "unexplained_trace_paths": [
+      "home/runner/work/pytest/pytest/.tox/py312-coverage/lib/python3.12/site-packages/_pytest/fixtures.py",
+      "opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py",
+      "tmp/pytest-of-runner/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py",
+      "tmp/pytest-of-runner/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py",
+      "tmp/pytest-of-runner/pytest-0/test_show_fixtures_deprecated_nodeid_fixture0/conftest.py",
+      "tmp/pytest-of-runner/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0/test_inner.py"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "comparison_command": ".venv/bin/python -m citriage.cli compare-sie --repeats 21 --prepare --verify --approve-trusted-repos --output artifacts/stage2/final-comparison.json",
+  "core_only_installation": {
+    "reason": "sie_dependencies_unavailable",
+    "same_deterministic_recommendations": true
+  },
+  "fresh_verification": 2,
+  "full_server_log_sha256": "94a2e8cbcdbd58d406c6251d71dcd603c5511d5eef001c05d87313bd50617525",
+  "limitation": "Local receipt, not a signed attestation. Three accepted jobs are all from pytest. No ranking benefit is established.",
+  "measured": 84,
+  "outage_check": {
+    "comparison_exit_code": 1,
+    "comparison_wrote_report": false,
+    "normal_cli_exit_code": 0,
+    "same_deterministic_recommendations": true,
+    "server_stopped": true
+  },
+  "packaged_at_utc": "2026-11-30T09:53:26.628444+00:00",
+  "reproductions": {
+    "accepted_incidents": 3,
+    "fresh_runs": 6,
+    "modes": 2,
+    "reproduced": 6
+  },
+  "schema_version": 1,
+  "server_log_success_interval": {
+    "after": 191,
+    "before": 101,
+    "selected_lines": 90
+  },
+  "stage1_indexes_sha256": {
+    "index-accepted.json": "92f18a9972932b6d59d3a82a90216c094dc50927ac191576f220cbfb89a91461",
+    "index.json": "133a0f2396a4412cf1c491ce1cd43d3f209db6b76aafd2270d0e6fd2f67d9736"
+  },
+  "stage1_saved_results_sha256": "4fb3ec5a85a7912306d08ecaa9b33c70b6df51eb4a9647809f644fe3a00cb643",
+  "successful_scoring_operations": 90,
+  "tests": {
+    "command": "CITRIAGE_LIVE_SIE=1 .venv/bin/python -m pytest -q tests",
+    "passed": 70
+  },
+  "warmup": 4
+}

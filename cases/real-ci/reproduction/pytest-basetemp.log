@@ -1,0 +1,302 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-10.0.0.dev99+gc666c83bf, pluggy-1.7.0
+rootdir: /tmp/checkout
+configfile: pyproject.toml
+collected 2 items
+
+testing/test_pytester.py FF                                              [100%]
+
+=================================== FAILURES ===================================
+_______ test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess] ________
+
+pytester = <Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests0')>
+method = 'inprocess'
+
+    @pytest.mark.parametrize("method", ["inprocess", "subprocess"])
+    def test_runpytest_keeps_inner_tmp_path_of_earlier_tests(
+        pytester: Pytester, method: str
+    ) -> None:
+        """A later pytester test must not delete an earlier one's inner tmp_path (#12731).
+    
+        With a --basetemp shared by all pytester tests, each inner session wiped it
+        at startup, so files a failing inner test left in tmp_path were lost as soon
+        as the next pytester test called runpytest().
+        """
+        pytester.makepyfile(
+            """
+            import pathlib
+    
+            FAILING = '''
+            import pathlib
+    
+            def test_inner(tmp_path):
+                artifact = tmp_path / "artifact.txt"
+                artifact.write_text("keep me")
+                pathlib.Path("artifact_path.txt").write_text(str(artifact))
+                assert False
+            '''
+    
+            ARTIFACTS = []
+    
+            def test_1_failing_inner_test_leaves_artifact(pytester):
+                pytester.makepyfile(test_inner=FAILING)
+                pytester.runpytest().assert_outcomes(failed=1)
+                ARTIFACTS.append((pytester.path / "artifact_path.txt").read_text())
+    
+            def test_2_another_pytester_test_runs(pytester):
+                pytester.makepyfile(test_inner="def test_inner(tmp_path): pass")
+                pytester.runpytest().assert_outcomes(passed=1)
+    
+            def test_3_artifact_still_exists():
+                assert pathlib.Path(ARTIFACTS[0]).read_text() == "keep me"
+            """
+        )
+        result = pytester.runpytest("-p", "pytester", f"--runpytest={method}")
+>       result.assert_outcomes(passed=3)
+E       AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Differing items:
+E         {'failed': 2} != {'failed': 0}
+E         {'passed': 1} != {'passed': 3}
+E         Use -v to get more diff
+
+/tmp/checkout/testing/test_pytester.py:939: AssertionError
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-10.0.0.dev99+gc666c83bf, pluggy-1.7.0
+rootdir: /tmp/pytest-of-nobody/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests0
+collected 3 items
+
+test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py F.F              [100%]
+
+=================================== FAILURES ===================================
+__________________ test_1_failing_inner_test_leaves_artifact ___________________
+
+pytester = <Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/basetemp/test_1_failing_inner_test_leaves_artifact0')>
+
+    def test_1_failing_inner_test_leaves_artifact(pytester):
+        pytester.makepyfile(test_inner=FAILING)
+        pytester.runpytest().assert_outcomes(failed=1)
+>       ARTIFACTS.append((pytester.path / "artifact_path.txt").read_text())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tmp/pytest-of-nobody/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/basetemp/test_1_failing_inner_test_leaves_artifact0/artifact_path.txt')
+encoding = None, errors = None
+
+    def read_text(self, encoding=None, errors=None):
+        """
+        Open the file in text mode, read it, and close the file.
+        """
+>       encoding = io.text_encoding(encoding)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       EncodingWarning: 'encoding' argument not specified
+
+/usr/local/lib/python3.12/pathlib.py:1026: EncodingWarning
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-10.0.0.dev99+gc666c83bf, pluggy-1.7.0
+rootdir: /tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/basetemp/test_1_failing_inner_test_leaves_artifact0
+collected 1 item
+
+test_inner.py F                                                          [100%]
+
+=================================== FAILURES ===================================
+__________________________________ test_inner __________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/basetemp/tmp-test_1_failing_inner_test_leaves_artifact0/basetemp/test_inner0')
+
+    def test_inner(tmp_path):
+        artifact = tmp_path / "artifact.txt"
+>       artifact.write_text("keep me")
+
+test_inner.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/basetemp/tmp-test_1_failing_inner_test_leaves_artifact0/basetemp/test_inner0/artifact.txt')
+data = 'keep me', encoding = None, errors = None, newline = None
+
+    def write_text(self, data, encoding=None, errors=None, newline=None):
+        """
+        Open the file in text mode, write to it, and close the file.
+        """
+        if not isinstance(data, str):
+            raise TypeError('data must be str, not %s' %
+                            data.__class__.__name__)
+>       encoding = io.text_encoding(encoding)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       EncodingWarning: 'encoding' argument not specified
+
+/usr/local/lib/python3.12/pathlib.py:1046: EncodingWarning
+=========================== short test summary info ============================
+FAILED test_inner.py::test_inner - EncodingWarning: 'encoding' argument not s...
+============================== 1 failed in 0.05s ===============================
+_________________________ test_3_artifact_still_exists _________________________
+
+    def test_3_artifact_still_exists():
+>       assert pathlib.Path(ARTIFACTS[0]).read_text() == "keep me"
+                            ^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py:25: IndexError
+=========================== short test summary info ============================
+FAILED test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py::test_1_failing_inner_test_leaves_artifact
+FAILED test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py::test_3_artifact_still_exists
+========================= 2 failed, 1 passed in 0.19s ==========================
+_______ test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess] _______
+
+pytester = <Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests1')>
+method = 'subprocess'
+
+    @pytest.mark.parametrize("method", ["inprocess", "subprocess"])
+    def test_runpytest_keeps_inner_tmp_path_of_earlier_tests(
+        pytester: Pytester, method: str
+    ) -> None:
+        """A later pytester test must not delete an earlier one's inner tmp_path (#12731).
+    
+        With a --basetemp shared by all pytester tests, each inner session wiped it
+        at startup, so files a failing inner test left in tmp_path were lost as soon
+        as the next pytester test called runpytest().
+        """
+        pytester.makepyfile(
+            """
+            import pathlib
+    
+            FAILING = '''
+            import pathlib
+    
+            def test_inner(tmp_path):
+                artifact = tmp_path / "artifact.txt"
+                artifact.write_text("keep me")
+                pathlib.Path("artifact_path.txt").write_text(str(artifact))
+                assert False
+            '''
+    
+            ARTIFACTS = []
+    
+            def test_1_failing_inner_test_leaves_artifact(pytester):
+                pytester.makepyfile(test_inner=FAILING)
+                pytester.runpytest().assert_outcomes(failed=1)
+                ARTIFACTS.append((pytester.path / "artifact_path.txt").read_text())
+    
+            def test_2_another_pytester_test_runs(pytester):
+                pytester.makepyfile(test_inner="def test_inner(tmp_path): pass")
+                pytester.runpytest().assert_outcomes(passed=1)
+    
+            def test_3_artifact_still_exists():
+                assert pathlib.Path(ARTIFACTS[0]).read_text() == "keep me"
+            """
+        )
+        result = pytester.runpytest("-p", "pytester", f"--runpytest={method}")
+>       result.assert_outcomes(passed=3)
+E       AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Differing items:
+E         {'failed': 2} != {'failed': 0}
+E         {'passed': 1} != {'passed': 3}
+E         Use -v to get more diff
+
+/tmp/checkout/testing/test_pytester.py:939: AssertionError
+----------------------------- Captured stdout call -----------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-10.0.0.dev99+gc666c83bf, pluggy-1.7.0
+rootdir: /tmp/pytest-of-nobody/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests1
+collected 3 items
+
+test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py F.F              [100%]
+
+=================================== FAILURES ===================================
+__________________ test_1_failing_inner_test_leaves_artifact ___________________
+
+pytester = <Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0')>
+
+    def test_1_failing_inner_test_leaves_artifact(pytester):
+        pytester.makepyfile(test_inner=FAILING)
+        pytester.runpytest().assert_outcomes(failed=1)
+>       ARTIFACTS.append((pytester.path / "artifact_path.txt").read_text())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tmp/pytest-of-nobody/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0/artifact_path.txt')
+encoding = None, errors = None
+
+    def read_text(self, encoding=None, errors=None):
+        """
+        Open the file in text mode, read it, and close the file.
+        """
+>       encoding = io.text_encoding(encoding)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       EncodingWarning: 'encoding' argument not specified
+
+/usr/local/lib/python3.12/pathlib.py:1026: EncodingWarning
+----------------------------- Captured stdout call -----------------------------
+running: /usr/local/bin/python -mpytest --basetemp=/tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0/runpytest-0 --basetemp=/tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/tmp-test_1_failing_inner_test_leaves_artifact0/basetemp
+     in: /tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-10.0.0.dev99+gc666c83bf, pluggy-1.7.0
+rootdir: /tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0
+collected 1 item
+
+test_inner.py F                                                          [100%]
+
+=================================== FAILURES ===================================
+__________________________________ test_inner __________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/tmp-test_1_failing_inner_test_leaves_artifact0/basetemp/test_inner0')
+
+    def test_inner(tmp_path):
+        artifact = tmp_path / "artifact.txt"
+        artifact.write_text("keep me")
+        pathlib.Path("artifact_path.txt").write_text(str(artifact))
+>       assert False
+E       assert False
+
+test_inner.py:7: AssertionError
+=============================== warnings summary ===============================
+test_inner.py::test_inner
+  /tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0/test_inner.py:5: EncodingWarning: 'encoding' argument not specified
+    artifact.write_text("keep me")
+
+test_inner.py::test_inner
+  /tmp/pytest-of-nobody/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0/test_inner.py:6: EncodingWarning: 'encoding' argument not specified
+    pathlib.Path("artifact_path.txt").write_text(str(artifact))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_inner.py::test_inner - assert False
+======================== 1 failed, 2 warnings in 0.04s =========================
+_________________________ test_3_artifact_still_exists _________________________
+
+    def test_3_artifact_still_exists():
+>       assert pathlib.Path(ARTIFACTS[0]).read_text() == "keep me"
+                            ^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py:25: IndexError
+=========================== short test summary info ============================
+FAILED test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py::test_1_failing_inner_test_leaves_artifact
+FAILED test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py::test_3_artifact_still_exists
+========================= 2 failed, 1 passed in 1.33s ==========================
+--------------------- generated xml file: /tmp/results.xml ---------------------
+=========================== short test summary info ============================
+FAILED testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess] - AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}
+  
+  Omitting 4 identical items, use -vv to show
+  Differing items:
+  {'failed': 2} != {'failed': 0}
+  {'passed': 1} != {'passed': 3}
+  Use -v to get more diff
+FAILED testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess] - AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}
+  
+  Omitting 4 identical items, use -vv to show
+  Differing items:
+  {'failed': 2} != {'failed': 0}
+  {'passed': 1} != {'passed': 3}
+  Use -v to get more diff
+============================== 2 failed in 1.90s ===============================

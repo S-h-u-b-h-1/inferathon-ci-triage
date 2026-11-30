@@ -1,0 +1,96 @@
+{
+  "accepted_real_incidents": 3,
+  "agent_scores": 48,
+  "analysis_median_ms": {
+    "fixture": 267.7835,
+    "sie": 330.033542
+  },
+  "analysis_p95_ms": {
+    "fixture": 323.4988462,
+    "sie": 433.2534827
+  },
+  "benchmark_successful_scores": 138,
+  "benchmark_summary": {
+    "fixture": {
+      "accepted_incidents": 3,
+      "analysis_median_ms": 267.7835,
+      "analysis_p95_ms": 323.4988462,
+      "candidate_hits": 6,
+      "end_to_end_durations_ms": [
+        5712.710083,
+        3987.742709,
+        2465.611917
+      ],
+      "max_python_traced_bytes": 4286169,
+      "measured_score_calls": 0,
+      "memory_profile_score_calls": 0,
+      "score_median_ms": null,
+      "score_p95_ms": null,
+      "target_selectors": 6,
+      "top1_hits": 3,
+      "top3_hits": 3,
+      "uncertainty_abstentions": 1,
+      "verification_score_calls": 0,
+      "warmup_score_calls": 0
+    },
+    "sie": {
+      "accepted_incidents": 3,
+      "analysis_median_ms": 330.033542,
+      "analysis_p95_ms": 433.2534827,
+      "candidate_hits": 6,
+      "end_to_end_durations_ms": [
+        5957.70775,
+        4246.843875,
+        2472.8385
+      ],
+      "max_python_traced_bytes": 4287881,
+      "measured_score_calls": 42,
+      "memory_profile_score_calls": 2,
+      "score_median_ms": 65.8851665,
+      "score_p95_ms": 110.34538160000001,
+      "target_selectors": 6,
+      "top1_hits": 3,
+      "top3_hits": 3,
+      "uncertainty_abstentions": 1,
+      "verification_score_calls": 2,
+      "warmup_score_calls": 2
+    }
+  },
+  "candidate_recall": {
+    "deterministic": "6/6",
+    "sie": "6/6"
+  },
+  "controlled_uncertainty_abstentions": "1/1 per mode",
+  "deadline_cutoff_hour": null,
+  "deadline_date": "2026-12-07",
+  "fresh_benchmark_container_runs": 12,
+  "fresh_live_tests_passed": 109,
+  "initial_fresh_startup": {
+    "cause": "AF_UNIX path too long",
+    "corrected_fresh_suite_passed": 109,
+    "correction": "Use relative SIE_IPC_SOCKET_PATH=.sie.sock inside the project.",
+    "live_checks_failed": 3,
+    "other_tests_passed": 106
+  },
+  "internal_readiness_target": "2026-12-06",
+  "limitations": "One upstream project; already-named failures; no accuracy lift, root cause or fix claimed. Demo is a captioned reconstructed replay from actual captured outputs, not a live screen recording.",
+  "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "model_revision": "c5ee24cb16019beea0893ab7796b1df96625c6b8",
+  "process_peak_rss_kib": 72704.0,
+  "ranking_scores": 90,
+  "schema_version": 1,
+  "sdk_version": "0.11.3",
+  "server_version": "0.11.3",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "submission_portal": null,
+  "submission_receipt": null,
+  "target_identifiers": {
+    "collection_modules": 1,
+    "test_nodes": 5
+  },
+  "top_three_incident_hits": {
+    "deterministic": "3/3",
+    "sie": "3/3"
+  },
+  "unsafe_requests_blocked": 6
+}

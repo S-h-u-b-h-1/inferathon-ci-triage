@@ -1,0 +1,157 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 500B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/7] FROM docker.io/library/python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 7.67MB 0.1s done
+#5 DONE 0.1s
+
+#4 [1/7] FROM docker.io/library/python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#4 CACHED
+
+#6 [2/7] COPY requirements.txt /opt/requirements.txt
+#6 DONE 0.0s
+
+#7 [3/7] RUN python -m pip install --no-cache-dir -r /opt/requirements.txt
+#7 1.486 Collecting argcomplete==3.8.0 (from -r /opt/requirements.txt (line 1))
+#7 1.555   Downloading argcomplete-3.8.0-py3-none-any.whl.metadata (16 kB)
+#7 1.602 Collecting attrs==26.1.0 (from -r /opt/requirements.txt (line 2))
+#7 1.615   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+#7 1.651 Collecting certifi==2026.11.20 (from -r /opt/requirements.txt (line 3))
+#7 1.663   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#7 1.795 Collecting charset-normalizer==3.5.3 (from -r /opt/requirements.txt (line 4))
+#7 1.899   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#7 2.344 Collecting coverage==7.17.5 (from -r /opt/requirements.txt (line 5))
+#7 2.434   Downloading coverage-7.17.5-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+#7 2.463 Collecting elementpath==5.1.4 (from -r /opt/requirements.txt (line 6))
+#7 2.483   Downloading elementpath-5.1.4-py3-none-any.whl.metadata (6.9 kB)
+#7 2.509 Collecting execnet==2.1.2 (from -r /opt/requirements.txt (line 7))
+#7 2.525   Downloading execnet-2.1.2-py3-none-any.whl.metadata (2.9 kB)
+#7 2.924 Collecting hypothesis==6.170.17 (from -r /opt/requirements.txt (line 8))
+#7 3.223   Downloading hypothesis-6.170.17-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.6 kB)
+#7 3.269 Collecting idna==3.20 (from -r /opt/requirements.txt (line 9))
+#7 3.291   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#7 3.309 Collecting iniconfig==2.3.1 (from -r /opt/requirements.txt (line 10))
+#7 3.322   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#7 3.343 Collecting mock==5.2.0 (from -r /opt/requirements.txt (line 11))
+#7 3.358   Downloading mock-5.2.0-py3-none-any.whl.metadata (3.1 kB)
+#7 3.639 Collecting numpy==2.5.5 (from -r /opt/requirements.txt (line 12))
+#7 3.662   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#7 3.682 Collecting packaging==26.4 (from -r /opt/requirements.txt (line 13))
+#7 3.712   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#7 3.727 Collecting pexpect==4.9.0 (from -r /opt/requirements.txt (line 14))
+#7 3.740   Downloading pexpect-4.9.0-py2.py3-none-any.whl.metadata (2.5 kB)
+#7 3.755 Collecting pluggy==1.7.0 (from -r /opt/requirements.txt (line 15))
+#7 3.768   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#7 3.783 Collecting ptyprocess==0.7.0 (from -r /opt/requirements.txt (line 16))
+#7 3.794   Downloading ptyprocess-0.7.0-py2.py3-none-any.whl.metadata (1.3 kB)
+#7 3.818 Collecting pygments==2.21.0 (from -r /opt/requirements.txt (line 17))
+#7 3.831   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#7 3.857 Collecting pytest-xdist==3.8.0 (from -r /opt/requirements.txt (line 18))
+#7 3.875   Downloading pytest_xdist-3.8.0-py3-none-any.whl.metadata (3.0 kB)
+#7 3.919 Collecting pyyaml==6.0.4 (from -r /opt/requirements.txt (line 19))
+#7 4.006   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#7 4.063 Collecting requests==2.34.2 (from -r /opt/requirements.txt (line 20))
+#7 4.076   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#7 4.220 Collecting setuptools==84.2.1 (from -r /opt/requirements.txt (line 21))
+#7 4.233   Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+#7 4.255 Collecting sortedcontainers==2.4.0 (from -r /opt/requirements.txt (line 22))
+#7 4.285   Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+#7 4.314 Collecting urllib3==2.8.0 (from -r /opt/requirements.txt (line 23))
+#7 4.325   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#7 4.357 Collecting xmlschema==4.3.2 (from -r /opt/requirements.txt (line 24))
+#7 4.370   Downloading xmlschema-4.3.2-py3-none-any.whl.metadata (8.0 kB)
+#7 4.570 Collecting pytest>=7.0.0 (from pytest-xdist==3.8.0->-r /opt/requirements.txt (line 18))
+#7 4.592   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+#7 4.651 Downloading argcomplete-3.8.0-py3-none-any.whl (45 kB)
+#7 4.673 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#7 4.701 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#7 4.724 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+#7 4.765 Downloading coverage-7.17.5-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (265 kB)
+#7 4.816 Downloading elementpath-5.1.4-py3-none-any.whl (261 kB)
+#7 4.848 Downloading execnet-2.1.2-py3-none-any.whl (40 kB)
+#7 5.334 Downloading hypothesis-6.170.17-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+#7 5.428    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 12.3 MB/s eta 0:00:00
+#7 5.445 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#7 5.467 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#7 5.485 Downloading mock-5.2.0-py3-none-any.whl (31 kB)
+#7 5.592 Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+#7 6.726    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 13.8 MB/s eta 0:00:00
+#7 6.750 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#7 6.768 Downloading pexpect-4.9.0-py2.py3-none-any.whl (63 kB)
+#7 6.793 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#7 6.820 Downloading ptyprocess-0.7.0-py2.py3-none-any.whl (13 kB)
+#7 6.837 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#7 6.893    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 22.1 MB/s eta 0:00:00
+#7 6.911 Downloading pytest_xdist-3.8.0-py3-none-any.whl (46 kB)
+#7 6.927 Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+#7 7.004    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 8.8 MB/s eta 0:00:00
+#7 7.019 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#7 7.037 Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+#7 7.165    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 5.1 MB/s eta 0:00:00
+#7 7.187 Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+#7 7.219 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#7 7.245 Downloading xmlschema-4.3.2-py3-none-any.whl (504 kB)
+#7 7.267 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+#7 7.383 Installing collected packages: sortedcontainers, ptyprocess, urllib3, setuptools, pyyaml, pygments, pluggy, pexpect, packaging, numpy, mock, iniconfig, idna, hypothesis, execnet, elementpath, coverage, charset-normalizer, certifi, attrs, argcomplete, xmlschema, requests, pytest, pytest-xdist
+#7 10.86 Successfully installed argcomplete-3.8.0 attrs-26.1.0 certifi-2026.11.20 charset-normalizer-3.5.3 coverage-7.17.5 elementpath-5.1.4 execnet-2.1.2 hypothesis-6.170.17 idna-3.20 iniconfig-2.3.1 mock-5.2.0 numpy-2.5.5 packaging-26.4 pexpect-4.9.0 pluggy-1.7.0 ptyprocess-0.7.0 pygments-2.21.0 pytest-9.2.0 pytest-xdist-3.8.0 pyyaml-6.0.4 requests-2.34.2 setuptools-84.2.1 sortedcontainers-2.4.0 urllib3-2.8.0 xmlschema-4.3.2
+#7 10.86 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#7 11.05 
+#7 11.05 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#7 11.05 [notice] To update, run: pip install --upgrade pip
+#7 DONE 11.3s
+
+#8 [4/7] COPY source /opt/source
+#8 DONE 0.0s
+
+#9 [5/7] RUN python -m pip install --no-cache-dir --no-deps /opt/source
+#9 0.503 Processing /opt/source
+#9 0.509   Installing build dependencies: started
+#9 2.407   Installing build dependencies: finished with status 'done'
+#9 2.408   Getting requirements to build wheel: started
+#9 2.752   Getting requirements to build wheel: finished with status 'done'
+#9 2.754   Preparing metadata (pyproject.toml): started
+#9 3.066   Preparing metadata (pyproject.toml): finished with status 'done'
+#9 3.072 Building wheels for collected packages: pytest
+#9 3.072   Building wheel for pytest (pyproject.toml): started
+#9 3.469   Building wheel for pytest (pyproject.toml): finished with status 'done'
+#9 3.471   Created wheel for pytest: filename=pytest-10.0.0.dev89+ged6e72f01-py3-none-any.whl size=418108 sha256=721e5fbd1ab8583759313b6e759fd647734d0d185addb4d493fa3f4043a46c56
+#9 3.471   Stored in directory: /tmp/pip-ephem-wheel-cache-kffh3ewh/wheels/fc/56/73/68d309e5349e98bf8710521feddec4a09cea3ddba82b07d4ad
+#9 3.479 Successfully built pytest
+#9 3.479 Installing collected packages: pytest
+#9 3.479   Attempting uninstall: pytest
+#9 3.482     Found existing installation: pytest 9.2.0
+#9 3.488     Uninstalling pytest-9.2.0:
+#9 3.529       Successfully uninstalled pytest-9.2.0
+#9 3.735 Successfully installed pytest-10.0.0.dev89+ged6e72f01
+#9 3.735 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 3.990 
+#9 3.990 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#9 3.990 [notice] To update, run: pip install --upgrade pip
+#9 DONE 4.1s
+
+#10 [6/7] COPY runner.py /opt/runner.py
+#10 DONE 0.0s
+
+#11 [7/7] COPY selectors.json /opt/selectors.json
+#11 DONE 0.0s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.4s done
+#12 writing image sha256:b5a5210916efc31a59b3aff7eb3887fb99e958aab5d6d8f7df2949870ed22de8
+#12 writing image sha256:b5a5210916efc31a59b3aff7eb3887fb99e958aab5d6d8f7df2949870ed22de8 done
+#12 naming to docker.io/library/citriage-stage1-pytest-collection:ed6e72f01a4c done
+#12 DONE 0.4s

@@ -1,0 +1,99 @@
+{
+  "artifacts": {
+    "commit.json": {
+      "bytes": 11771,
+      "path": "commit.json",
+      "sha256": "15b157d441a642bd854d9a7e9c38a87e3bd314abdc2350bea5539a09ca727454"
+    },
+    "job.json": {
+      "bytes": 3921,
+      "path": "job.json",
+      "sha256": "f2c3081f6fe39374afeb82071dd949d80057424f6cfa6e02148ebe0c332f1dfd"
+    },
+    "job.log": {
+      "bytes": 158120,
+      "path": "job.log",
+      "sha256": "0382e0232c688207442a3d6db848e617a1414da9044e359c19f192ea1fcc5759"
+    },
+    "provenance.json": {
+      "bytes": 1511,
+      "path": "provenance.json",
+      "sha256": "4248b0eb155f7b2a12ed1abd6409cb2e765646ba856d04390cbffb38b0eefee0"
+    },
+    "requirements.txt": {
+      "bytes": 410,
+      "path": "requirements.txt",
+      "sha256": "fbf8c479d56b93c6d957f05d4c52d259647df69c94446957edb752a743afda74"
+    },
+    "run.json": {
+      "bytes": 13874,
+      "path": "run.json",
+      "sha256": "626ee903e99bb57b1e33c66f514a896168fa173f1ad5fb14ef68d73a139261d5"
+    },
+    "source.tar.gz": {
+      "bytes": 1809102,
+      "path": "source.tar.gz",
+      "sha256": "24a4370a13ddd9b96ccd788e54e317d2f61c901a604e205c9fe1d355f2e85b4f"
+    }
+  },
+  "checkout_proof": {
+    "command_line": 423,
+    "sha": "fc78f06a47efc69ef39c6f384680293574ccaf92",
+    "sha_line": 424
+  },
+  "checkout_sha": "fc78f06a47efc69ef39c6f384680293574ccaf92",
+  "completed_at": "2026-11-27T20:44:42Z",
+  "environment": {
+    "dependencies": "argcomplete==3.8.0,attrs==26.1.0,certifi==2026.11.20,charset-normalizer==3.5.3,coverage==7.17.5,elementpath==5.1.4,execnet==2.1.2,hypothesis==6.170.22,idna==3.20,iniconfig==2.3.1,mock==5.2.0,numpy==2.5.5,packaging==26.4,pexpect==4.9.0,pluggy==1.7.0,ptyprocess==0.7.0,pygments==2.21.0,pytest @ file:///home/runner/work/pytest/pytest/dist/pytest-10.0.0.dev84+gfc78f06a4.tar.gz,pytest-xdist==3.8.0,pyyaml==6.0.4,requests==2.34.2,setuptools==84.2.1,sortedcontainers==2.4.0,urllib3==2.8.0,xmlschema==4.3.2",
+    "dependencies_line": 643,
+    "os": [
+      "Ubuntu",
+      "26.04.1",
+      "LTS"
+    ],
+    "runner_image": "Image: ubuntu-26.04",
+    "runner_image_version": "Version: 20261122.9.1",
+    "session": "platform linux -- Python 3.12.16, pytest-10.0.0.dev84+gfc78f06a4, pluggy-1.7.0"
+  },
+  "expected_failures": [
+    {
+      "exception": "ValueError",
+      "line": 1146,
+      "message": "ValueError: flush of closed file",
+      "test": "testing/test_pytester.py::test_popen_explicit_env"
+    },
+    {
+      "exception": "ValueError",
+      "line": 1147,
+      "message": "ValueError: flush of closed file",
+      "test": "testing/test_pytester.py::test_popen_env_none_uses_default"
+    },
+    {
+      "exception": "AssertionError",
+      "line": 1148,
+      "message": "AssertionError: assert {'passed': 0,...rors': 3, ...} == {'passed': 0,...rors': 2, ...}",
+      "test": "testing/test_pytester.py::test_pytester_outcomes_with_multiple_errors"
+    }
+  ],
+  "id": "pytest-popen",
+  "job_id": 140726760363,
+  "job_name": "build (ubuntu-py312)",
+  "job_url": "https://github.com/pytest-dev/pytest/actions/runs/46064547859/job/140726760363",
+  "origin": "authentic_upstream_ci",
+  "repository": "https://github.com/pytest-dev/pytest",
+  "reproduction": {
+    "comparison": "single-incident replay; no base/head accuracy claim",
+    "environment_limit": "Upstream Ubuntu GitHub runner differs from the disposable Docker image.",
+    "selectors": [
+      "testing/test_pytester.py::test_popen_explicit_env",
+      "testing/test_pytester.py::test_popen_env_none_uses_default",
+      "testing/test_pytester.py::test_pytester_outcomes_with_multiple_errors"
+    ],
+    "status_at_capture": "not_run"
+  },
+  "run_head_sha": "155d7d960657e51fa07291125ce1301a9f6ac4fe",
+  "run_id": 46064547859,
+  "run_url": "https://github.com/pytest-dev/pytest/actions/runs/46064547859",
+  "schema_version": 1,
+  "source_url": "https://codeload.github.com/pytest-dev/pytest/tar.gz/fc78f06a47efc69ef39c6f384680293574ccaf92"
+}

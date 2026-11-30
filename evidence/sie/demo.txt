@@ -1,0 +1,20 @@
+.venv/bin/python -m citriage.cli compare-sie --repeats 1
+accepted_real_ci
+  fixture · candidates 6/6 · top 1 3/3 · top 3 3/3 · abstentions 0 · score calls 0 + 0 warmup
+  sie · candidates 6/6 · top 1 3/3 · top 3 3/3 · abstentions 0 · score calls 2 + 2 warmup
+    score median/P95 62.4/87.9 ms
+controlled
+  fixture · candidates 3/3 · top 1 3/3 · top 3 3/3 · abstentions 0 · score calls 0 + 0 warmup
+  sie · candidates 3/3 · top 1 3/3 · top 3 3/3 · abstentions 0 · score calls 1 + 1 warmup
+    score median/P95 19.9/19.9 ms
+exploratory_partial_reproduction
+  fixture · candidates 2/2 · top 1 1/1 · top 3 1/1 · abstentions 0 · score calls 0 + 0 warmup
+  sie · candidates 2/2 · top 1 1/1 · top 3 1/1 · abstentions 0 · score calls 1 + 1 warmup
+    score median/P95 34.0/34.0 ms
+pytest-basetemp · changed order True · first test testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]
+pytest-terminal · changed order True · first test testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[X-xpassed-@pytest.mark.xfail(strict=False)-pass]
+pytest-collection · changed order False · first test testing/test_capture.py
+owned-shipping · changed order False · first test tests/test_rules.py::test_shipping
+owned-surcharge · changed order False · first test tests/test_rules.py::test_surcharge
+owned-pickup · changed order False · first test tests/test_rules.py::test_pickup
+pytest-popen · changed order True · first test testing/test_pytester.py::test_popen_explicit_env

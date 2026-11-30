@@ -1,0 +1,7 @@
+CI Triage Agent — uncertainty-no-selector
+Outcome: insufficient_evidence
+Reason: no_verified_checkout_or_test_selector
+SIE used: False; successful score operations: 0
+Evidence unchanged: True; Git index unchanged: True
+No patch applied. Root cause remains unverified.
+Audit saved in <PROJECT>/artifacts/agent/20261130T104004-95a42626/report.json

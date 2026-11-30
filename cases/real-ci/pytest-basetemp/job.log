@@ -1,0 +1,1179 @@
+﻿2026-11-29T09:13:44.6674403Z Current runner version: '2.338.2'
+2026-11-29T09:13:44.6699613Z ##[group]Runner Image Provisioner
+2026-11-29T09:13:44.6700637Z Hosted Compute Agent
+2026-11-29T09:13:44.6701330Z Version: 20261111.635
+2026-11-29T09:13:44.6702103Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T09:13:44.6703050Z Build Date: 2026-11-11T01:49:01Z
+2026-11-29T09:13:44.6703923Z Worker ID: {2aee021a-9dde-43cf-92d0-379be9a96143}
+2026-11-29T09:13:44.6705030Z Region: eastus2
+2026-11-29T09:13:44.6705654Z Cloud: Azure
+2026-11-29T09:13:44.6706288Z ##[endgroup]
+2026-11-29T09:13:44.6708015Z ##[group]Operating System
+2026-11-29T09:13:44.6708774Z Ubuntu
+2026-11-29T09:13:44.6709414Z 26.04.1
+2026-11-29T09:13:44.6710023Z LTS
+2026-11-29T09:13:44.6710657Z ##[endgroup]
+2026-11-29T09:13:44.6711358Z ##[group]Runner Image
+2026-11-29T09:13:44.6712107Z Image: ubuntu-26.04
+2026-11-29T09:13:44.6712796Z Version: 20261122.9.1
+2026-11-29T09:13:44.6714271Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-29T09:13:44.6716349Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-29T09:13:44.6717492Z ##[endgroup]
+2026-11-29T09:13:44.6718844Z ##[group]GITHUB_TOKEN Permissions
+2026-11-29T09:13:44.6721315Z Contents: read
+2026-11-29T09:13:44.6722142Z Metadata: read
+2026-11-29T09:13:44.6722857Z ##[endgroup]
+2026-11-29T09:13:44.6725470Z Secret source: None
+2026-11-29T09:13:44.6726773Z Cache mode: write
+2026-11-29T09:13:44.6727915Z Prepare workflow directory
+2026-11-29T09:13:44.7229650Z Prepare all required actions
+2026-11-29T09:13:44.7303216Z Getting action download info
+2026-11-29T09:13:44.9745598Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-29T09:13:45.0736861Z Download action repository 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333' (SHA:9000827ccba6bdab643e8b6fd33ac0654aef8333)
+2026-11-29T09:13:45.2700515Z Download action repository 'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-11-29T09:13:45.3521661Z Download action repository 'pytest-dev/pytest@c666c83bfdd917d3e1e90753350b707e1bfc0825' (SHA:c666c83bfdd917d3e1e90753350b707e1bfc0825)
+2026-11-29T09:13:45.7131076Z Download action repository 'codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5' (SHA:303a32d7a59b442fa8d48b6a1cc6825c09c847a5)
+2026-11-29T09:13:45.9031579Z Getting action download info
+2026-11-29T09:13:45.9806907Z Download action repository 'astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990' (SHA:11f9893b081a58869d3b5fccaea48c9e9e46f990)
+2026-11-29T09:13:46.2308237Z Getting action download info
+2026-11-29T09:13:46.3068724Z Download action repository 'actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd' (SHA:ed597411d8f924073f98dfc5c65a23a2325f34cd)
+2026-11-29T09:13:46.4745321Z Getting action download info
+2026-11-29T09:13:46.5901144Z Complete job name: build (ubuntu-py312)
+2026-11-29T09:13:46.6616717Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-29T09:13:46.6617376Z with:
+2026-11-29T09:13:46.6617677Z   fetch-depth: 0
+2026-11-29T09:13:46.6617990Z   persist-credentials: false
+2026-11-29T09:13:46.6618329Z   repository: pytest-dev/pytest
+2026-11-29T09:13:46.6620465Z   token: ***
+2026-11-29T09:13:46.6620782Z   ssh-strict: true
+2026-11-29T09:13:46.6621097Z   ssh-user: git
+2026-11-29T09:13:46.6621392Z   clean: true
+2026-11-29T09:13:46.6621706Z   sparse-checkout-cone-mode: true
+2026-11-29T09:13:46.6622049Z   fetch-tags: false
+2026-11-29T09:13:46.6622345Z   show-progress: true
+2026-11-29T09:13:46.6622644Z   lfs: false
+2026-11-29T09:13:46.6622932Z   submodules: false
+2026-11-29T09:13:46.6623244Z   set-safe-directory: true
+2026-11-29T09:13:46.6623578Z   allow-unsafe-pr-checkout: false
+2026-11-29T09:13:46.6624028Z env:
+2026-11-29T09:13:46.6624347Z   PYTEST_ADDOPTS: --color=yes
+2026-11-29T09:13:46.6624666Z ##[endgroup]
+2026-11-29T09:13:46.9726523Z Syncing repository: pytest-dev/pytest
+2026-11-29T09:13:46.9728344Z ##[group]Getting Git version info
+2026-11-29T09:13:46.9729010Z Working directory is '/home/runner/work/pytest/pytest'
+2026-11-29T09:13:46.9729951Z [command]/usr/bin/git version
+2026-11-29T09:13:46.9730463Z git version 2.56.1
+2026-11-29T09:13:46.9731570Z ##[endgroup]
+2026-11-29T09:13:46.9735534Z Temporarily overriding HOME='/home/runner/work/_temp/fa645d87-cea9-4bcd-8a5e-7bcbe38f9185' before making global git config changes
+2026-11-29T09:13:46.9736701Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T09:13:46.9739710Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pytest/pytest
+2026-11-29T09:13:46.9797761Z Deleting the contents of '/home/runner/work/pytest/pytest'
+2026-11-29T09:13:46.9800270Z ##[group]Determining repository object format
+2026-11-29T09:13:46.9801640Z ##[endgroup]
+2026-11-29T09:13:46.9802129Z ##[group]Initializing the repository
+2026-11-29T09:13:46.9805222Z [command]/usr/bin/git init /home/runner/work/pytest/pytest
+2026-11-29T09:13:46.9931370Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T09:13:46.9932044Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T09:13:46.9932575Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T09:13:46.9933098Z hint: call:
+2026-11-29T09:13:46.9933472Z hint:
+2026-11-29T09:13:46.9933819Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T09:13:46.9934195Z hint:
+2026-11-29T09:13:46.9934559Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T09:13:46.9935382Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T09:13:46.9935803Z hint:
+2026-11-29T09:13:46.9936233Z hint: 	git branch -m <name>
+2026-11-29T09:13:46.9936586Z hint:
+2026-11-29T09:13:46.9937012Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T09:13:46.9943614Z Initialized empty Git repository in /home/runner/work/pytest/pytest/.git/
+2026-11-29T09:13:46.9952673Z [command]/usr/bin/git remote add origin https://github.com/pytest-dev/pytest
+2026-11-29T09:13:46.9995229Z ##[endgroup]
+2026-11-29T09:13:46.9995779Z ##[group]Disabling automatic garbage collection
+2026-11-29T09:13:46.9998500Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T09:13:47.0027787Z ##[endgroup]
+2026-11-29T09:13:47.0028817Z ##[group]Setting up auth
+2026-11-29T09:13:47.0029420Z Removing SSH command configuration
+2026-11-29T09:13:47.0032644Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T09:13:47.0061478Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T09:13:47.0431834Z Removing HTTP extra header
+2026-11-29T09:13:47.0437200Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T09:13:47.0466617Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T09:13:47.0699842Z Removing includeIf entries pointing to credentials config files
+2026-11-29T09:13:47.0703750Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T09:13:47.0732380Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T09:13:47.0959819Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-e6479994-5bfc-42b6-8af1-e3ac36760061.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T09:13:47.0991736Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pytest/pytest/.git.path /home/runner/work/_temp/git-credentials-e6479994-5bfc-42b6-8af1-e3ac36760061.config
+2026-11-29T09:13:47.1019053Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pytest/pytest/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e6479994-5bfc-42b6-8af1-e3ac36760061.config
+2026-11-29T09:13:47.1051109Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e6479994-5bfc-42b6-8af1-e3ac36760061.config
+2026-11-29T09:13:47.1077682Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e6479994-5bfc-42b6-8af1-e3ac36760061.config
+2026-11-29T09:13:47.1103072Z ##[endgroup]
+2026-11-29T09:13:47.1103779Z ##[group]Fetching the repository
+2026-11-29T09:13:47.1109311Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +c666c83bfdd917d3e1e90753350b707e1bfc0825:refs/remotes/pull/15497/merge
+2026-11-29T09:13:50.5842639Z From https://github.com/pytest-dev/pytest
+2026-11-29T09:13:50.5844033Z  * [new branch]          4.6.x             -> origin/4.6.x
+2026-11-29T09:13:50.5844528Z  * [new branch]          5.3.x             -> origin/5.3.x
+2026-11-29T09:13:50.5845182Z  * [new branch]          5.4.x             -> origin/5.4.x
+2026-11-29T09:13:50.5845659Z  * [new branch]          6.0.x             -> origin/6.0.x
+2026-11-29T09:13:50.5846139Z  * [new branch]          6.1.x             -> origin/6.1.x
+2026-11-29T09:13:50.5846614Z  * [new branch]          6.2.x             -> origin/6.2.x
+2026-11-29T09:13:50.5847132Z  * [new branch]          7.0.x             -> origin/7.0.x
+2026-11-29T09:13:50.5847616Z  * [new branch]          7.1.x             -> origin/7.1.x
+2026-11-29T09:13:50.5848112Z  * [new branch]          7.2.x             -> origin/7.2.x
+2026-11-29T09:13:50.5848569Z  * [new branch]          7.3.x             -> origin/7.3.x
+2026-11-29T09:13:50.5849177Z  * [new branch]          7.4.x             -> origin/7.4.x
+2026-11-29T09:13:50.5849664Z  * [new branch]          8.0.x             -> origin/8.0.x
+2026-11-29T09:13:50.5850124Z  * [new branch]          8.1.x             -> origin/8.1.x
+2026-11-29T09:13:50.5850562Z  * [new branch]          8.2.x             -> origin/8.2.x
+2026-11-29T09:13:50.5850998Z  * [new branch]          8.3.x             -> origin/8.3.x
+2026-11-29T09:13:50.5851325Z  * [new branch]          8.4.x             -> origin/8.4.x
+2026-11-29T09:13:50.5851650Z  * [new branch]          9.0.x             -> origin/9.0.x
+2026-11-29T09:13:50.5851962Z  * [new branch]          9.1.x             -> origin/9.1.x
+2026-11-29T09:13:50.5852276Z  * [new branch]          9.2.x             -> origin/9.2.x
+2026-11-29T09:13:50.5852725Z  * [new branch]          claude/callinfo-duration-8dkzw2 -> origin/claude/callinfo-duration-8dkzw2
+2026-11-29T09:13:50.5853270Z  * [new branch]          claude/project-thread-05pn3d -> origin/claude/project-thread-05pn3d
+2026-11-29T09:13:50.5854038Z  * [new branch]          claude/project-thread-5ciyai -> origin/claude/project-thread-5ciyai
+2026-11-29T09:13:50.5854567Z  * [new branch]          claude/project-thread-5hvhaq -> origin/claude/project-thread-5hvhaq
+2026-11-29T09:13:50.5855358Z  * [new branch]          claude/project-thread-72afyh -> origin/claude/project-thread-72afyh
+2026-11-29T09:13:50.5856109Z  * [new branch]          claude/project-thread-aoas6m -> origin/claude/project-thread-aoas6m
+2026-11-29T09:13:50.5856892Z  * [new branch]          claude/project-thread-bvvq6z -> origin/claude/project-thread-bvvq6z
+2026-11-29T09:13:50.5857607Z  * [new branch]          claude/project-thread-c2kktx -> origin/claude/project-thread-c2kktx
+2026-11-29T09:13:50.5858104Z  * [new branch]          claude/project-thread-c5c8ba -> origin/claude/project-thread-c5c8ba
+2026-11-29T09:13:50.5858932Z  * [new branch]          claude/project-thread-cukdhn-retention -> origin/claude/project-thread-cukdhn-retention
+2026-11-29T09:13:50.5859910Z  * [new branch]          claude/project-thread-gffmt0 -> origin/claude/project-thread-gffmt0
+2026-11-29T09:13:50.5860896Z  * [new branch]          claude/project-thread-i4efde -> origin/claude/project-thread-i4efde
+2026-11-29T09:13:50.5861914Z  * [new branch]          claude/project-thread-kffekd -> origin/claude/project-thread-kffekd
+2026-11-29T09:13:50.5862576Z  * [new branch]          claude/project-thread-kjpf24 -> origin/claude/project-thread-kjpf24
+2026-11-29T09:13:50.5863089Z  * [new branch]          claude/project-thread-pe7mtw -> origin/claude/project-thread-pe7mtw
+2026-11-29T09:13:50.5863586Z  * [new branch]          claude/project-thread-rxvgna -> origin/claude/project-thread-rxvgna
+2026-11-29T09:13:50.5864085Z  * [new branch]          claude/project-thread-twy9z6 -> origin/claude/project-thread-twy9z6
+2026-11-29T09:13:50.5864570Z  * [new branch]          claude/project-thread-zeq5mi -> origin/claude/project-thread-zeq5mi
+2026-11-29T09:13:50.5865341Z  * [new branch]          claude/pytest11-deprecations-ws7d1o -> origin/claude/pytest11-deprecations-ws7d1o
+2026-11-29T09:13:50.5865999Z  * [new branch]          copilot/fix-pytest-with-python-lazy-imports -> origin/copilot/fix-pytest-with-python-lazy-imports
+2026-11-29T09:13:50.5866619Z  * [new branch]          expose-fixturedef -> origin/expose-fixturedef
+2026-11-29T09:13:50.5867171Z  * [new branch]          feat/13617-deselected-reason -> origin/feat/13617-deselected-reason
+2026-11-29T09:13:50.5867607Z  * [new branch]          fix/ellipsis      -> origin/fix/ellipsis
+2026-11-29T09:13:50.5867974Z  * [new branch]          fix/runners       -> origin/fix/runners
+2026-11-29T09:13:50.5868354Z  * [new branch]          graingert-patch-1 -> origin/graingert-patch-1
+2026-11-29T09:13:50.5868738Z  * [new branch]          main              -> origin/main
+2026-11-29T09:13:50.5869098Z  * [new branch]          module-pytest     -> origin/module-pytest
+2026-11-29T09:13:50.5869792Z  * [new branch]          patchback/backports/9.1.x/c7f9e75c5d3b04bf96e8389a9eac6d98da2be8f4/pr-14284 -> origin/patchback/backports/9.1.x/c7f9e75c5d3b04bf96e8389a9eac6d98da2be8f4/pr-14284
+2026-11-29T09:13:50.5870761Z  * [new branch]          patchback/backports/9.2.x/08017d9ada4c72a7b6a78f7873c238070e24c982/pr-15296 -> origin/patchback/backports/9.2.x/08017d9ada4c72a7b6a78f7873c238070e24c982/pr-15296
+2026-11-29T09:13:50.5871702Z  * [new branch]          patchback/backports/9.2.x/1211245aa72f1efe07bcfce63a7c543156cee976/pr-15309 -> origin/patchback/backports/9.2.x/1211245aa72f1efe07bcfce63a7c543156cee976/pr-15309
+2026-11-29T09:13:50.5872361Z  * [new branch]          report_xfails     -> origin/report_xfails
+2026-11-29T09:13:50.5872750Z  * [new branch]          stop-iteration    -> origin/stop-iteration
+2026-11-29T09:13:50.5873252Z  * [new branch]          update-plugin-list/patch-0212785e3 -> origin/update-plugin-list/patch-0212785e3
+2026-11-29T09:13:50.5873839Z  * [new branch]          update-plugin-list/patch-420cf37a3 -> origin/update-plugin-list/patch-420cf37a3
+2026-11-29T09:13:50.5874624Z  * [new branch]          update-plugin-list/patch-df87db7b0 -> origin/update-plugin-list/patch-df87db7b0
+2026-11-29T09:13:50.5875475Z  * [new branch]          update-plugin-list/patch-efc013416 -> origin/update-plugin-list/patch-efc013416
+2026-11-29T09:13:50.5876062Z  * [new branch]          update-plugin-list/patch-fc9a7ef67 -> origin/update-plugin-list/patch-fc9a7ef67
+2026-11-29T09:13:50.5876539Z  * [new branch]          wip_fix_capfd     -> origin/wip_fix_capfd
+2026-11-29T09:13:50.5876887Z  * [new tag]             1.0.0             -> 1.0.0
+2026-11-29T09:13:50.5877213Z  * [new tag]             1.0.0b3           -> 1.0.0b3
+2026-11-29T09:13:50.5877533Z  * [new tag]             1.0.0b6           -> 1.0.0b6
+2026-11-29T09:13:50.5877860Z  * [new tag]             1.0.0b8           -> 1.0.0b8
+2026-11-29T09:13:50.5878173Z  * [new tag]             1.0.0b9           -> 1.0.0b9
+2026-11-29T09:13:50.5878480Z  * [new tag]             1.0.1             -> 1.0.1
+2026-11-29T09:13:50.5878784Z  * [new tag]             1.0.2             -> 1.0.2
+2026-11-29T09:13:50.5879232Z  * [new tag]             1.1.0             -> 1.1.0
+2026-11-29T09:13:50.5879572Z  * [new tag]             1.1.1             -> 1.1.1
+2026-11-29T09:13:50.5879874Z  * [new tag]             1.2.0             -> 1.2.0
+2026-11-29T09:13:50.5880180Z  * [new tag]             1.2.1             -> 1.2.1
+2026-11-29T09:13:50.5880480Z  * [new tag]             1.3.0             -> 1.3.0
+2026-11-29T09:13:50.5880784Z  * [new tag]             1.3.1             -> 1.3.1
+2026-11-29T09:13:50.5881091Z  * [new tag]             1.3.2             -> 1.3.2
+2026-11-29T09:13:50.5881390Z  * [new tag]             1.3.3             -> 1.3.3
+2026-11-29T09:13:50.5881692Z  * [new tag]             1.3.4             -> 1.3.4
+2026-11-29T09:13:50.5882007Z  * [new tag]             10.0.0.dev0       -> 10.0.0.dev0
+2026-11-29T09:13:50.5882329Z  * [new tag]             2.0.0             -> 2.0.0
+2026-11-29T09:13:50.5882632Z  * [new tag]             2.0.1             -> 2.0.1
+2026-11-29T09:13:50.5882953Z  * [new tag]             2.0.2             -> 2.0.2
+2026-11-29T09:13:50.5883261Z  * [new tag]             2.0.3             -> 2.0.3
+2026-11-29T09:13:50.5883562Z  * [new tag]             2.1.0             -> 2.1.0
+2026-11-29T09:13:50.5883861Z  * [new tag]             2.1.2             -> 2.1.2
+2026-11-29T09:13:50.5884168Z  * [new tag]             2.1.3             -> 2.1.3
+2026-11-29T09:13:50.5884470Z  * [new tag]             2.2.0             -> 2.2.0
+2026-11-29T09:13:50.5884897Z  * [new tag]             2.2.1             -> 2.2.1
+2026-11-29T09:13:50.5885283Z  * [new tag]             2.2.2             -> 2.2.2
+2026-11-29T09:13:50.5885589Z  * [new tag]             2.2.3             -> 2.2.3
+2026-11-29T09:13:50.5885899Z  * [new tag]             2.2.4             -> 2.2.4
+2026-11-29T09:13:50.5886202Z  * [new tag]             2.3.0             -> 2.3.0
+2026-11-29T09:13:50.5886505Z  * [new tag]             2.3.1             -> 2.3.1
+2026-11-29T09:13:50.5886821Z  * [new tag]             2.3.2             -> 2.3.2
+2026-11-29T09:13:50.5887137Z  * [new tag]             2.3.3             -> 2.3.3
+2026-11-29T09:13:50.5887444Z  * [new tag]             2.3.4             -> 2.3.4
+2026-11-29T09:13:50.5887757Z  * [new tag]             2.3.5             -> 2.3.5
+2026-11-29T09:13:50.5888071Z  * [new tag]             2.4.0             -> 2.4.0
+2026-11-29T09:13:50.5888384Z  * [new tag]             2.4.1             -> 2.4.1
+2026-11-29T09:13:50.5888706Z  * [new tag]             2.4.2             -> 2.4.2
+2026-11-29T09:13:50.5889017Z  * [new tag]             2.5.0             -> 2.5.0
+2026-11-29T09:13:50.5889323Z  * [new tag]             2.5.1             -> 2.5.1
+2026-11-29T09:13:50.5889643Z  * [new tag]             2.5.2             -> 2.5.2
+2026-11-29T09:13:50.5889950Z  * [new tag]             2.6.0             -> 2.6.0
+2026-11-29T09:13:50.5890252Z  * [new tag]             2.6.1             -> 2.6.1
+2026-11-29T09:13:50.5890559Z  * [new tag]             2.6.2             -> 2.6.2
+2026-11-29T09:13:50.5890864Z  * [new tag]             2.6.3             -> 2.6.3
+2026-11-29T09:13:50.5891288Z  * [new tag]             2.6.4             -> 2.6.4
+2026-11-29T09:13:50.5891613Z  * [new tag]             2.7.0             -> 2.7.0
+2026-11-29T09:13:50.5891910Z  * [new tag]             2.7.1             -> 2.7.1
+2026-11-29T09:13:50.5892211Z  * [new tag]             2.7.2             -> 2.7.2
+2026-11-29T09:13:50.5892509Z  * [new tag]             2.7.3             -> 2.7.3
+2026-11-29T09:13:50.5892811Z  * [new tag]             2.8.0             -> 2.8.0
+2026-11-29T09:13:50.5893114Z  * [new tag]             2.8.1             -> 2.8.1
+2026-11-29T09:13:50.5893419Z  * [new tag]             2.8.2             -> 2.8.2
+2026-11-29T09:13:50.5893723Z  * [new tag]             2.8.3             -> 2.8.3
+2026-11-29T09:13:50.5894028Z  * [new tag]             2.8.4             -> 2.8.4
+2026-11-29T09:13:50.5894341Z  * [new tag]             2.8.5             -> 2.8.5
+2026-11-29T09:13:50.5894643Z  * [new tag]             2.8.6             -> 2.8.6
+2026-11-29T09:13:50.5895141Z  * [new tag]             2.8.7             -> 2.8.7
+2026-11-29T09:13:50.5895584Z  * [new tag]             2.9.0             -> 2.9.0
+2026-11-29T09:13:50.5895888Z  * [new tag]             2.9.1             -> 2.9.1
+2026-11-29T09:13:50.5896185Z  * [new tag]             2.9.2             -> 2.9.2
+2026-11-29T09:13:50.5896495Z  * [new tag]             3.0.0             -> 3.0.0
+2026-11-29T09:13:50.5896796Z  * [new tag]             3.0.1             -> 3.0.1
+2026-11-29T09:13:50.5897105Z  * [new tag]             3.0.2             -> 3.0.2
+2026-11-29T09:13:50.5897411Z  * [new tag]             3.0.3             -> 3.0.3
+2026-11-29T09:13:50.5897714Z  * [new tag]             3.0.4             -> 3.0.4
+2026-11-29T09:13:50.5898014Z  * [new tag]             3.0.5             -> 3.0.5
+2026-11-29T09:13:50.5898315Z  * [new tag]             3.0.6             -> 3.0.6
+2026-11-29T09:13:50.5898619Z  * [new tag]             3.0.7             -> 3.0.7
+2026-11-29T09:13:50.5898920Z  * [new tag]             3.1.0             -> 3.1.0
+2026-11-29T09:13:50.5899228Z  * [new tag]             3.1.1             -> 3.1.1
+2026-11-29T09:13:50.5899532Z  * [new tag]             3.1.2             -> 3.1.2
+2026-11-29T09:13:50.5899927Z  * [new tag]             3.1.3             -> 3.1.3
+2026-11-29T09:13:50.5900254Z  * [new tag]             3.10.0            -> 3.10.0
+2026-11-29T09:13:50.5900561Z  * [new tag]             3.10.1            -> 3.10.1
+2026-11-29T09:13:50.5900867Z  * [new tag]             3.2.0             -> 3.2.0
+2026-11-29T09:13:50.5901167Z  * [new tag]             3.2.1             -> 3.2.1
+2026-11-29T09:13:50.5901462Z  * [new tag]             3.2.2             -> 3.2.2
+2026-11-29T09:13:50.5901843Z  * [new tag]             3.2.3             -> 3.2.3
+2026-11-29T09:13:50.5902145Z  * [new tag]             3.2.4             -> 3.2.4
+2026-11-29T09:13:50.5902445Z  * [new tag]             3.2.5             -> 3.2.5
+2026-11-29T09:13:50.5902740Z  * [new tag]             3.3.0             -> 3.3.0
+2026-11-29T09:13:50.5903064Z  * [new tag]             3.3.1             -> 3.3.1
+2026-11-29T09:13:50.5903383Z  * [new tag]             3.3.2             -> 3.3.2
+2026-11-29T09:13:50.5903679Z  * [new tag]             3.4.0             -> 3.4.0
+2026-11-29T09:13:50.5903977Z  * [new tag]             3.4.1             -> 3.4.1
+2026-11-29T09:13:50.5904275Z  * [new tag]             3.4.2             -> 3.4.2
+2026-11-29T09:13:50.5904567Z  * [new tag]             3.5.0             -> 3.5.0
+2026-11-29T09:13:50.5905068Z  * [new tag]             3.5.1             -> 3.5.1
+2026-11-29T09:13:50.5905377Z  * [new tag]             3.6.0             -> 3.6.0
+2026-11-29T09:13:50.5905719Z  * [new tag]             3.6.1             -> 3.6.1
+2026-11-29T09:13:50.5906171Z  * [new tag]             3.6.2             -> 3.6.2
+2026-11-29T09:13:50.5906613Z  * [new tag]             3.6.3             -> 3.6.3
+2026-11-29T09:13:50.5907055Z  * [new tag]             3.6.4             -> 3.6.4
+2026-11-29T09:13:50.5907498Z  * [new tag]             3.7.0             -> 3.7.0
+2026-11-29T09:13:50.5908110Z  * [new tag]             3.7.1             -> 3.7.1
+2026-11-29T09:13:50.5908565Z  * [new tag]             3.7.2             -> 3.7.2
+2026-11-29T09:13:50.5909016Z  * [new tag]             3.7.3             -> 3.7.3
+2026-11-29T09:13:50.5909411Z  * [new tag]             3.7.4             -> 3.7.4
+2026-11-29T09:13:50.5909860Z  * [new tag]             3.8.0             -> 3.8.0
+2026-11-29T09:13:50.5910316Z  * [new tag]             3.8.1             -> 3.8.1
+2026-11-29T09:13:50.5910626Z  * [new tag]             3.8.2             -> 3.8.2
+2026-11-29T09:13:50.5910923Z  * [new tag]             3.9.0             -> 3.9.0
+2026-11-29T09:13:50.5911215Z  * [new tag]             3.9.1             -> 3.9.1
+2026-11-29T09:13:50.5911513Z  * [new tag]             3.9.2             -> 3.9.2
+2026-11-29T09:13:50.5911809Z  * [new tag]             3.9.3             -> 3.9.3
+2026-11-29T09:13:50.5912116Z  * [new tag]             4.0.0             -> 4.0.0
+2026-11-29T09:13:50.5912418Z  * [new tag]             4.0.1             -> 4.0.1
+2026-11-29T09:13:50.5912837Z  * [new tag]             4.0.2             -> 4.0.2
+2026-11-29T09:13:50.5913145Z  * [new tag]             4.1.0             -> 4.1.0
+2026-11-29T09:13:50.5913440Z  * [new tag]             4.1.1             -> 4.1.1
+2026-11-29T09:13:50.5913742Z  * [new tag]             4.2.0             -> 4.2.0
+2026-11-29T09:13:50.5914038Z  * [new tag]             4.2.1             -> 4.2.1
+2026-11-29T09:13:50.5914339Z  * [new tag]             4.3.0             -> 4.3.0
+2026-11-29T09:13:50.5914633Z  * [new tag]             4.3.1             -> 4.3.1
+2026-11-29T09:13:50.5915127Z  * [new tag]             4.4.0             -> 4.4.0
+2026-11-29T09:13:50.5915477Z  * [new tag]             4.4.1             -> 4.4.1
+2026-11-29T09:13:50.5915871Z  * [new tag]             4.4.2             -> 4.4.2
+2026-11-29T09:13:50.5916195Z  * [new tag]             4.5.0             -> 4.5.0
+2026-11-29T09:13:50.5916495Z  * [new tag]             4.6.0             -> 4.6.0
+2026-11-29T09:13:50.5916788Z  * [new tag]             4.6.1             -> 4.6.1
+2026-11-29T09:13:50.5917106Z  * [new tag]             4.6.10            -> 4.6.10
+2026-11-29T09:13:50.5917414Z  * [new tag]             4.6.11            -> 4.6.11
+2026-11-29T09:13:50.5917711Z  * [new tag]             4.6.2             -> 4.6.2
+2026-11-29T09:13:50.5918015Z  * [new tag]             4.6.3             -> 4.6.3
+2026-11-29T09:13:50.5918312Z  * [new tag]             4.6.4             -> 4.6.4
+2026-11-29T09:13:50.5918608Z  * [new tag]             4.6.5             -> 4.6.5
+2026-11-29T09:13:50.5918909Z  * [new tag]             4.6.6             -> 4.6.6
+2026-11-29T09:13:50.5919213Z  * [new tag]             4.6.7             -> 4.6.7
+2026-11-29T09:13:50.5919506Z  * [new tag]             4.6.8             -> 4.6.8
+2026-11-29T09:13:50.5919805Z  * [new tag]             4.6.9             -> 4.6.9
+2026-11-29T09:13:50.5920095Z  * [new tag]             5.0.0             -> 5.0.0
+2026-11-29T09:13:50.5920387Z  * [new tag]             5.0.1             -> 5.0.1
+2026-11-29T09:13:50.5920692Z  * [new tag]             5.1.0             -> 5.1.0
+2026-11-29T09:13:50.5920991Z  * [new tag]             5.1.1             -> 5.1.1
+2026-11-29T09:13:50.5921305Z  * [new tag]             5.1.2             -> 5.1.2
+2026-11-29T09:13:50.5921600Z  * [new tag]             5.1.3             -> 5.1.3
+2026-11-29T09:13:50.5921894Z  * [new tag]             5.2.0             -> 5.2.0
+2026-11-29T09:13:50.5922199Z  * [new tag]             5.2.1             -> 5.2.1
+2026-11-29T09:13:50.5922490Z  * [new tag]             5.2.2             -> 5.2.2
+2026-11-29T09:13:50.5922788Z  * [new tag]             5.2.3             -> 5.2.3
+2026-11-29T09:13:50.5923102Z  * [new tag]             5.2.4             -> 5.2.4
+2026-11-29T09:13:50.5923398Z  * [new tag]             5.3.0             -> 5.3.0
+2026-11-29T09:13:50.5923700Z  * [new tag]             5.3.1             -> 5.3.1
+2026-11-29T09:13:50.5923997Z  * [new tag]             5.3.2             -> 5.3.2
+2026-11-29T09:13:50.5924296Z  * [new tag]             5.3.3             -> 5.3.3
+2026-11-29T09:13:50.5924716Z  * [new tag]             5.3.4             -> 5.3.4
+2026-11-29T09:13:50.5925109Z  * [new tag]             5.3.5             -> 5.3.5
+2026-11-29T09:13:50.5925410Z  * [new tag]             5.4.0             -> 5.4.0
+2026-11-29T09:13:50.5925714Z  * [new tag]             5.4.1             -> 5.4.1
+2026-11-29T09:13:50.5926008Z  * [new tag]             5.4.2             -> 5.4.2
+2026-11-29T09:13:50.5926304Z  * [new tag]             5.4.3             -> 5.4.3
+2026-11-29T09:13:50.5926604Z  * [new tag]             6.0.0             -> 6.0.0
+2026-11-29T09:13:50.5926915Z  * [new tag]             6.0.0rc1          -> 6.0.0rc1
+2026-11-29T09:13:50.5927224Z  * [new tag]             6.0.1             -> 6.0.1
+2026-11-29T09:13:50.5927516Z  * [new tag]             6.0.2             -> 6.0.2
+2026-11-29T09:13:50.5927815Z  * [new tag]             6.1.0             -> 6.1.0
+2026-11-29T09:13:50.5928114Z  * [new tag]             6.1.1             -> 6.1.1
+2026-11-29T09:13:50.5928426Z  * [new tag]             6.1.2             -> 6.1.2
+2026-11-29T09:13:50.5928828Z  * [new tag]             6.2.0             -> 6.2.0
+2026-11-29T09:13:50.5929146Z  * [new tag]             6.2.0.dev0        -> 6.2.0.dev0
+2026-11-29T09:13:50.5929455Z  * [new tag]             6.2.1             -> 6.2.1
+2026-11-29T09:13:50.5929755Z  * [new tag]             6.2.2             -> 6.2.2
+2026-11-29T09:13:50.5930050Z  * [new tag]             6.2.3             -> 6.2.3
+2026-11-29T09:13:50.5930345Z  * [new tag]             6.2.4             -> 6.2.4
+2026-11-29T09:13:50.5930646Z  * [new tag]             6.2.5             -> 6.2.5
+2026-11-29T09:13:50.5930952Z  * [new tag]             6.3.0.dev0        -> 6.3.0.dev0
+2026-11-29T09:13:50.5931264Z  * [new tag]             7.0.0             -> 7.0.0
+2026-11-29T09:13:50.5931591Z  * [new tag]             7.0.0.dev0        -> 7.0.0.dev0
+2026-11-29T09:13:50.5932039Z  * [new tag]             7.0.0.post1       -> 7.0.0.post1
+2026-11-29T09:13:50.5932360Z  * [new tag]             7.0.0rc1          -> 7.0.0rc1
+2026-11-29T09:13:50.5932678Z  * [new tag]             7.0.1             -> 7.0.1
+2026-11-29T09:13:50.5932975Z  * [new tag]             7.1.0             -> 7.1.0
+2026-11-29T09:13:50.5933280Z  * [new tag]             7.1.0.dev0        -> 7.1.0.dev0
+2026-11-29T09:13:50.5933583Z  * [new tag]             7.1.1             -> 7.1.1
+2026-11-29T09:13:50.5933884Z  * [new tag]             7.1.2             -> 7.1.2
+2026-11-29T09:13:50.5934192Z  * [new tag]             7.1.3             -> 7.1.3
+2026-11-29T09:13:50.5934486Z  * [new tag]             7.2.0             -> 7.2.0
+2026-11-29T09:13:50.5934958Z  * [new tag]             7.2.0.dev0        -> 7.2.0.dev0
+2026-11-29T09:13:50.5935313Z  * [new tag]             7.2.1             -> 7.2.1
+2026-11-29T09:13:50.5935634Z  * [new tag]             7.2.2             -> 7.2.2
+2026-11-29T09:13:50.5935934Z  * [new tag]             7.3.0             -> 7.3.0
+2026-11-29T09:13:50.5936376Z  * [new tag]             7.3.1             -> 7.3.1
+2026-11-29T09:13:50.5936829Z  * [new tag]             7.3.2             -> 7.3.2
+2026-11-29T09:13:50.5937183Z  * [new tag]             7.4.0             -> 7.4.0
+2026-11-29T09:13:50.5937493Z  * [new tag]             7.4.0.dev0        -> 7.4.0.dev0
+2026-11-29T09:13:50.5937802Z  * [new tag]             7.4.1             -> 7.4.1
+2026-11-29T09:13:50.5938105Z  * [new tag]             7.4.2             -> 7.4.2
+2026-11-29T09:13:50.5938411Z  * [new tag]             7.4.3             -> 7.4.3
+2026-11-29T09:13:50.5938704Z  * [new tag]             7.4.4             -> 7.4.4
+2026-11-29T09:13:50.5939112Z  * [new tag]             8.0.0             -> 8.0.0
+2026-11-29T09:13:50.5939432Z  * [new tag]             8.0.0.dev0        -> 8.0.0.dev0
+2026-11-29T09:13:50.5939821Z  * [new tag]             8.0.0rc1          -> 8.0.0rc1
+2026-11-29T09:13:50.5940283Z  * [new tag]             8.0.0rc2          -> 8.0.0rc2
+2026-11-29T09:13:50.5940698Z  * [new tag]             8.0.1             -> 8.0.1
+2026-11-29T09:13:50.5940998Z  * [new tag]             8.0.2             -> 8.0.2
+2026-11-29T09:13:50.5941423Z  * [new tag]             8.1.0             -> 8.1.0
+2026-11-29T09:13:50.5941734Z  * [new tag]             8.1.0.dev0        -> 8.1.0.dev0
+2026-11-29T09:13:50.5942036Z  * [new tag]             8.1.1             -> 8.1.1
+2026-11-29T09:13:50.5942339Z  * [new tag]             8.1.2             -> 8.1.2
+2026-11-29T09:13:50.5942638Z  * [new tag]             8.2.0             -> 8.2.0
+2026-11-29T09:13:50.5942944Z  * [new tag]             8.2.0.dev0        -> 8.2.0.dev0
+2026-11-29T09:13:50.5943251Z  * [new tag]             8.2.1             -> 8.2.1
+2026-11-29T09:13:50.5943550Z  * [new tag]             8.2.2             -> 8.2.2
+2026-11-29T09:13:50.5943851Z  * [new tag]             8.3.0             -> 8.3.0
+2026-11-29T09:13:50.5944148Z  * [new tag]             8.3.0.dev0        -> 8.3.0.dev0
+2026-11-29T09:13:50.5944460Z  * [new tag]             8.3.1             -> 8.3.1
+2026-11-29T09:13:50.5944754Z  * [new tag]             8.3.2             -> 8.3.2
+2026-11-29T09:13:50.5945280Z  * [new tag]             8.3.3             -> 8.3.3
+2026-11-29T09:13:50.5945720Z  * [new tag]             8.3.4             -> 8.3.4
+2026-11-29T09:13:50.5946101Z  * [new tag]             8.3.5             -> 8.3.5
+2026-11-29T09:13:50.5946458Z  * [new tag]             8.4.0             -> 8.4.0
+2026-11-29T09:13:50.5946771Z  * [new tag]             8.4.0.dev0        -> 8.4.0.dev0
+2026-11-29T09:13:50.5947077Z  * [new tag]             8.4.1             -> 8.4.1
+2026-11-29T09:13:50.5947381Z  * [new tag]             8.4.2             -> 8.4.2
+2026-11-29T09:13:50.5947691Z  * [new tag]             8.5.0.dev0        -> 8.5.0.dev0
+2026-11-29T09:13:50.5947999Z  * [new tag]             9.0.0             -> 9.0.0
+2026-11-29T09:13:50.5948294Z  * [new tag]             9.0.1             -> 9.0.1
+2026-11-29T09:13:50.5948593Z  * [new tag]             9.0.2             -> 9.0.2
+2026-11-29T09:13:50.5948887Z  * [new tag]             9.0.3             -> 9.0.3
+2026-11-29T09:13:50.5949179Z  * [new tag]             9.1.0             -> 9.1.0
+2026-11-29T09:13:50.5949496Z  * [new tag]             9.1.0.dev0        -> 9.1.0.dev0
+2026-11-29T09:13:50.5949802Z  * [new tag]             9.1.1             -> 9.1.1
+2026-11-29T09:13:50.5950097Z  * [new tag]             9.2.0             -> 9.2.0
+2026-11-29T09:13:50.5950406Z  * [new tag]             9.2.0.dev0        -> 9.2.0.dev0
+2026-11-29T09:13:50.5950718Z  * [new tag]             v7.4.3            -> v7.4.3
+2026-11-29T09:13:50.5951107Z  * [new ref]             c666c83bfdd917d3e1e90753350b707e1bfc0825 -> pull/15497/merge
+2026-11-29T09:13:50.5952477Z ##[endgroup]
+2026-11-29T09:13:50.5952867Z ##[group]Determining the checkout info
+2026-11-29T09:13:50.5953254Z ##[endgroup]
+2026-11-29T09:13:50.5953575Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T09:13:50.5954563Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T09:13:50.5955783Z ##[group]Checking out the ref
+2026-11-29T09:13:50.5956291Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/15497/merge
+2026-11-29T09:13:50.6893523Z Note: switching to 'refs/remotes/pull/15497/merge'.
+2026-11-29T09:13:50.6894273Z 
+2026-11-29T09:13:50.6894911Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-29T09:13:50.6895791Z changes and commit them, and you can discard any commits you make in this
+2026-11-29T09:13:50.6896599Z state without impacting any branches by switching back to a branch.
+2026-11-29T09:13:50.6897048Z 
+2026-11-29T09:13:50.6897433Z If you want to create a new branch to retain commits you create, you may
+2026-11-29T09:13:50.6898149Z do so (now or later) by using -c with the switch command. Example:
+2026-11-29T09:13:50.6898623Z 
+2026-11-29T09:13:50.6898893Z   git switch -c <new-branch-name>
+2026-11-29T09:13:50.6899237Z 
+2026-11-29T09:13:50.6899485Z Or undo this operation with:
+2026-11-29T09:13:50.6899794Z 
+2026-11-29T09:13:50.6900028Z   git switch -
+2026-11-29T09:13:50.6900306Z 
+2026-11-29T09:13:50.6900665Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-29T09:13:50.6901436Z 
+2026-11-29T09:13:50.6902087Z HEAD is now at c666c83bf Merge b7cd93c1ab3379a242dcd2a52a840eac5eec90b0 into c9681d290148940d1c21959f40e51b698e92dacb
+2026-11-29T09:13:50.6907897Z ##[endgroup]
+2026-11-29T09:13:50.7210166Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T09:13:50.7237347Z c666c83bfdd917d3e1e90753350b707e1bfc0825
+2026-11-29T09:13:50.7246458Z ##[group]Removing auth
+2026-11-29T09:13:50.7246915Z Removing SSH command configuration
+2026-11-29T09:13:50.7250001Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T09:13:50.7277689Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T09:13:50.7512662Z Removing HTTP extra header
+2026-11-29T09:13:50.7515953Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T09:13:50.7544351Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T09:13:50.7766928Z Removing includeIf entries pointing to credentials config files
+2026-11-29T09:13:50.7769432Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T09:13:50.7790288Z includeif.gitdir:/home/runner/work/pytest/pytest/.git.path
+2026-11-29T09:13:50.7790985Z includeif.gitdir:/home/runner/work/pytest/pytest/.git/worktrees/*.path
+2026-11-29T09:13:50.7791368Z includeif.gitdir:/github/workspace/.git.path
+2026-11-29T09:13:50.7791699Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-29T09:13:50.7797355Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pytest/pytest/.git.path
+2026-11-29T09:13:50.7817243Z /home/runner/work/_temp/git-credentials-e6479994-5bfc-42b6-8af1-e3ac36760061.config
+2026-11-29T09:13:50.7827436Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pytest/pytest/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-e6479994\-5bfc\-42b6\-8af1\-e3ac36760061\.config
+2026-11-29T09:13:50.7915967Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pytest/pytest/.git/worktrees/*.path
+2026-11-29T09:13:50.7933086Z /home/runner/work/_temp/git-credentials-e6479994-5bfc-42b6-8af1-e3ac36760061.config
+2026-11-29T09:13:50.7941519Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pytest/pytest/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-e6479994\-5bfc\-42b6\-8af1\-e3ac36760061\.config
+2026-11-29T09:13:50.8461258Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-29T09:13:50.8488539Z /github/runner_temp/git-credentials-e6479994-5bfc-42b6-8af1-e3ac36760061.config
+2026-11-29T09:13:50.8500358Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-e6479994\-5bfc\-42b6\-8af1\-e3ac36760061\.config
+2026-11-29T09:13:50.9009363Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-29T09:13:50.9038443Z /github/runner_temp/git-credentials-e6479994-5bfc-42b6-8af1-e3ac36760061.config
+2026-11-29T09:13:50.9045565Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-e6479994\-5bfc\-42b6\-8af1\-e3ac36760061\.config
+2026-11-29T09:13:50.9594251Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T09:13:50.9833087Z Removing credentials config '/home/runner/work/_temp/git-credentials-e6479994-5bfc-42b6-8af1-e3ac36760061.config'
+2026-11-29T09:13:50.9839607Z ##[endgroup]
+2026-11-29T09:13:51.0106425Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+2026-11-29T09:13:51.0106787Z with:
+2026-11-29T09:13:51.0106958Z   name: Packages
+2026-11-29T09:13:51.0107132Z   path: dist
+2026-11-29T09:13:51.0107309Z   merge-multiple: false
+2026-11-29T09:13:51.0107510Z   repository: pytest-dev/pytest
+2026-11-29T09:13:51.0107713Z   run-id: 46246153648
+2026-11-29T09:13:51.0107928Z   skip-decompress: false
+2026-11-29T09:13:51.0108120Z   digest-mismatch: error
+2026-11-29T09:13:51.0108295Z env:
+2026-11-29T09:13:51.0108469Z   PYTEST_ADDOPTS: --color=yes
+2026-11-29T09:13:51.0108671Z ##[endgroup]
+2026-11-29T09:13:51.1274368Z Downloading single artifact
+2026-11-29T09:13:51.2618717Z Preparing to download the following artifacts:
+2026-11-29T09:13:51.2619253Z - Packages (ID: 15303254271, Size: 2238465, Expected Digest: sha256:ec53750319975b6bd43d438ff07619bb35236f8f2f67c31c74422fa4b7ee70c3)
+2026-11-29T09:13:51.4338916Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/5c8747a0-b479-8542-8aea-71eb1fca64bd/workflow-job-run-a9d2260d-2692-59da-b93a-231677f6e213/artifacts/40a2085371b8effbae526101c0fd639a2ed6604c16513802a0e05bd3d9b8e1b0.zip
+2026-11-29T09:13:51.4340267Z Starting download of artifact to: /home/runner/work/pytest/pytest/dist
+2026-11-29T09:13:51.5015340Z (node:2299) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-11-29T09:13:51.5016639Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-29T09:13:51.5477022Z SHA256 digest of downloaded artifact is ec53750319975b6bd43d438ff07619bb35236f8f2f67c31c74422fa4b7ee70c3
+2026-11-29T09:13:51.5477490Z Artifact download completed successfully.
+2026-11-29T09:13:51.5477746Z Total of 1 artifact(s) downloaded
+2026-11-29T09:13:51.5480979Z Download artifact has finished successfully
+2026-11-29T09:13:51.6156108Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+2026-11-29T09:13:51.6156467Z with:
+2026-11-29T09:13:51.6156654Z   python-version: 3.12
+2026-11-29T09:13:51.6156842Z   check-latest: true
+2026-11-29T09:13:51.6157026Z   allow-prereleases: true
+2026-11-29T09:13:51.6158974Z   token: ***
+2026-11-29T09:13:51.6159239Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-11-29T09:13:51.6159554Z   update-environment: true
+2026-11-29T09:13:51.6159748Z   freethreaded: false
+2026-11-29T09:13:51.6159933Z env:
+2026-11-29T09:13:51.6160100Z   PYTEST_ADDOPTS: --color=yes
+2026-11-29T09:13:51.6160300Z ##[endgroup]
+2026-11-29T09:13:51.7068558Z ##[group]Installed versions
+2026-11-29T09:13:52.2782539Z Resolved as '3.12.16'
+2026-11-29T09:13:52.2806749Z Successfully set up CPython (3.12.16)
+2026-11-29T09:13:52.2807350Z ##[endgroup]
+2026-11-29T09:13:52.2994457Z ##[group]Run pytest-dev/pytest/.github/actions/setup-tox@c666c83bfdd917d3e1e90753350b707e1bfc0825
+2026-11-29T09:13:52.2995104Z with:
+2026-11-29T09:13:52.2995282Z   python-version: 3.12
+2026-11-29T09:13:52.2995476Z   enable-cache: true
+2026-11-29T09:13:52.2995667Z env:
+2026-11-29T09:13:52.2995844Z   PYTEST_ADDOPTS: --color=yes
+2026-11-29T09:13:52.2996101Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:13:52.2996452Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-29T09:13:52.2996785Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:13:52.2997099Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:13:52.2997402Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:13:52.2997699Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-29T09:13:52.2997960Z ##[endgroup]
+2026-11-29T09:13:52.3042326Z ##[start-action display=Install uv;id=__self.__astral-sh_setup-uv]
+2026-11-29T09:13:52.3100670Z ##[group]Run astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
+2026-11-29T09:13:52.3100967Z with:
+2026-11-29T09:13:52.3101141Z   enable-cache: true
+2026-11-29T09:13:52.3101342Z   activate-environment: false
+2026-11-29T09:13:52.3101570Z   no-project: false
+2026-11-29T09:13:52.3101786Z   working-directory: /home/runner/work/pytest/pytest
+2026-11-29T09:13:52.3103762Z   github-token: ***
+2026-11-29T09:13:52.3104206Z   cache-dependency-glob: **/*requirements*.txt
+**/*requirements*.in
+**/*constraints*.txt
+**/*constraints*.in
+**/pyproject.toml
+**/uv.lock
+**/*.py.lock
+
+2026-11-29T09:13:52.3104677Z   restore-cache: true
+2026-11-29T09:13:52.3105013Z   save-cache: true
+2026-11-29T09:13:52.3105208Z   prune-cache: true
+2026-11-29T09:13:52.3105381Z   cache-python: false
+2026-11-29T09:13:52.3105571Z   ignore-nothing-to-cache: false
+2026-11-29T09:13:52.3105787Z   ignore-empty-workdir: false
+2026-11-29T09:13:52.3106014Z   download-from-astral-mirror: true
+2026-11-29T09:13:52.3106247Z   add-problem-matchers: true
+2026-11-29T09:13:52.3106446Z   quiet: false
+2026-11-29T09:13:52.3106623Z   resolution-strategy: highest
+2026-11-29T09:13:52.3106819Z env:
+2026-11-29T09:13:52.3106999Z   PYTEST_ADDOPTS: --color=yes
+2026-11-29T09:13:52.3107398Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:13:52.3107733Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-29T09:13:52.3108072Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:13:52.3108380Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:13:52.3108677Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:13:52.3108974Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-29T09:13:52.3109242Z ##[endgroup]
+2026-11-29T09:13:52.4553814Z Trying to find version for uv in: /home/runner/work/pytest/pytest/uv.toml
+2026-11-29T09:13:52.4554254Z Could not find file: /home/runner/work/pytest/pytest/uv.toml
+2026-11-29T09:13:52.4554685Z Trying to find version for uv in: /home/runner/work/pytest/pytest/pyproject.toml
+2026-11-29T09:13:52.5306389Z Could not determine uv version from uv.toml or pyproject.toml. Falling back to latest.
+2026-11-29T09:13:52.5308865Z Fetching manifest data from https://raw.githubusercontent.com/astral-sh/versions/main/v1/uv.ndjson ...
+2026-11-29T09:13:52.5956903Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-11-29T09:13:52.7421950Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/2c503345-0af8-4868-8b39-d2d70bffb2f0 -f /home/runner/work/_temp/3d4619ea-3f3f-4a74-ade3-66b58de4dbbf
+2026-11-29T09:13:53.0336317Z Added /home/runner/.local/bin to the path
+2026-11-29T09:13:53.0339210Z Added /opt/hostedtoolcache/uv/0.13.10/x86_64 to the path
+2026-11-29T09:13:53.0340435Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-11-29T09:13:53.0341306Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-11-29T09:13:53.0351049Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+2026-11-29T09:13:53.0351527Z Successfully installed uv version 0.13.10
+2026-11-29T09:13:53.1963379Z Searching files using cache dependency glob: /home/runner/work/pytest/pytest/**/*requirements*.txt,/home/runner/work/pytest/pytest/**/*requirements*.in,/home/runner/work/pytest/pytest/**/*constraints*.txt,/home/runner/work/pytest/pytest/**/*constraints*.in,/home/runner/work/pytest/pytest/**/pyproject.toml,/home/runner/work/pytest/pytest/**/uv.lock,/home/runner/work/pytest/pytest/**/*.py.lock
+2026-11-29T09:13:53.2623760Z /home/runner/work/pytest/pytest/doc/en/broken-dep-constraints.txt
+2026-11-29T09:13:53.2733729Z /home/runner/work/pytest/pytest/doc/en/requirements.txt
+2026-11-29T09:13:53.2743068Z /home/runner/work/pytest/pytest/pyproject.toml
+2026-11-29T09:13:53.2912395Z /home/runner/work/pytest/pytest/testing/plugins_integration/requirements.txt
+2026-11-29T09:13:53.2948792Z /home/runner/work/pytest/pytest/uv.lock
+2026-11-29T09:13:53.2954973Z Found 5 files to hash.
+2026-11-29T09:13:53.3020726Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.12.16-pruned-cb6b84ad3930a77bdd74f32ae108094ceadca607b83f563652e1960f33851128
+2026-11-29T09:13:53.3812891Z Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.12.16-pruned-cb6b84ad3930a77bdd74f32ae108094ceadca607b83f563652e1960f33851128
+2026-11-29T09:13:53.5701476Z Received 3656202 of 3656202 (100.0%), 24.9 MBs/sec
+2026-11-29T09:13:53.5702752Z Cache Size: ~3 MB (3656202 B)
+2026-11-29T09:13:53.5744600Z [command]/usr/bin/tar -xf /home/runner/work/_temp/3a4d3e96-8e98-4f67-b08e-090dd33447de/cache.tzst -P -C /home/runner/work/pytest/pytest --use-compress-program unzstd
+2026-11-29T09:13:53.5912159Z Cache restored successfully
+2026-11-29T09:13:53.5917794Z cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.12.16-pruned-cb6b84ad3930a77bdd74f32ae108094ceadca607b83f563652e1960f33851128
+2026-11-29T09:13:53.7021515Z ##[end-action id=__self.__astral-sh_setup-uv;outcome=success;conclusion=success;duration_ms=1397]
+2026-11-29T09:13:53.7024968Z ##[start-action display=Install tox;id=__self.__run]
+2026-11-29T09:13:53.7051943Z ##[group]Run if [ -n "$PYTHON_VERSION" ]; then
+2026-11-29T09:13:53.7052297Z [36;1mif [ -n "$PYTHON_VERSION" ]; then[0m
+2026-11-29T09:13:53.7052628Z [36;1m  uv tool install --python "$PYTHON_VERSION" tox --with tox-uv[0m
+2026-11-29T09:13:53.7052927Z [36;1melse[0m
+2026-11-29T09:13:53.7053132Z [36;1m  uv tool install tox --with tox-uv[0m
+2026-11-29T09:13:53.7053364Z [36;1mfi[0m
+2026-11-29T09:13:53.7087037Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T09:13:53.7087326Z env:
+2026-11-29T09:13:53.7087518Z   PYTEST_ADDOPTS: --color=yes
+2026-11-29T09:13:53.7087797Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:13:53.7088178Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-29T09:13:53.7088529Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:13:53.7088843Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:13:53.7089164Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:13:53.7089485Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-29T09:13:53.7089817Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-11-29T09:13:53.7090112Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-11-29T09:13:53.7090366Z   PYTHON_VERSION: 3.12
+2026-11-29T09:13:53.7090558Z ##[endgroup]
+2026-11-29T09:13:53.8502728Z Resolved 16 packages in 127ms
+2026-11-29T09:13:53.8770411Z Downloading virtualenv (5.5MiB)
+2026-11-29T09:13:53.8822547Z Downloading uv (16.8MiB)
+2026-11-29T09:13:53.9282365Z  Downloaded virtualenv
+2026-11-29T09:13:54.0079325Z  Downloaded uv
+2026-11-29T09:13:54.0081167Z Prepared 16 packages in 157ms
+2026-11-29T09:13:54.0151945Z Installed 16 packages in 6ms
+2026-11-29T09:13:54.0152478Z  + cachetools==8.0.3
+2026-11-29T09:13:54.0152833Z  + colorama==0.4.6
+2026-11-29T09:13:54.0153192Z  + distlib==0.4.4
+2026-11-29T09:13:54.0153535Z  + filelock==4.3.2
+2026-11-29T09:13:54.0153865Z  + packaging==26.4
+2026-11-29T09:13:54.0154228Z  + platformdirs==4.14.9
+2026-11-29T09:13:54.0154596Z  + pluggy==1.7.0
+2026-11-29T09:13:54.0155293Z  + pyproject-api==1.12.6
+2026-11-29T09:13:54.0156059Z  + python-discovery==1.9.8
+2026-11-29T09:13:54.0156850Z  + tomli-w==1.2.0
+2026-11-29T09:13:54.0157553Z  + tox==4.67.17
+2026-11-29T09:13:54.0158098Z  + tox-uv==1.37.10
+2026-11-29T09:13:54.0185566Z  + tox-uv-bare==1.37.10
+2026-11-29T09:13:54.0185923Z  + typing-extensions==4.16.0
+2026-11-29T09:13:54.0186279Z  + uv==0.13.10
+2026-11-29T09:13:54.0186561Z  + virtualenv==21.15.14
+2026-11-29T09:13:54.0186871Z Installed 1 executable: tox
+2026-11-29T09:13:54.0221565Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=319]
+2026-11-29T09:13:54.0261493Z ##[group]Run tox run -e py312-coverage --installpkg `find dist/*.tar.gz`
+2026-11-29T09:13:54.0261917Z [36;1mtox run -e py312-coverage --installpkg `find dist/*.tar.gz`[0m
+2026-11-29T09:13:54.0291298Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-29T09:13:54.0291590Z env:
+2026-11-29T09:13:54.0291780Z   PYTEST_ADDOPTS: --color=yes
+2026-11-29T09:13:54.0292046Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:13:54.0292399Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-29T09:13:54.0292744Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:13:54.0293055Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:13:54.0293376Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-29T09:13:54.0293687Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-29T09:13:54.0294012Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-11-29T09:13:54.0294350Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-11-29T09:13:54.0294636Z   _PYTEST_TOX_POSARGS_JUNIT: --junitxml=junit.xml
+2026-11-29T09:13:54.0295092Z ##[endgroup]
+2026-11-29T09:13:55.1772182Z py312-coverage: venv> /home/runner/.local/share/uv/tools/tox/bin/uv venv -p cpython3.12 --allow-existing '--prompt=pytest[py312-coverage]' --python-preference system /home/runner/work/pytest/pytest/.tox/py312-coverage
+2026-11-29T09:13:55.1913124Z py312-coverage: install_dependency-groups> /home/runner/.local/share/uv/tools/tox/bin/uv pip install argcomplete 'asynctest; python_version < "3.11"' 'attrs>=23.1' 'coverage>=7.5' 'hypothesis>=6.75' mock 'numpy>=1.26' 'pexpect>=4.9' 'pytest-xdist>=3.5' pyyaml requests setuptools xmlschema
+2026-11-29T09:13:55.6989510Z .pkg_external: venv> /home/runner/.local/share/uv/tools/tox/bin/uv venv -p /home/runner/.local/share/uv/tools/tox/bin/python --allow-existing '--prompt=pytest[.pkg_external]' --python-preference system /home/runner/work/pytest/pytest/.tox/.pkg_external
+2026-11-29T09:13:55.7527275Z .pkg_external: freeze> /home/runner/.local/share/uv/tools/tox/bin/uv --color never pip freeze
+2026-11-29T09:13:55.8031974Z .pkg_external: 
+2026-11-29T09:13:56.3019539Z .pkg_external_sdist_meta: install_requires> python -I -m pip install 'setuptools-scm[toml]>=10.1' 'setuptools>=77'
+2026-11-29T09:13:58.2827235Z .pkg_external_sdist_meta: _optional_hooks /home/runner/work/pytest/pytest/.tox/.pkg_external/tmp/sdist-extract/pytest-10.0.0.dev99+gc666c83bf> python /home/runner/.local/share/uv/tools/tox/lib/python3.12/site-packages/pyproject_api/_backend.py True setuptools.build_meta
+2026-11-29T09:13:58.5193453Z .pkg_external_sdist_meta: get_requires_for_build_sdist /home/runner/work/pytest/pytest/.tox/.pkg_external/tmp/sdist-extract/pytest-10.0.0.dev99+gc666c83bf> python /home/runner/.local/share/uv/tools/tox/lib/python3.12/site-packages/pyproject_api/_backend.py True setuptools.build_meta
+2026-11-29T09:13:58.8527755Z .pkg_external_sdist_meta: get_requires_for_build_wheel /home/runner/work/pytest/pytest/.tox/.pkg_external/tmp/sdist-extract/pytest-10.0.0.dev99+gc666c83bf> python /home/runner/.local/share/uv/tools/tox/lib/python3.12/site-packages/pyproject_api/_backend.py True setuptools.build_meta
+2026-11-29T09:13:59.1555900Z .pkg_external_sdist_meta: freeze> python -m pip freeze --all
+2026-11-29T09:13:59.3355228Z .pkg_external_sdist_meta: packaging==26.4,pip==26.3,setuptools==84.2.1,setuptools-scm==10.3.4,vcs-versioning==2.6.0
+2026-11-29T09:13:59.3361431Z .pkg_external_sdist_meta: prepare_metadata_for_build_wheel /home/runner/work/pytest/pytest/.tox/.pkg_external/tmp/sdist-extract/pytest-10.0.0.dev99+gc666c83bf> python /home/runner/.local/share/uv/tools/tox/lib/python3.12/site-packages/pyproject_api/_backend.py True setuptools.build_meta
+2026-11-29T09:13:59.6458609Z py312-coverage: install_package_deps> /home/runner/.local/share/uv/tools/tox/bin/uv pip install 'colorama>=0.4; sys_platform == "win32"' 'exceptiongroup>=1; python_version < "3.11"' 'iniconfig>=2' 'packaging>=24' 'pluggy<2,>=1.6' 'pygments>=2.15' 'tomli>=2; python_version < "3.11"'
+2026-11-29T09:13:59.6551201Z py312-coverage: install_package> /home/runner/.local/share/uv/tools/tox/bin/uv pip install --reinstall --no-deps pytest@file:///home/runner/work/pytest/pytest/dist/pytest-10.0.0.dev99%2Bgc666c83bf.tar.gz
+2026-11-29T09:14:00.6322561Z py312-coverage: freeze> /home/runner/.local/share/uv/tools/tox/bin/uv --color never pip freeze
+2026-11-29T09:14:00.6408951Z py312-coverage: argcomplete==3.8.0,attrs==26.1.0,certifi==2026.11.20,charset-normalizer==3.5.3,coverage==7.17.5,elementpath==5.1.4,execnet==2.1.2,hypothesis==6.170.24,idna==3.20,iniconfig==2.3.1,mock==5.2.0,numpy==2.5.5,packaging==26.4,pexpect==4.9.0,pluggy==1.7.0,ptyprocess==0.7.0,pygments==2.21.0,pytest @ file:///home/runner/work/pytest/pytest/dist/pytest-10.0.0.dev99+gc666c83bf.tar.gz,pytest-xdist==3.8.0,pyyaml==6.0.4,requests==2.34.2,setuptools==84.2.1,sortedcontainers==2.4.0,urllib3==2.8.0,xmlschema==4.3.2
+2026-11-29T09:14:00.6415968Z py312-coverage: commands[0]> coverage run -m pytest --junitxml=junit.xml
+2026-11-29T09:14:13.5250231Z [1m============================= test session starts ==============================[0m
+2026-11-29T09:14:13.5250858Z platform linux -- Python 3.12.16, pytest-10.0.0.dev99+gc666c83bf, pluggy-1.7.0
+2026-11-29T09:14:13.5251555Z cachedir: .tox/py312-coverage/.pytest_cache
+2026-11-29T09:14:13.5251817Z rootdir: /home/runner/work/pytest/pytest
+2026-11-29T09:14:13.5252066Z configfile: pyproject.toml
+2026-11-29T09:14:13.5252267Z testpaths: testing
+2026-11-29T09:14:13.5252475Z plugins: xdist-3.8.0, hypothesis-6.170.24
+2026-11-29T09:14:13.5252713Z collected 4867 items
+2026-11-29T09:14:13.5252831Z 
+2026-11-29T09:14:13.6377692Z testing/_py/test_local.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m [  0%]
+2026-11-29T09:14:14.3334520Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mX[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [  2%]
+2026-11-29T09:14:14.6302092Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[33m          [  3%][0m
+2026-11-29T09:14:14.8923844Z testing/acceptance_test.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                         [  3%][0m
+2026-11-29T09:14:14.9603261Z testing/code/test_code.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                              [  4%][0m
+2026-11-29T09:14:15.2130833Z testing/code/test_excinfo.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [  5%]
+2026-11-29T09:14:16.7068618Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [  6%]
+2026-11-29T09:14:17.5093532Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                      [  7%][0m
+2026-11-29T09:14:17.6534159Z testing/code/test_source.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [  8%]
+2026-11-29T09:14:17.6972830Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                                           [  8%][0m
+2026-11-29T09:14:17.7193298Z testing/deprecated_test.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                        [  8%][0m
+2026-11-29T09:14:17.7224232Z testing/freeze/tests/test_doctest.txt [32m.[0m[33m                                  [  8%][0m
+2026-11-29T09:14:17.7267431Z testing/freeze/tests/test_trivial.py [32m.[0m[32m.[0m[33m                                  [  8%][0m
+2026-11-29T09:14:17.8212183Z testing/io/test_pprint.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [  9%]
+2026-11-29T09:14:17.8999181Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                   [ 10%][0m
+2026-11-29T09:14:17.9331092Z testing/io/test_saferepr.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                            [ 11%][0m
+2026-11-29T09:14:18.0332318Z testing/io/test_terminalwriter.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 11%]
+2026-11-29T09:14:18.2259395Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                                              [ 12%][0m
+2026-11-29T09:14:18.2604411Z testing/io/test_wcwidth.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                             [ 12%][0m
+2026-11-29T09:14:18.3104737Z testing/logging/test_fixture.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                   [ 12%][0m
+2026-11-29T09:14:18.3189183Z testing/logging/test_formatter.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                   [ 12%][0m
+2026-11-29T09:14:18.3240867Z testing/logging/test_reporting.py [32m.[0m[32m.[0m[33m                                     [ 12%][0m
+2026-11-29T09:14:18.8784200Z testing/python/approx.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 13%]
+2026-11-29T09:14:19.0529739Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 15%]
+2026-11-29T09:14:19.3197895Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 16%]
+2026-11-29T09:14:19.3301132Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                                                    [ 16%][0m
+2026-11-29T09:14:19.3347659Z testing/python/collect.py [32m.[0m[32m.[0m[33m                                             [ 17%][0m
+2026-11-29T09:14:19.3769909Z testing/python/fixtures.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                          [ 17%][0m
+2026-11-29T09:14:19.3850705Z testing/python/integration.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                       [ 17%][0m
+2026-11-29T09:14:21.9177547Z testing/python/metafunc.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 18%]
+2026-11-29T09:14:21.9786333Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                                        [ 18%][0m
+2026-11-29T09:14:22.2909350Z testing/python/raises.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                  [ 19%][0m
+2026-11-29T09:14:22.9611132Z testing/python/raises_group.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m              [ 19%][0m
+2026-11-29T09:14:22.9849966Z testing/test_argcomplete.py [32m.[0m[32m.[0m[33m                                           [ 20%][0m
+2026-11-29T09:14:27.2050518Z testing/test_assertion.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 20%]
+2026-11-29T09:14:29.9584452Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m            [ 22%][0m
+2026-11-29T09:14:30.4591242Z testing/test_assertrewrite.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 23%]
+2026-11-29T09:14:30.4739656Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                                                   [ 23%][0m
+2026-11-29T09:14:30.5764256Z testing/test_assertrewrite_coverage.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 23%]
+2026-11-29T09:14:30.8594655Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                    [ 24%][0m
+2026-11-29T09:14:30.8647186Z testing/test_cacheprovider.py [32m.[0m[33m                                          [ 25%][0m
+2026-11-29T09:14:30.9621979Z testing/test_capture.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 25%]
+2026-11-29T09:14:31.0310109Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[33m                                                         [ 26%][0m
+2026-11-29T09:14:31.0353535Z testing/test_collection.py [32m.[0m[32m.[0m[33m                                            [ 26%][0m
+2026-11-29T09:14:31.0576709Z testing/test_compat.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                       [ 26%][0m
+2026-11-29T09:14:31.3008623Z testing/test_config.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 27%]
+2026-11-29T09:14:31.4532424Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                              [ 28%][0m
+2026-11-29T09:14:31.5186057Z testing/test_conftest.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                     [ 28%][0m
+2026-11-29T09:14:31.5211100Z testing/test_debugging.py [32m.[0m[33m                                              [ 28%][0m
+2026-11-29T09:14:31.5534026Z testing/test_doctest.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                    [ 28%][0m
+2026-11-29T09:14:31.5561777Z testing/test_entry_points.py [32m.[0m[33m                                           [ 28%][0m
+2026-11-29T09:14:31.5625122Z testing/test_faulthandler.py [32m.[0m[32m.[0m[32m.[0m[33m                                         [ 28%][0m
+2026-11-29T09:14:31.6256293Z testing/test_findpaths.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[33m                      [ 29%][0m
+2026-11-29T09:14:31.6278001Z testing/test_helpconfig.py [32m.[0m[33m                                             [ 29%][0m
+2026-11-29T09:14:31.6838984Z testing/test_junitxml.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                              [ 29%][0m
+2026-11-29T09:14:31.6935880Z testing/test_legacypath.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                          [ 29%][0m
+2026-11-29T09:14:31.7097603Z testing/test_main.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                               [ 29%][0m
+2026-11-29T09:14:31.7599560Z testing/test_mark.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                             [ 30%][0m
+2026-11-29T09:14:31.8466652Z testing/test_mark_expression.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 31%]
+2026-11-29T09:14:32.0150673Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 32%]
+2026-11-29T09:14:32.0950901Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                    [ 33%][0m
+2026-11-29T09:14:32.1851204Z testing/test_monkeypatch.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 34%]
+2026-11-29T09:14:32.5359705Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                                                    [ 34%][0m
+2026-11-29T09:14:32.5964984Z testing/test_nodeid.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                   [ 35%][0m
+2026-11-29T09:14:32.6280004Z testing/test_nodes.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                         [ 35%][0m
+2026-11-29T09:14:32.7378507Z testing/test_parseopt.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 36%]
+2026-11-29T09:14:32.7408133Z [0m[32m.[0m[33m                                                                        [ 36%][0m
+2026-11-29T09:14:32.7535303Z testing/test_pastebin.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                           [ 36%][0m
+2026-11-29T09:14:32.8165634Z testing/test_pluginmanager.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                               [ 36%][0m
+2026-11-29T09:14:32.8727316Z testing/test_pytester.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                           [ 36%][0m
+2026-11-29T09:14:32.9891183Z testing/test_recwarn.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 37%]
+2026-11-29T09:14:33.0218370Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                                            [ 38%][0m
+2026-11-29T09:14:33.0748570Z testing/test_runner.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                 [ 38%][0m
+2026-11-29T09:14:33.0869811Z testing/test_scope.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                               [ 38%][0m
+2026-11-29T09:14:33.0916778Z testing/test_skipping.py [32m.[0m[33m                                               [ 38%][0m
+2026-11-29T09:14:33.0944653Z testing/test_stash.py [32m.[0m[33m                                                  [ 38%][0m
+2026-11-29T09:14:33.0971656Z testing/test_subtests.py [32m.[0m[33m                                               [ 38%][0m
+2026-11-29T09:14:33.2347867Z testing/test_terminal.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 39%]
+2026-11-29T09:14:33.8850678Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                                       [ 40%][0m
+2026-11-29T09:14:34.0330641Z testing/test_tmpdir.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m    [ 41%][0m
+2026-11-29T09:14:34.0634396Z testing/test_warning_types.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                            [ 41%][0m
+2026-11-29T09:14:34.0656613Z testing/test_warnings.py [32m.[0m[33m                                               [ 41%][0m
+2026-11-29T09:14:41.4451402Z testing/acceptance_test.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 42%]
+2026-11-29T09:14:45.5213800Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[33m                      [ 43%][0m
+2026-11-29T09:14:47.6152622Z testing/code/test_excinfo.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m         [ 44%][0m
+2026-11-29T09:14:49.6095255Z testing/deprecated_test.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                       [ 44%][0m
+2026-11-29T09:14:49.6815649Z testing/examples/test_issue519.py [32m.[0m[33m                                      [ 44%][0m
+2026-11-29T09:14:50.2539112Z testing/logging/test_fixture.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                [ 44%][0m
+2026-11-29T09:14:52.5976501Z testing/logging/test_reporting.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 45%]
+2026-11-29T09:14:54.3026162Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                                      [ 45%][0m
+2026-11-29T09:14:54.5706559Z testing/python/approx.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                            [ 45%][0m
+2026-11-29T09:15:03.5474738Z testing/python/collect.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 46%]
+2026-11-29T09:15:09.7161625Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                      [ 47%][0m
+2026-11-29T09:15:15.1549317Z testing/python/fixtures.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 48%]
+2026-11-29T09:15:20.9406141Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 50%]
+2026-11-29T09:15:26.0459801Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 51%]
+2026-11-29T09:15:29.1849933Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                  [ 52%][0m
+2026-11-29T09:15:30.5940692Z testing/python/integration.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                           [ 52%][0m
+2026-11-29T09:15:35.5091017Z testing/python/metafunc.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 53%]
+2026-11-29T09:15:38.6458840Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                              [ 54%][0m
+2026-11-29T09:15:39.1347975Z testing/python/raises.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                          [ 54%][0m
+2026-11-29T09:15:39.2550238Z testing/python/raises_group.py [32m.[0m[32m.[0m[33m                                        [ 54%][0m
+2026-11-29T09:15:39.8466728Z testing/python/show_fixtures_per_test.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                      [ 54%][0m
+2026-11-29T09:15:49.6060402Z testing/test_assertion.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 55%]
+2026-11-29T09:15:57.4931637Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                              [ 56%][0m
+2026-11-29T09:16:00.4621227Z testing/test_assertrewrite.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 57%]
+2026-11-29T09:16:01.5989885Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                                     [ 57%][0m
+2026-11-29T09:16:14.3879467Z testing/test_cacheprovider.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 58%]
+2026-11-29T09:16:20.8298847Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                                [ 58%][0m
+2026-11-29T09:16:24.2912332Z testing/test_capture.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m    [ 59%][0m
+2026-11-29T09:16:24.4926770Z testing/test_collect_imported_tests.py [32m.[0m[32m.[0m[32m.[0m[33m                               [ 59%][0m
+2026-11-29T09:16:31.0327123Z testing/test_collection.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 60%]
+2026-11-29T09:16:44.5774470Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m     [ 62%][0m
+2026-11-29T09:16:48.0779809Z testing/test_config.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 63%]
+2026-11-29T09:16:51.2565436Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 64%]
+2026-11-29T09:16:57.1250490Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 66%]
+2026-11-29T09:16:59.2901825Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                              [ 67%][0m
+2026-11-29T09:17:02.2442952Z testing/test_conftest.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 68%]
+2026-11-29T09:17:02.3727238Z [0m[32m.[0m[32m.[0m[33m                                                                       [ 68%][0m
+2026-11-29T09:17:03.4675629Z testing/test_debugging.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                  [ 68%][0m
+2026-11-29T09:17:07.6560990Z testing/test_doctest.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 69%]
+2026-11-29T09:17:12.3963937Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 70%]
+2026-11-29T09:17:14.4265445Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                             [ 71%][0m
+2026-11-29T09:17:15.1937247Z testing/test_error_diffs.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                 [ 71%][0m
+2026-11-29T09:17:16.4758115Z testing/test_faulthandler.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                      [ 71%][0m
+2026-11-29T09:17:16.9699453Z testing/test_helpconfig.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                    [ 72%][0m
+2026-11-29T09:17:20.4318009Z testing/test_junitxml.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 72%]
+2026-11-29T09:17:27.0755046Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 74%]
+2026-11-29T09:17:27.9176734Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                                           [ 74%][0m
+2026-11-29T09:17:28.6739997Z testing/test_legacypath.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                    [ 74%][0m
+2026-11-29T09:17:28.7427327Z testing/test_link_resolve.py [32m.[0m[33m                                           [ 74%][0m
+2026-11-29T09:17:29.2035824Z testing/test_main.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                 [ 75%][0m
+2026-11-29T09:17:32.6646949Z testing/test_mark.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 76%]
+2026-11-29T09:17:37.7672696Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m     [ 77%][0m
+2026-11-29T09:17:37.9764739Z testing/test_monkeypatch.py [32m.[0m[32m.[0m[32m.[0m[33ms[0m[33m                                         [ 77%][0m
+2026-11-29T09:17:40.2900098Z testing/test_nodes.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                             [ 78%][0m
+2026-11-29T09:17:40.8743062Z testing/test_parseopt.py [32m.[0m[33m                                               [ 78%][0m
+2026-11-29T09:17:41.1307978Z testing/test_pastebin.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                                            [ 78%][0m
+2026-11-29T09:17:41.4696251Z testing/test_pathlib.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m [ 79%]
+2026-11-29T09:17:55.0423811Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m       [ 80%][0m
+2026-11-29T09:17:56.3976220Z testing/test_pluginmanager.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33m                         [ 80%][0m
+2026-11-29T09:18:00.4735178Z testing/test_pytester.py [33mx[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31mF[0m[31mF[0m[31m                   [ 81%][0m
+2026-11-29T09:18:01.0672099Z testing/test_python_path.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                       [ 81%][0m
+2026-11-29T09:18:01.8274041Z testing/test_recwarn.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                            [ 81%][0m
+2026-11-29T09:18:03.8446403Z testing/test_reports.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                          [ 82%][0m
+2026-11-29T09:18:17.1073817Z testing/test_runner.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mx[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m [ 83%]
+2026-11-29T09:18:18.2441593Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                                                     [ 83%][0m
+2026-11-29T09:18:19.0802518Z testing/test_runner_xunit.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                               [ 83%][0m
+2026-11-29T09:18:21.5424130Z testing/test_session.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                       [ 84%][0m
+2026-11-29T09:18:23.6651358Z testing/test_setuponly.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                     [ 84%][0m
+2026-11-29T09:18:24.1128954Z testing/test_setupplan.py [32m.[0m[32m.[0m[32m.[0m[31m                                            [ 84%][0m
+2026-11-29T09:18:34.0088070Z testing/test_skipping.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m [ 85%]
+2026-11-29T09:18:39.1652167Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m             [ 86%][0m
+2026-11-29T09:18:43.1580786Z testing/test_stepwise.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                              [ 87%][0m
+2026-11-29T09:18:47.1987111Z testing/test_subtests.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m             [ 87%][0m
+2026-11-29T09:18:55.1012166Z testing/test_terminal.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m [ 88%]
+2026-11-29T09:19:02.2967196Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m [ 90%]
+2026-11-29T09:19:12.0479716Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[31m                 [ 91%][0m
+2026-11-29T09:19:12.8202519Z testing/test_threadexception.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                 [ 91%][0m
+2026-11-29T09:19:17.5679477Z testing/test_tmpdir.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                     [ 92%][0m
+2026-11-29T09:19:21.2244474Z testing/test_unittest.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m [ 93%]
+2026-11-29T09:19:23.6835965Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                          [ 93%][0m
+2026-11-29T09:19:24.4864001Z testing/test_unraisableexception.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                              [ 94%][0m
+2026-11-29T09:19:24.5509833Z testing/test_warning_types.py [32m.[0m[31m                                          [ 94%][0m
+2026-11-29T09:19:36.3746658Z testing/test_warnings.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[33ms[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m [ 94%]
+2026-11-29T09:19:36.4623501Z [0m[32m.[0m[32m.[0m[31m                                                                       [ 95%][0m
+2026-11-29T09:19:38.6017794Z testing/acceptance_test.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                         [ 95%][0m
+2026-11-29T09:19:39.0198921Z testing/logging/test_fixture.py [32m.[0m[31m                                        [ 95%][0m
+2026-11-29T09:19:39.4167765Z testing/python/collect.py [32m.[0m[31m                                              [ 95%][0m
+2026-11-29T09:19:40.2921761Z testing/python/fixtures.py [33mx[0m[32m.[0m[31m                                            [ 95%][0m
+2026-11-29T09:19:45.4375792Z testing/test_assertion.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                   [ 95%][0m
+2026-11-29T09:19:52.2384180Z testing/test_assertrewrite.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[31m                             [ 95%][0m
+2026-11-29T09:20:04.0428552Z testing/test_capture.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                        [ 96%][0m
+2026-11-29T09:20:05.5215209Z testing/test_collection.py [32m.[0m[32m.[0m[32m.[0m[31m                                           [ 96%][0m
+2026-11-29T09:20:07.1436120Z testing/test_config.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                              [ 96%][0m
+2026-11-29T09:20:34.7219841Z testing/test_debugging.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mX[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mX[0m[33mX[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33ms[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mX[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[33mX[0m[33mX[0m[31m [ 97%]
+2026-11-29T09:20:34.7261284Z [0m[31m                                                                         [ 97%][0m
+2026-11-29T09:20:40.0552304Z testing/test_faulthandler.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                      [ 97%][0m
+2026-11-29T09:20:41.4133360Z testing/test_helpconfig.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                          [ 97%][0m
+2026-11-29T09:20:41.8059412Z testing/test_legacypath.py [32m.[0m[31m                                             [ 97%][0m
+2026-11-29T09:20:51.7875943Z testing/test_meta.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m [ 98%]
+2026-11-29T09:20:57.5966768Z [0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                              [ 99%][0m
+2026-11-29T09:21:00.7514920Z testing/test_pytester.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                         [ 99%][0m
+2026-11-29T09:21:01.4143364Z testing/test_recwarn.py [32m.[0m[31m                                                [ 99%][0m
+2026-11-29T09:21:01.9668873Z testing/test_reports.py [32m.[0m[31m                                                [ 99%][0m
+2026-11-29T09:21:03.0036170Z testing/test_subtests.py [32m.[0m[32m.[0m[31m                                              [ 99%][0m
+2026-11-29T09:21:05.1551363Z testing/test_terminal.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                            [ 99%][0m
+2026-11-29T09:21:05.5670299Z testing/test_unittest.py [33ms[0m[32m.[0m[31m                                              [ 99%][0m
+2026-11-29T09:21:08.3211073Z testing/test_unraisableexception.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                              [ 99%][0m
+2026-11-29T09:21:15.3580168Z testing/test_warnings.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[31m                                [100%][0m
+2026-11-29T09:21:15.3580740Z 
+2026-11-29T09:21:15.3580870Z =================================== FAILURES ===================================
+2026-11-29T09:21:15.3581357Z [31m[1m_______ test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess] ________[0m
+2026-11-29T09:21:15.3581690Z 
+2026-11-29T09:21:15.3582027Z pytester = <Pytester PosixPath('/tmp/pytest-of-runner/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests0')>
+2026-11-29T09:21:15.3593730Z method = 'inprocess'
+2026-11-29T09:21:15.3593957Z 
+2026-11-29T09:21:15.3595035Z     [0m[37m@pytest[39;49;00m.mark.parametrize([33m"[39;49;00m[33mmethod[39;49;00m[33m"[39;49;00m, [[33m"[39;49;00m[33minprocess[39;49;00m[33m"[39;49;00m, [33m"[39;49;00m[33msubprocess[39;49;00m[33m"[39;49;00m])[90m[39;49;00m
+2026-11-29T09:21:15.3596465Z     [94mdef[39;49;00m[90m [39;49;00m[92mtest_runpytest_keeps_inner_tmp_path_of_earlier_tests[39;49;00m([90m[39;49;00m
+2026-11-29T09:21:15.3597292Z         pytester: Pytester, method: [96mstr[39;49;00m[90m[39;49;00m
+2026-11-29T09:21:15.3597840Z     ) -> [94mNone[39;49;00m:[90m[39;49;00m
+2026-11-29T09:21:15.3598556Z     [90m    [39;49;00m[33m"""A later pytester test must not delete an earlier one's inner tmp_path (#12731).[39;49;00m
+2026-11-29T09:21:15.3599176Z     [33m[39;49;00m
+2026-11-29T09:21:15.3599794Z     [33m    With a --basetemp shared by all pytester tests, each inner session wiped it[39;49;00m
+2026-11-29T09:21:15.3600641Z     [33m    at startup, so files a failing inner test left in tmp_path were lost as soon[39;49;00m
+2026-11-29T09:21:15.3601337Z     [33m    as the next pytester test called runpytest().[39;49;00m
+2026-11-29T09:21:15.3602303Z     [33m    """[39;49;00m[90m[39;49;00m
+2026-11-29T09:21:15.3602719Z         pytester.makepyfile([90m[39;49;00m
+2026-11-29T09:21:15.3603003Z     [90m        [39;49;00m[33m"""[39;49;00m
+2026-11-29T09:21:15.3603274Z     [33m        import pathlib[39;49;00m
+2026-11-29T09:21:15.3603527Z     [33m[39;49;00m
+2026-11-29T09:21:15.3603740Z     [33m        FAILING = '''[39;49;00m
+2026-11-29T09:21:15.3603983Z     [33m        import pathlib[39;49;00m
+2026-11-29T09:21:15.3604218Z     [33m[39;49;00m
+2026-11-29T09:21:15.3604447Z     [33m        def test_inner(tmp_path):[39;49;00m
+2026-11-29T09:21:15.3604951Z     [33m            artifact = tmp_path / "artifact.txt"[39;49;00m
+2026-11-29T09:21:15.3605308Z     [33m            artifact.write_text("keep me")[39;49;00m
+2026-11-29T09:21:15.3605707Z     [33m            pathlib.Path("artifact_path.txt").write_text(str(artifact))[39;49;00m
+2026-11-29T09:21:15.3606081Z     [33m            assert False[39;49;00m
+2026-11-29T09:21:15.3606336Z     [33m        '''[39;49;00m
+2026-11-29T09:21:15.3606558Z     [33m[39;49;00m
+2026-11-29T09:21:15.3606774Z     [33m        ARTIFACTS = [][39;49;00m
+2026-11-29T09:21:15.3607006Z     [33m[39;49;00m
+2026-11-29T09:21:15.3607318Z     [33m        def test_1_failing_inner_test_leaves_artifact(pytester):[39;49;00m
+2026-11-29T09:21:15.3607868Z     [33m            pytester.makepyfile(test_inner=FAILING)[39;49;00m
+2026-11-29T09:21:15.3608257Z     [33m            pytester.runpytest().assert_outcomes(failed=1)[39;49;00m
+2026-11-29T09:21:15.3608713Z     [33m            ARTIFACTS.append((pytester.path / "artifact_path.txt").read_text())[39;49;00m
+2026-11-29T09:21:15.3609070Z     [33m[39;49;00m
+2026-11-29T09:21:15.3609368Z     [33m        def test_2_another_pytester_test_runs(pytester):[39;49;00m
+2026-11-29T09:21:15.3609832Z     [33m            pytester.makepyfile(test_inner="def test_inner(tmp_path): pass")[39;49;00m
+2026-11-29T09:21:15.3610303Z     [33m            pytester.runpytest().assert_outcomes(passed=1)[39;49;00m
+2026-11-29T09:21:15.3610603Z     [33m[39;49;00m
+2026-11-29T09:21:15.3610860Z     [33m        def test_3_artifact_still_exists():[39;49;00m
+2026-11-29T09:21:15.3611266Z     [33m            assert pathlib.Path(ARTIFACTS[0]).read_text() == "keep me"[39;49;00m
+2026-11-29T09:21:15.3611634Z     [33m        """[39;49;00m[90m[39;49;00m
+2026-11-29T09:21:15.3611889Z         )[90m[39;49;00m
+2026-11-29T09:21:15.3612672Z         result = pytester.runpytest([33m"[39;49;00m[33m-p[39;49;00m[33m"[39;49;00m, [33m"[39;49;00m[33mpytester[39;49;00m[33m"[39;49;00m, [33mf[39;49;00m[33m"[39;49;00m[33m--runpytest=[39;49;00m[33m{[39;49;00mmethod[33m}[39;49;00m[33m"[39;49;00m)[90m[39;49;00m
+2026-11-29T09:21:15.3613435Z >       result.assert_outcomes(passed=[94m3[39;49;00m)[90m[39;49;00m
+2026-11-29T09:21:15.3613921Z [1m[31mE       AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}[0m
+2026-11-29T09:21:15.3614299Z [1m[31mE         [0m
+2026-11-29T09:21:15.3614588Z [1m[31mE         Omitting 4 identical items, use -vv to show[0m
+2026-11-29T09:21:15.3615041Z [1m[31mE         Differing items:[0m
+2026-11-29T09:21:15.3615682Z [1m[31mE         [0m{[33m'[39;49;00m[33mpassed[39;49;00m[33m'[39;49;00m: [94m1[39;49;00m}[90m[39;49;00m != [0m{[33m'[39;49;00m[33mpassed[39;49;00m[33m'[39;49;00m: [94m3[39;49;00m}[90m[39;49;00m[0m
+2026-11-29T09:21:15.3616565Z [1m[31mE         [0m{[33m'[39;49;00m[33mfailed[39;49;00m[33m'[39;49;00m: [94m2[39;49;00m}[90m[39;49;00m != [0m{[33m'[39;49;00m[33mfailed[39;49;00m[33m'[39;49;00m: [94m0[39;49;00m}[90m[39;49;00m[0m
+2026-11-29T09:21:15.3617105Z [1m[31mE         Use -v to get more diff[0m
+2026-11-29T09:21:15.3617266Z 
+2026-11-29T09:21:15.3617529Z [1m[31m/home/runner/work/pytest/pytest/testing/test_pytester.py[0m:939: AssertionError
+2026-11-29T09:21:15.3617949Z ----------------------------- Captured stdout call -----------------------------
+2026-11-29T09:21:15.3618408Z ============================= test session starts ==============================
+2026-11-29T09:21:15.3618772Z platform linux -- Python 3.12.16, pytest-10.0.0.dev99+gc666c83bf, pluggy-1.7.0
+2026-11-29T09:21:15.3619240Z rootdir: /tmp/pytest-of-runner/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests0
+2026-11-29T09:21:15.3619606Z collected 3 items
+2026-11-29T09:21:15.3619716Z 
+2026-11-29T09:21:15.3619888Z test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py F.F              [100%]
+2026-11-29T09:21:15.3620132Z 
+2026-11-29T09:21:15.3620249Z =================================== FAILURES ===================================
+2026-11-29T09:21:15.3620574Z __________________ test_1_failing_inner_test_leaves_artifact ___________________
+2026-11-29T09:21:15.3620793Z 
+2026-11-29T09:21:15.3621224Z pytester = <Pytester PosixPath('/tmp/pytest-of-runner/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/basetemp/test_1_failing_inner_test_leaves_artifact0')>
+2026-11-29T09:21:15.3621708Z 
+2026-11-29T09:21:15.3621840Z     def test_1_failing_inner_test_leaves_artifact(pytester):
+2026-11-29T09:21:15.3622143Z         pytester.makepyfile(test_inner=FAILING)
+2026-11-29T09:21:15.3622416Z         pytester.runpytest().assert_outcomes(failed=1)
+2026-11-29T09:21:15.3622745Z >       ARTIFACTS.append((pytester.path / "artifact_path.txt").read_text())
+2026-11-29T09:21:15.3623188Z                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29T09:21:15.3623362Z 
+2026-11-29T09:21:15.3623706Z /tmp/pytest-of-runner/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py:18: 
+2026-11-29T09:21:15.3624236Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-11-29T09:21:15.3624421Z 
+2026-11-29T09:21:15.3625016Z self = PosixPath('/tmp/pytest-of-runner/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/basetemp/test_1_failing_inner_test_leaves_artifact0/artifact_path.txt')
+2026-11-29T09:21:15.3625628Z encoding = None, errors = None
+2026-11-29T09:21:15.3625761Z 
+2026-11-29T09:21:15.3625877Z     def read_text(self, encoding=None, errors=None):
+2026-11-29T09:21:15.3626120Z         """
+2026-11-29T09:21:15.3626339Z         Open the file in text mode, read it, and close the file.
+2026-11-29T09:21:15.3626605Z         """
+2026-11-29T09:21:15.3626789Z >       encoding = io.text_encoding(encoding)
+2026-11-29T09:21:15.3627023Z                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29T09:21:15.3627281Z E       EncodingWarning: 'encoding' argument not specified
+2026-11-29T09:21:15.3627470Z 
+2026-11-29T09:21:15.3627672Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py:1026: EncodingWarning
+2026-11-29T09:21:15.3628081Z ----------------------------- Captured stdout call -----------------------------
+2026-11-29T09:21:15.3628418Z ============================= test session starts ==============================
+2026-11-29T09:21:15.3628774Z platform linux -- Python 3.12.16, pytest-10.0.0.dev99+gc666c83bf, pluggy-1.7.0
+2026-11-29T09:21:15.3629370Z rootdir: /tmp/pytest-of-runner/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/basetemp/test_1_failing_inner_test_leaves_artifact0
+2026-11-29T09:21:15.3629862Z collected 1 item
+2026-11-29T09:21:15.3629972Z 
+2026-11-29T09:21:15.3630104Z test_inner.py F                                                          [100%]
+2026-11-29T09:21:15.3630304Z 
+2026-11-29T09:21:15.3630416Z =================================== FAILURES ===================================
+2026-11-29T09:21:15.3630717Z __________________________________ test_inner __________________________________
+2026-11-29T09:21:15.3630919Z 
+2026-11-29T09:21:15.3631373Z tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/basetemp/tmp-test_1_failing_inner_test_leaves_artifact0/basetemp/test_inner0')
+2026-11-29T09:21:15.3631884Z 
+2026-11-29T09:21:15.3631967Z     def test_inner(tmp_path):
+2026-11-29T09:21:15.3632310Z         artifact = tmp_path / "artifact.txt"
+2026-11-29T09:21:15.3632562Z >       artifact.write_text("keep me")
+2026-11-29T09:21:15.3632709Z 
+2026-11-29T09:21:15.3632779Z test_inner.py:5: 
+2026-11-29T09:21:15.3633007Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-11-29T09:21:15.3633204Z 
+2026-11-29T09:21:15.3633668Z self = PosixPath('/tmp/pytest-of-runner/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests0/basetemp/tmp-test_1_failing_inner_test_leaves_artifact0/basetemp/test_inner0/artifact.txt')
+2026-11-29T09:21:15.3634341Z data = 'keep me', encoding = None, errors = None, newline = None
+2026-11-29T09:21:15.3634544Z 
+2026-11-29T09:21:15.3634697Z     def write_text(self, data, encoding=None, errors=None, newline=None):
+2026-11-29T09:21:15.3635135Z         """
+2026-11-29T09:21:15.3635358Z         Open the file in text mode, write to it, and close the file.
+2026-11-29T09:21:15.3635619Z         """
+2026-11-29T09:21:15.3635800Z         if not isinstance(data, str):
+2026-11-29T09:21:15.3636064Z             raise TypeError('data must be str, not %s' %
+2026-11-29T09:21:15.3636326Z                             data.__class__.__name__)
+2026-11-29T09:21:15.3636570Z >       encoding = io.text_encoding(encoding)
+2026-11-29T09:21:15.3636808Z                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29T09:21:15.3637257Z E       EncodingWarning: 'encoding' argument not specified
+2026-11-29T09:21:15.3637443Z 
+2026-11-29T09:21:15.3637644Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py:1046: EncodingWarning
+2026-11-29T09:21:15.3638033Z =========================== short test summary info ============================
+2026-11-29T09:21:15.3638428Z FAILED test_inner.py::test_inner - EncodingWarning: 'encoding' argument not s...
+2026-11-29T09:21:15.3638770Z ============================== 1 failed in 0.04s ===============================
+2026-11-29T09:21:15.3639080Z _________________________ test_3_artifact_still_exists _________________________
+2026-11-29T09:21:15.3639290Z 
+2026-11-29T09:21:15.3639384Z     def test_3_artifact_still_exists():
+2026-11-29T09:21:15.3639668Z >       assert pathlib.Path(ARTIFACTS[0]).read_text() == "keep me"
+2026-11-29T09:21:15.3639946Z                             ^^^^^^^^^^^^
+2026-11-29T09:21:15.3640168Z E       IndexError: list index out of range
+2026-11-29T09:21:15.3640326Z 
+2026-11-29T09:21:15.3640478Z test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py:25: IndexError
+2026-11-29T09:21:15.3640813Z =========================== short test summary info ============================
+2026-11-29T09:21:15.3641233Z FAILED test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py::test_1_failing_inner_test_leaves_artifact
+2026-11-29T09:21:15.3641740Z FAILED test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py::test_3_artifact_still_exists
+2026-11-29T09:21:15.3642125Z ========================= 2 failed, 1 passed in 0.23s ==========================
+2026-11-29T09:21:15.3642576Z [31m[1m_______ test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess] _______[0m
+2026-11-29T09:21:15.3642839Z 
+2026-11-29T09:21:15.3643134Z pytester = <Pytester PosixPath('/tmp/pytest-of-runner/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests1')>
+2026-11-29T09:21:15.3643553Z method = 'subprocess'
+2026-11-29T09:21:15.3643671Z 
+2026-11-29T09:21:15.3644262Z     [0m[37m@pytest[39;49;00m.mark.parametrize([33m"[39;49;00m[33mmethod[39;49;00m[33m"[39;49;00m, [[33m"[39;49;00m[33minprocess[39;49;00m[33m"[39;49;00m, [33m"[39;49;00m[33msubprocess[39;49;00m[33m"[39;49;00m])[90m[39;49;00m
+2026-11-29T09:21:15.3645263Z     [94mdef[39;49;00m[90m [39;49;00m[92mtest_runpytest_keeps_inner_tmp_path_of_earlier_tests[39;49;00m([90m[39;49;00m
+2026-11-29T09:21:15.3645765Z         pytester: Pytester, method: [96mstr[39;49;00m[90m[39;49;00m
+2026-11-29T09:21:15.3646091Z     ) -> [94mNone[39;49;00m:[90m[39;49;00m
+2026-11-29T09:21:15.3646667Z     [90m    [39;49;00m[33m"""A later pytester test must not delete an earlier one's inner tmp_path (#12731).[39;49;00m
+2026-11-29T09:21:15.3647071Z     [33m[39;49;00m
+2026-11-29T09:21:15.3647428Z     [33m    With a --basetemp shared by all pytester tests, each inner session wiped it[39;49;00m
+2026-11-29T09:21:15.3647956Z     [33m    at startup, so files a failing inner test left in tmp_path were lost as soon[39;49;00m
+2026-11-29T09:21:15.3648401Z     [33m    as the next pytester test called runpytest().[39;49;00m
+2026-11-29T09:21:15.3648710Z     [33m    """[39;49;00m[90m[39;49;00m
+2026-11-29T09:21:15.3648975Z         pytester.makepyfile([90m[39;49;00m
+2026-11-29T09:21:15.3649242Z     [90m        [39;49;00m[33m"""[39;49;00m
+2026-11-29T09:21:15.3649506Z     [33m        import pathlib[39;49;00m
+2026-11-29T09:21:15.3649731Z     [33m[39;49;00m
+2026-11-29T09:21:15.3649948Z     [33m        FAILING = '''[39;49;00m
+2026-11-29T09:21:15.3650194Z     [33m        import pathlib[39;49;00m
+2026-11-29T09:21:15.3650414Z     [33m[39;49;00m
+2026-11-29T09:21:15.3650648Z     [33m        def test_inner(tmp_path):[39;49;00m
+2026-11-29T09:21:15.3650968Z     [33m            artifact = tmp_path / "artifact.txt"[39;49;00m
+2026-11-29T09:21:15.3651304Z     [33m            artifact.write_text("keep me")[39;49;00m
+2026-11-29T09:21:15.3651696Z     [33m            pathlib.Path("artifact_path.txt").write_text(str(artifact))[39;49;00m
+2026-11-29T09:21:15.3652151Z     [33m            assert False[39;49;00m
+2026-11-29T09:21:15.3652494Z     [33m        '''[39;49;00m
+2026-11-29T09:21:15.3652706Z     [33m[39;49;00m
+2026-11-29T09:21:15.3652915Z     [33m        ARTIFACTS = [][39;49;00m
+2026-11-29T09:21:15.3653147Z     [33m[39;49;00m
+2026-11-29T09:21:15.3653445Z     [33m        def test_1_failing_inner_test_leaves_artifact(pytester):[39;49;00m
+2026-11-29T09:21:15.3653846Z     [33m            pytester.makepyfile(test_inner=FAILING)[39;49;00m
+2026-11-29T09:21:15.3654224Z     [33m            pytester.runpytest().assert_outcomes(failed=1)[39;49;00m
+2026-11-29T09:21:15.3654679Z     [33m            ARTIFACTS.append((pytester.path / "artifact_path.txt").read_text())[39;49;00m
+2026-11-29T09:21:15.3655200Z     [33m[39;49;00m
+2026-11-29T09:21:15.3655480Z     [33m        def test_2_another_pytester_test_runs(pytester):[39;49;00m
+2026-11-29T09:21:15.3655929Z     [33m            pytester.makepyfile(test_inner="def test_inner(tmp_path): pass")[39;49;00m
+2026-11-29T09:21:15.3656375Z     [33m            pytester.runpytest().assert_outcomes(passed=1)[39;49;00m
+2026-11-29T09:21:15.3656666Z     [33m[39;49;00m
+2026-11-29T09:21:15.3656922Z     [33m        def test_3_artifact_still_exists():[39;49;00m
+2026-11-29T09:21:15.3657316Z     [33m            assert pathlib.Path(ARTIFACTS[0]).read_text() == "keep me"[39;49;00m
+2026-11-29T09:21:15.3657674Z     [33m        """[39;49;00m[90m[39;49;00m
+2026-11-29T09:21:15.3657921Z         )[90m[39;49;00m
+2026-11-29T09:21:15.3658690Z         result = pytester.runpytest([33m"[39;49;00m[33m-p[39;49;00m[33m"[39;49;00m, [33m"[39;49;00m[33mpytester[39;49;00m[33m"[39;49;00m, [33mf[39;49;00m[33m"[39;49;00m[33m--runpytest=[39;49;00m[33m{[39;49;00mmethod[33m}[39;49;00m[33m"[39;49;00m)[90m[39;49;00m
+2026-11-29T09:21:15.3659450Z >       result.assert_outcomes(passed=[94m3[39;49;00m)[90m[39;49;00m
+2026-11-29T09:21:15.3659925Z [1m[31mE       AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}[0m
+2026-11-29T09:21:15.3660302Z [1m[31mE         [0m
+2026-11-29T09:21:15.3660574Z [1m[31mE         Omitting 4 identical items, use -vv to show[0m
+2026-11-29T09:21:15.3660888Z [1m[31mE         Differing items:[0m
+2026-11-29T09:21:15.3661500Z [1m[31mE         [0m{[33m'[39;49;00m[33mpassed[39;49;00m[33m'[39;49;00m: [94m1[39;49;00m}[90m[39;49;00m != [0m{[33m'[39;49;00m[33mpassed[39;49;00m[33m'[39;49;00m: [94m3[39;49;00m}[90m[39;49;00m[0m
+2026-11-29T09:21:15.3662484Z [1m[31mE         [0m{[33m'[39;49;00m[33mfailed[39;49;00m[33m'[39;49;00m: [94m2[39;49;00m}[90m[39;49;00m != [0m{[33m'[39;49;00m[33mfailed[39;49;00m[33m'[39;49;00m: [94m0[39;49;00m}[90m[39;49;00m[0m
+2026-11-29T09:21:15.3663026Z [1m[31mE         Use -v to get more diff[0m
+2026-11-29T09:21:15.3663186Z 
+2026-11-29T09:21:15.3663433Z [1m[31m/home/runner/work/pytest/pytest/testing/test_pytester.py[0m:939: AssertionError
+2026-11-29T09:21:15.3663859Z ----------------------------- Captured stdout call -----------------------------
+2026-11-29T09:21:15.3664186Z ============================= test session starts ==============================
+2026-11-29T09:21:15.3664547Z platform linux -- Python 3.12.16, pytest-10.0.0.dev99+gc666c83bf, pluggy-1.7.0
+2026-11-29T09:21:15.3665161Z rootdir: /tmp/pytest-of-runner/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests1
+2026-11-29T09:21:15.3665522Z collected 3 items
+2026-11-29T09:21:15.3665623Z 
+2026-11-29T09:21:15.3665793Z test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py F.F              [100%]
+2026-11-29T09:21:15.3666029Z 
+2026-11-29T09:21:15.3666140Z =================================== FAILURES ===================================
+2026-11-29T09:21:15.3666468Z __________________ test_1_failing_inner_test_leaves_artifact ___________________
+2026-11-29T09:21:15.3666683Z 
+2026-11-29T09:21:15.3667100Z pytester = <Pytester PosixPath('/tmp/pytest-of-runner/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0')>
+2026-11-29T09:21:15.3667691Z 
+2026-11-29T09:21:15.3667822Z     def test_1_failing_inner_test_leaves_artifact(pytester):
+2026-11-29T09:21:15.3668108Z         pytester.makepyfile(test_inner=FAILING)
+2026-11-29T09:21:15.3668382Z         pytester.runpytest().assert_outcomes(failed=1)
+2026-11-29T09:21:15.3668711Z >       ARTIFACTS.append((pytester.path / "artifact_path.txt").read_text())
+2026-11-29T09:21:15.3669028Z                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29T09:21:15.3669204Z 
+2026-11-29T09:21:15.3669559Z /tmp/pytest-of-runner/pytest-0/test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py:18: 
+2026-11-29T09:21:15.3670084Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-11-29T09:21:15.3670271Z 
+2026-11-29T09:21:15.3670690Z self = PosixPath('/tmp/pytest-of-runner/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0/artifact_path.txt')
+2026-11-29T09:21:15.3671260Z encoding = None, errors = None
+2026-11-29T09:21:15.3671398Z 
+2026-11-29T09:21:15.3671512Z     def read_text(self, encoding=None, errors=None):
+2026-11-29T09:21:15.3671753Z         """
+2026-11-29T09:21:15.3671971Z         Open the file in text mode, read it, and close the file.
+2026-11-29T09:21:15.3672231Z         """
+2026-11-29T09:21:15.3672412Z >       encoding = io.text_encoding(encoding)
+2026-11-29T09:21:15.3672647Z                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-29T09:21:15.3672904Z E       EncodingWarning: 'encoding' argument not specified
+2026-11-29T09:21:15.3673091Z 
+2026-11-29T09:21:15.3673283Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py:1026: EncodingWarning
+2026-11-29T09:21:15.3673693Z ----------------------------- Captured stdout call -----------------------------
+2026-11-29T09:21:15.3675082Z running: /home/runner/work/pytest/pytest/.tox/py312-coverage/bin/python -mpytest --basetemp=/tmp/pytest-of-runner/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0/runpytest-0 --basetemp=/tmp/pytest-of-runner/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/tmp-test_1_failing_inner_test_leaves_artifact0/basetemp
+2026-11-29T09:21:15.3676531Z      in: /tmp/pytest-of-runner/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0
+2026-11-29T09:21:15.3677061Z ============================= test session starts ==============================
+2026-11-29T09:21:15.3677543Z platform linux -- Python 3.12.16, pytest-10.0.0.dev99+gc666c83bf, pluggy-1.7.0
+2026-11-29T09:21:15.3678134Z rootdir: /tmp/pytest-of-runner/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0
+2026-11-29T09:21:15.3678629Z collected 1 item
+2026-11-29T09:21:15.3678739Z 
+2026-11-29T09:21:15.3678879Z test_inner.py F                                                          [100%]
+2026-11-29T09:21:15.3679084Z 
+2026-11-29T09:21:15.3679204Z =================================== FAILURES ===================================
+2026-11-29T09:21:15.3679523Z __________________________________ test_inner __________________________________
+2026-11-29T09:21:15.3679725Z 
+2026-11-29T09:21:15.3680169Z tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/tmp-test_1_failing_inner_test_leaves_artifact0/basetemp/test_inner0')
+2026-11-29T09:21:15.3680695Z 
+2026-11-29T09:21:15.3680788Z     def test_inner(tmp_path):
+2026-11-29T09:21:15.3681016Z         artifact = tmp_path / "artifact.txt"
+2026-11-29T09:21:15.3681268Z         artifact.write_text("keep me")
+2026-11-29T09:21:15.3681549Z         pathlib.Path("artifact_path.txt").write_text(str(artifact))
+2026-11-29T09:21:15.3681825Z >       assert False
+2026-11-29T09:21:15.3682127Z E       assert False
+2026-11-29T09:21:15.3682231Z 
+2026-11-29T09:21:15.3682314Z test_inner.py:7: AssertionError
+2026-11-29T09:21:15.3682568Z =============================== warnings summary ===============================
+2026-11-29T09:21:15.3682847Z test_inner.py::test_inner
+2026-11-29T09:21:15.3683466Z   /tmp/pytest-of-runner/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0/test_inner.py:5: EncodingWarning: 'encoding' argument not specified
+2026-11-29T09:21:15.3684119Z     artifact.write_text("keep me")
+2026-11-29T09:21:15.3684264Z 
+2026-11-29T09:21:15.3684342Z test_inner.py::test_inner
+2026-11-29T09:21:15.3685115Z   /tmp/pytest-of-runner/pytest-0/tmp-test_runpytest_keeps_inner_tmp_path_of_earlier_tests1/basetemp/test_1_failing_inner_test_leaves_artifact0/test_inner.py:6: EncodingWarning: 'encoding' argument not specified
+2026-11-29T09:21:15.3685797Z     pathlib.Path("artifact_path.txt").write_text(str(artifact))
+2026-11-29T09:21:15.3686004Z 
+2026-11-29T09:21:15.3686190Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-11-29T09:21:15.3686540Z =========================== short test summary info ============================
+2026-11-29T09:21:15.3686840Z FAILED test_inner.py::test_inner - assert False
+2026-11-29T09:21:15.3687135Z ======================== 1 failed, 2 warnings in 0.04s =========================
+2026-11-29T09:21:15.3687462Z _________________________ test_3_artifact_still_exists _________________________
+2026-11-29T09:21:15.3687671Z 
+2026-11-29T09:21:15.3687761Z     def test_3_artifact_still_exists():
+2026-11-29T09:21:15.3688035Z >       assert pathlib.Path(ARTIFACTS[0]).read_text() == "keep me"
+2026-11-29T09:21:15.3688319Z                             ^^^^^^^^^^^^
+2026-11-29T09:21:15.3688546Z E       IndexError: list index out of range
+2026-11-29T09:21:15.3688707Z 
+2026-11-29T09:21:15.3688858Z test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py:25: IndexError
+2026-11-29T09:21:15.3689201Z =========================== short test summary info ============================
+2026-11-29T09:21:15.3689629Z FAILED test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py::test_1_failing_inner_test_leaves_artifact
+2026-11-29T09:21:15.3690138Z FAILED test_runpytest_keeps_inner_tmp_path_of_earlier_tests.py::test_3_artifact_still_exists
+2026-11-29T09:21:15.8510094Z ========================= 2 failed, 1 passed in 0.88s ==========================
+2026-11-29T09:21:15.8510990Z [33m=============================== warnings summary ===============================[0m
+2026-11-29T09:21:15.8511581Z testing/python/fixtures.py::TestShowFixtures::test_show_fixtures_deprecated_nodeid_fixture
+2026-11-29T09:21:15.8512814Z   /tmp/pytest-of-runner/pytest-0/test_show_fixtures_deprecated_nodeid_fixture0/conftest.py:4: PytestRemovedIn10Warning: Passing nodeid to _register_fixture is deprecated. Pass node instead for fixture scoping.
+2026-11-29T09:21:15.8513520Z     session._fixturemanager._register_fixture(
+2026-11-29T09:21:15.8513698Z 
+2026-11-29T09:21:15.8513929Z testing/python/fixtures.py::TestShowFixtures::test_show_fixtures_deprecated_nodeid_fixture
+2026-11-29T09:21:15.8514963Z   /home/runner/work/pytest/pytest/.tox/py312-coverage/lib/python3.12/site-packages/_pytest/fixtures.py:2114: PytestRemovedIn10Warning: Passing baseid to FixtureDef is deprecated. Pass node instead for fixture scoping.
+2026-11-29T09:21:15.8515766Z     fixture_def = FixtureDef(
+2026-11-29T09:21:15.8515915Z 
+2026-11-29T09:21:15.8516107Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-11-29T09:21:15.8516482Z =================================== XPASSES ====================================
+2026-11-29T09:21:15.8516863Z -------- generated xml file: /home/runner/work/pytest/pytest/junit.xml ---------
+2026-11-29T09:21:15.8517332Z [36m[1m=========================== short test summary info ============================[0m
+2026-11-29T09:21:15.8518779Z [31mFAILED[0m testing/test_pytester.py::[1mtest_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess][0m - AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}
+2026-11-29T09:21:15.8519561Z   
+2026-11-29T09:21:15.8519751Z   Omitting 4 identical items, use -vv to show
+2026-11-29T09:21:15.8519995Z   Differing items:
+2026-11-29T09:21:15.8520554Z   [0m{[33m'[39;49;00m[33mpassed[39;49;00m[33m'[39;49;00m: [94m1[39;49;00m}[90m[39;49;00m != [0m{[33m'[39;49;00m[33mpassed[39;49;00m[33m'[39;49;00m: [94m3[39;49;00m}[90m[39;49;00m
+2026-11-29T09:21:15.8521368Z   [0m{[33m'[39;49;00m[33mfailed[39;49;00m[33m'[39;49;00m: [94m2[39;49;00m}[90m[39;49;00m != [0m{[33m'[39;49;00m[33mfailed[39;49;00m[33m'[39;49;00m: [94m0[39;49;00m}[90m[39;49;00m
+2026-11-29T09:21:15.8521845Z   Use -v to get more diff
+2026-11-29T09:21:15.8522569Z [31mFAILED[0m testing/test_pytester.py::[1mtest_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess][0m - AssertionError: assert {'passed': 1,...rors': 0, ...} == {'passed': 3,...rors': 0, ...}
+2026-11-29T09:21:15.8523159Z   
+2026-11-29T09:21:15.8523342Z   Omitting 4 identical items, use -vv to show
+2026-11-29T09:21:15.8523583Z   Differing items:
+2026-11-29T09:21:15.8524101Z   [0m{[33m'[39;49;00m[33mpassed[39;49;00m[33m'[39;49;00m: [94m1[39;49;00m}[90m[39;49;00m != [0m{[33m'[39;49;00m[33mpassed[39;49;00m[33m'[39;49;00m: [94m3[39;49;00m}[90m[39;49;00m
+2026-11-29T09:21:15.8525063Z   [0m{[33m'[39;49;00m[33mfailed[39;49;00m[33m'[39;49;00m: [94m2[39;49;00m}[90m[39;49;00m != [0m{[33m'[39;49;00m[33mfailed[39;49;00m[33m'[39;49;00m: [94m0[39;49;00m}[90m[39;49;00m
+2026-11-29T09:21:15.8525533Z   Use -v to get more diff
+2026-11-29T09:21:15.8526016Z [33mXPASS[0m testing/_py/test_local.py::[1mTestLocalPath::test_make_numbered_dir_multiprocess_safe[0m - #11603
+2026-11-29T09:21:15.8526652Z [33mXPASS[0m testing/test_debugging.py::[1mTestPDB::test_pdb_interaction_capturing_simple[0m - #10042
+2026-11-29T09:21:15.8527248Z [33mXPASS[0m testing/test_debugging.py::[1mTestPDB::test_pdb_interaction_capturing_twice[0m - #10042
+2026-11-29T09:21:15.8527848Z [33mXPASS[0m testing/test_debugging.py::[1mTestPDB::test_pdb_with_injected_do_debug[0m - #10042
+2026-11-29T09:21:15.8528437Z [33mXPASS[0m testing/test_debugging.py::[1mTestDebuggingBreakpoints::test_pdb_not_altered[0m - #10042
+2026-11-29T09:21:15.8529038Z [33mXPASS[0m testing/test_debugging.py::[1mtest_pdb_suspends_fixture_capturing[capfd][0m - #10042
+2026-11-29T09:21:15.8529603Z [33mXPASS[0m testing/test_debugging.py::[1mtest_pdb_suspends_fixture_capturing[capsys][0m - #10042
+2026-11-29T09:21:15.8530450Z [31m= [31m[1m2 failed[0m, [32m4794 passed[0m, [33m51 skipped[0m, [33m13 xfailed[0m, [33m7 xpassed[0m, [33m2 warnings[0m[31m in 433.67s (0:07:13)[0m[31m =[0m
+2026-11-29T09:21:16.9875206Z py312-coverage: exit 1 (436.35 seconds) /home/runner/work/pytest/pytest> coverage run -m pytest --junitxml=junit.xml pid=2555
+2026-11-29T09:21:16.9896144Z   py312-coverage: FAIL code 1 (441.82=setup[5.47]+cmd[436.35] seconds)
+2026-11-29T09:21:16.9896699Z   evaluation failed :( (441.94 seconds)
+2026-11-29T09:21:17.0355237Z ##[error]Process completed with exit code 1.
+2026-11-29T09:21:17.0440599Z Post job cleanup.
+2026-11-29T09:21:17.0443488Z ##[start-action display=Install uv;id=__0e275142-e1a4-4b23-8aee-0a7ea46927f3.__astral-sh_setup-uv]
+2026-11-29T09:21:17.0446388Z ##[end-action id=__0e275142-e1a4-4b23-8aee-0a7ea46927f3.__astral-sh_setup-uv;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-29T09:21:17.0501483Z Post job cleanup.
+2026-11-29T09:21:17.1249865Z [command]/usr/bin/git version
+2026-11-29T09:21:17.1287514Z git version 2.56.1
+2026-11-29T09:21:17.1316578Z Temporarily overriding HOME='/home/runner/work/_temp/6e9afe53-1b0d-470d-a9c6-963817f043d3' before making global git config changes
+2026-11-29T09:21:17.1317651Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T09:21:17.1321643Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pytest/pytest
+2026-11-29T09:21:17.1358334Z Removing SSH command configuration
+2026-11-29T09:21:17.1364031Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T09:21:17.1398855Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T09:21:17.1653283Z Removing HTTP extra header
+2026-11-29T09:21:17.1658804Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T09:21:17.1692886Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T09:21:17.1934523Z Removing includeIf entries pointing to credentials config files
+2026-11-29T09:21:17.1939877Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T09:21:17.1970093Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T09:21:17.2362346Z Cleaning up orphan processes

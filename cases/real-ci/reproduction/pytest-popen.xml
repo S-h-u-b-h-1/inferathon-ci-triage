@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="3" time="0.869" timestamp="2026-11-30T09:09:42.179818+00:00" hostname="c028de1a308a"><testcase classname="testing.test_pytester" name="test_popen_explicit_env" time="0.009"><failure message="ValueError: flush of closed file">pytester = &lt;Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/test_popen_explicit_env0')&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7ffffcfc1e50&gt;
+
+    def test_popen_explicit_env(pytester: Pytester, monkeypatch: MonkeyPatch) -&gt; None:
+        """Honor an explicit env mapping passed to pytester.popen() (#15471)."""
+        monkeypatch.setenv("PYTEST_POPEN_OUTER", "outer")
+        custom_env = {
+            k: v
+            for k, v in os.environ.items()
+            if k not in ("PYTEST_POPEN_OUTER", "PYTHONPATH")
+        }
+        custom_env["PYTEST_POPEN_EXPLICIT"] = "1"
+        env_snapshot = custom_env.copy()
+    
+        proc = pytester.popen(
+            [
+                sys.executable,
+                "-c",
+                (
+                    "import json, os; "
+                    "print(json.dumps(["
+                    "os.environ.get('PYTEST_POPEN_EXPLICIT'), "
+                    "os.environ.get('PYTEST_POPEN_OUTER'), "
+                    "os.environ.get('PYTHONPATH')"
+                    "]))"
+                ),
+            ],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            env=custom_env,
+        )
+&gt;       stdout, stderr = proc.communicate()
+                         ^^^^^^^^^^^^^^^^^^
+
+/tmp/checkout/testing/test_pytester.py:736: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Popen: returncode: None args: ['/usr/local/bin/python', '-c', "import json,...&gt;
+input = None, endtime = None, orig_timeout = None
+
+    def _communicate(self, input, endtime, orig_timeout):
+        if self.stdin and not self._communication_started:
+            # Flush stdio buffer.  This might block, if the user has
+            # been writing to .stdin in an uncontrolled fashion.
+            try:
+&gt;               self.stdin.flush()
+E               ValueError: flush of closed file
+
+/usr/local/lib/python3.12/subprocess.py:2067: ValueError</failure></testcase><testcase classname="testing.test_pytester" name="test_popen_env_none_uses_default" time="0.063"><failure message="ValueError: flush of closed file">pytester = &lt;Pytester PosixPath('/tmp/pytest-of-nobody/pytest-0/test_popen_env_none_uses_default0')&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7ffffcfc4500&gt;
+
+    def test_popen_env_none_uses_default(
+        pytester: Pytester, monkeypatch: MonkeyPatch
+    ) -&gt; None:
+        """env=None falls back to the default os.environ copy with cwd on PYTHONPATH."""
+        monkeypatch.setenv("PYTEST_POPEN_OUTER", "outer")
+        proc = pytester.popen(
+            [
+                sys.executable,
+                "-c",
+                (
+                    "import json, os; "
+                    "print(json.dumps(["
+                    "os.environ.get('PYTEST_POPEN_OUTER'), "
+                    "os.environ.get('PYTHONPATH', '')"
+                    "]))"
+                ),
+            ],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            env=None,
+        )
+&gt;       stdout, stderr = proc.communicate()
+                         ^^^^^^^^^^^^^^^^^^
+
+/tmp/checkout/testing/test_pytester.py:764: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Popen: returncode: None args: ['/usr/local/bin/python', '-c', "import json,...&gt;
+input = None, endtime = None, orig_timeout = None
+
+    def _communicate(self, input, endtime, orig_timeout):
+        if self.stdin and not self._communication_started:
+            # Flush stdio buffer.  This might block, if the user has
+            # been writing to .stdin in an uncontrolled fashion.
+            try:
+&gt;               self.stdin.flush()
+E               ValueError: flush of closed file
+
+/usr/local/lib/python3.12/subprocess.py:2067: ValueError</failure></testcase><testcase classname="testing.test_pytester" name="test_pytester_outcomes_with_multiple_errors" time="0.222" /></testsuite></testsuites>

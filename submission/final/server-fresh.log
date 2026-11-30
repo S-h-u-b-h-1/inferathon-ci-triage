@@ -1,0 +1,999 @@
+Model filter: 1 models
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliner-pii-large-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-instruct-edge-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: vidore/colpali-v1.3-hf
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: ibm-granite/granite-embedding-97m-multilingual-r2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/opir-edge-multilang-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3-VL-Reranker-2B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: BAAI/bge-m3
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3.6-27B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-large-v1.0-lw
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: IDEA-Research/grounding-dino-tiny
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qdrant/splade-ecommerce-esci
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: baselabs/elephant-1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-multilang-mini
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3-4B-Instruct-2507
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: urchade/gliner_multi-v2.1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/opir-multitask-large-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: VAGOsolutions/SauerkrautLM-MoEdernColBERT-115M
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: topk-io/Iso-ModernColBERT
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3Guard-Gen-0.6B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: cross-encoder/ms-marco-MiniLM-L-12-v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: jinaai/jina-colbert-v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: BAAI/bge-reranker-base
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: fastino/gliner2.5-small-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: naver/splade-v3
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: sentence-transformers/all-MiniLM-L6-v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: nvidia/parakeet-tdt-0.6b-v3
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/owlv2-base-patch16-ensemble
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: lightonai/LightOnOCR-2-1B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: jinaai/jina-embeddings-v2-base-zh
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: openai/privacy-filter
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-large-v3.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: WhereIsAI/UAE-Large-V1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: vllm-sr/d3-ultra
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: microsoft/Florence-2-base-ft
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: BAAI/bge-large-en-v1.5
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: BAAI/bge-base-en-v1.5
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: fastino/gliner2.5-base-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Snowflake/snowflake-arctic-embed-l-v2.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Alibaba-NLP/gte-Qwen2-1.5B-instruct
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: colbert-ir/colbertv2.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: mixedbread-ai/mxbai-edge-colbert-v0-32m
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3-Embedding-0.6B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: zai-org/GLM-OCR
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-modern-base-v3.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: lightonai/LightOnOCR-3-1B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-large-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: NovaSearch/stella_en_1.5B_v5
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: facebook/bart-large-mnli
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3-Embedding-4B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Alibaba-NLP/gte-Qwen2-7B-instruct
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/owlv2-large-patch14-ensemble
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Alibaba-NLP/gte-reranker-modernbert-base
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: mixedbread-ai/mxbai-embed-large-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: jinaai/jina-embeddings-v2-small-en
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: MoritzLaurer/ModernBERT-base-zeroshot-v2.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: answerdotai/ModernBERT-large
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: fastino/gliner2-base-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: meta-models/Muse-Glimmer-30B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-multilang-edge
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: urchade/gliner_small-v2.1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: mixedbread-ai/mxbai-rerank-large-v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: jinaai/jina-embeddings-v2-base-code
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: tencent/Hy-MT2-1.8B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3.5-4B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: nomic-ai/modernbert-embed-base
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: urchade/gliner_multi_pii-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: laion/CLIP-ViT-H-14-laion2B-s32B-b79K
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: answerdotai/ModernBERT-base
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: lightonai/LightOnOCR-3-4B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: BAAI/bge-small-en-v1.5
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: PaddlePaddle/PaddleOCR-VL-1.5
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: NovaSearch/stella_en_400M_v5
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: cross-encoder/ms-marco-MiniLM-L-6-v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: baselabs/joey-1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/gemma-4-31B-it
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: intfloat/e5-large-v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/gemma-4-26B-A4B-it
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-small-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: microsoft/Florence-2-large
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-multilang-ultra
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: TomoroAI/tomoro-colqwen3-embed-4b
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/siglip2-base-patch16-224
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-instruct-base-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliformer-large-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: mixedbread-ai/mxbai-rerank-base-v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: BAAI/bge-reranker-large
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/siglip-base-patch16-256
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: urchade/gliner_large-v2.1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: lightonai/LightOnOCR-3-0.8B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: MoritzLaurer/deberta-v3-large-zeroshot-v2.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: perplexity-ai/pplx-decider-v1.2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: jinaai/jina-embeddings-v2-base-de
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: intfloat/multilingual-e5-large-instruct
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: NeuML/gliner-bert-tiny
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliner-pii-small-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: intfloat/e5-base-v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Snowflake/snowflake-arctic-embed-m-v2.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: ibm-granite/granite-embedding-30m-sparse
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: mixedbread-ai/mxbai-colbert-large-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: baselabs/mammoth-1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: vidore/colqwen2.5-v0.2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: cross-encoder/nli-deberta-v3-base
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/madlad400-3b-mt
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: topk-io/topk-embed-v1-small
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: lightonai/Reason-ModernColBERT
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: ibm-granite/granite-embedding-small-english-r2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/embeddinggemma-2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: laion/CLIP-ViT-B-32-laion2B-s34B-b79K
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3.5-122B-A10B-FP8
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: jinaai/jina-embeddings-v2-base-en
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: gliner-community/gliner_medium-v2.5
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-base-v1.0-lw
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: sie-fake
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: ibm-granite/granite-guardian-3.0-2b
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: opensearch-project/opensearch-neural-sparse-encoding-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: prithivida/Splade_PP_en_v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: lightonai/GTE-ModernColBERT-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Ihor/gliner-biomed-large-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: ibm-granite/granite-speech-5.0-2b
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: openai/whisper-large-v3-turbo
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: thenlper/gte-base
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: nvidia/llama-embed-nemotron-8b
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/siglip-so400m-patch14-384
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: nomic-ai/nomic-embed-text-v1.5
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Alibaba-NLP/gte-modernbert-base
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Salesforce/SFR-Embedding-Mistral
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: fastino/gliner2-large-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Snowflake/snowflake-arctic-embed-s
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: perplexity-ai/pplx-decider-v1.1-27b
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: jinaai/jina-reranker-v2-base-multilingual
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/gemma-4-E2B-it
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: naver/v-splade-quality
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: sugiv/stablebridge-pruner-highlighter
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: convaiinnovations/laya
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: openai/clip-vit-large-patch14
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Marqo/marqo-ecommerce-embeddings-B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: numind/NuNER_Zero
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3Guard-Gen-4B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: opensearch-project/opensearch-neural-sparse-encoding-v2-distill
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-instruct-large-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: jackboyla/glirel-large-v0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: BAAI/bge-reranker-v2-m3
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: answerdotai/answerai-colbert-small-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: defog/sqlcoder-7b-2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: intfloat/multilingual-e5-large
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/siglip2-so400m-patch14-384
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/modern-gliner-bi-base-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: docling
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: topk-io/topk-embed-v1-xsmall
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3-VL-Embedding-2B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliformer-base-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: mynkchaudhry/Florence-2-FT-DocVQA
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: convaiinnovations/laya-typed-decisions
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliner-pii-base-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: EmergentMethods/gliner_large_news-v2.1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: nomic-ai/nomic-embed-text-v2-moe
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: opendatalab/MinerU2.5-Pro-2604-1.2B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: IDEA-Research/grounding-dino-base
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: MoritzLaurer/deberta-v3-base-zeroshot-v2.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: PelaAI/KnowLine-4B-Gen5.5
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-edge-v3.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: tencent/R3-rerank-0.6b
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: gliner-community/gliner_large-v2.5
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: fastino/GLiNER2.5-multi-Decide
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: xiaomi-research/Xiaomi-OCR-0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: opensearch-project/opensearch-neural-sparse-encoding-doc-v3-gte
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliner-relex-large-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliner-bi-base-v2.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliner-bi-small-v2.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-modern-large-v3.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3-VL-8B-Instruct
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/embeddinggemma-300m
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: nvidia/nemotron-colembed-vl-4b-v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Alibaba-NLP/gte-multilingual-base
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: intfloat/multilingual-e5-small
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: urchade/gliner_medium-v2.1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/siglip-so400m-patch14-224
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3-Reranker-4B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/opir-multitask-multilang-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: BAAI/bge-small-zh-v1.5
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3-0.6B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3-Reranker-0.6B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: opensearch-project/opensearch-neural-sparse-encoding-doc-v2-distill
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: gliner-community/gliner_small-v2.5
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Salesforce/SFR-Embedding-2_R
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: superlinked/pii-redact
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: fastino/GLiNER2.5-Decide
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: microsoft/Florence-2-base
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-base-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: opensearch-project/opensearch-neural-sparse-encoding-doc-v2-mini
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3-Embedding-8B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: intfloat/e5-small-v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: GritLM/GritLM-7B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: vidore/colSmol-256M
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: intfloat/e5-mistral-7b-instruct
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliner-bi-large-v2.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: thenlper/gte-large
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: fastino/gliguard-LLMGuardrails-300M
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: vllm-sr/d3-mini
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: facebook/sam3
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: rasyosef/splade-mini
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: fastino/gliner2-privacy-filter-PII-multi
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliner-bi-edge-v2.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: tencent/R3-embedding-0.6b
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: nvidia/llama-nemoretriever-colembed-3b-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: opensearch-project/opensearch-neural-sparse-encoding-doc-v3-distill
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/gemma-4-E4B-it
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: naver-clova-ix/donut-base-finetuned-cord-v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: convaiinnovations/laya-multilingual
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: nvidia/NV-Embed-v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: PelaAI/KnowLine-31B-Gen1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: lightonai/mLateOn
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: naver-clova-ix/donut-base-finetuned-docvqa
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: zeroentropy/zerank-2-reranker
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: zai-org/GLM-5.3-Flash
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: openai/clip-vit-base-patch32
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3.6-35B-A3B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: ibm-granite/granite-embedding-english-r2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Marqo/marqo-fashionSigLIP
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliner-pii-edge-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: perplexity-ai/pplx-decider-flash-v1.2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: thenlper/gte-small
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Linq-AI-Research/Linq-Embed-Mistral
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: jinaai/jina-embeddings-v2-base-es
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: naver/splade-cocondenser-selfdistil
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-base-v3.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/opir-edge-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/translategemma-4b-it
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: fastino/GLiNER2.5-Decide-1B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3.8-27B-FP8
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: numind/NuNER_Zero-span
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-instruct-edge-v1.0:multi-label
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: vidore/colpali-v1.3-hf:muvera
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'dense' as variant: BAAI/bge-m3:dense
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'sparse' as variant: BAAI/bge-m3:sparse
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'multivector' as variant: BAAI/bge-m3:multivector
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: BAAI/bge-m3:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'banking' as variant: BAAI/bge-m3:banking
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'medical-vn' as variant: BAAI/bge-m3:medical-vn
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'bge_m3_flag' as variant: BAAI/bge-m3:bge_m3_flag
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100' as variant: Qwen/Qwen3.6-27B:h100
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-fp8' as variant: Qwen/Qwen3.6-27B:h100-fp8
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'rtx-pro-6000' as variant: Qwen/Qwen3.6-27B:rtx-pro-6000
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'long-context' as variant: Qwen/Qwen3.6-27B:long-context
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'long-context-no-spec' as variant: Qwen/Qwen3.6-27B:long-context-no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'long-context-thinking' as variant: Qwen/Qwen3.6-27B:long-context-thinking
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'long-context-thinking-no-spec' as variant: Qwen/Qwen3.6-27B:long-context-thinking-no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-256k' as variant: Qwen/Qwen3.6-27B:h100-256k
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-256k-thinking' as variant: Qwen/Qwen3.6-27B:h100-256k-thinking
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'thinking' as variant: Qwen/Qwen3.6-27B:thinking
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'batch' as variant: Qwen/Qwen3.6-27B:batch
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'no-spec' as variant: Qwen/Qwen3.6-27B:no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-large-v1.0-lw:multi-label
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-multilang-mini:multi-label
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'a100-40gb' as variant: Qwen/Qwen3-4B-Instruct-2507:a100-40gb
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100' as variant: Qwen/Qwen3-4B-Instruct-2507:h100
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/opir-multitask-large-v1.0:multi-label
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: topk-io/Iso-ModernColBERT:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: topk-io/Iso-ModernColBERT:muvera
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'smve' as variant: topk-io/Iso-ModernColBERT:smve
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'long_context' as variant: topk-io/Iso-ModernColBERT:long_context
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'a100-40gb' as variant: Qwen/Qwen3Guard-Gen-0.6B:a100-40gb
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: jinaai/jina-colbert-v2:muvera
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: sentence-transformers/all-MiniLM-L6-v2:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'transformers' as variant: lightonai/LightOnOCR-2-1B:transformers
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: jinaai/jina-embeddings-v2-base-zh:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: WhereIsAI/UAE-Large-V1:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: BAAI/bge-large-en-v1.5:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: BAAI/bge-base-en-v1.5:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: Snowflake/snowflake-arctic-embed-l-v2.0:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: colbert-ir/colbertv2.0:muvera
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: mixedbread-ai/mxbai-edge-colbert-v0-32m:muvera
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'flash' as variant: Qwen/Qwen3-Embedding-0.6B:flash
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'transformers' as variant: zai-org/GLM-OCR:transformers
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-modern-base-v3.0:multi-label
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'markdown' as variant: lightonai/LightOnOCR-3-1B:markdown
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'flash' as variant: Qwen/Qwen3-Embedding-4B:flash
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: mixedbread-ai/mxbai-embed-large-v1:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: jinaai/jina-embeddings-v2-small-en:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: answerdotai/ModernBERT-large:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-128k' as variant: meta-models/Muse-Glimmer-30B:h100-128k
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-multilang-edge:multi-label
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: jinaai/jina-embeddings-v2-base-code:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'a100-40gb' as variant: Qwen/Qwen3.5-4B:a100-40gb
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'thinking' as variant: Qwen/Qwen3.5-4B:thinking
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'long-context' as variant: Qwen/Qwen3.5-4B:long-context
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'l4-smoke' as variant: Qwen/Qwen3.5-4B:l4-smoke
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100' as variant: Qwen/Qwen3.5-4B:h100
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'no-spec' as variant: Qwen/Qwen3.5-4B:no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'default-no-admission' as variant: Qwen/Qwen3.5-4B:default-no-admission
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: nomic-ai/modernbert-embed-base:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: answerdotai/ModernBERT-base:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'us-regulatory' as variant: answerdotai/ModernBERT-base:us-regulatory
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'markdown' as variant: lightonai/LightOnOCR-3-4B:markdown
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'transformers' as variant: lightonai/LightOnOCR-3-4B:transformers
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: BAAI/bge-small-en-v1.5:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'transformers' as variant: PaddlePaddle/PaddleOCR-VL-1.5:transformers
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'no-spec' as variant: google/gemma-4-31B-it:no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-fp8' as variant: google/gemma-4-31B-it:h100-fp8
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'thinking' as variant: google/gemma-4-31B-it:thinking
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'long-context' as variant: google/gemma-4-31B-it:long-context
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'long-context-no-spec' as variant: google/gemma-4-31B-it:long-context-no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'long-context-thinking' as variant: google/gemma-4-31B-it:long-context-thinking
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'long-context-thinking-no-spec' as variant: google/gemma-4-31B-it:long-context-thinking-no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h200-256k' as variant: google/gemma-4-31B-it:h200-256k
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h200-256k-thinking' as variant: google/gemma-4-31B-it:h200-256k-thinking
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-96k' as variant: google/gemma-4-31B-it:h100-96k
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-96k-no-spec' as variant: google/gemma-4-31B-it:h100-96k-no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-96k-thinking' as variant: google/gemma-4-31B-it:h100-96k-thinking
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-96k-thinking-no-spec' as variant: google/gemma-4-31B-it:h100-96k-thinking-no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-96k-hires' as variant: google/gemma-4-31B-it:h100-96k-hires
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-96k-hires-no-spec' as variant: google/gemma-4-31B-it:h100-96k-hires-no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-96k-hires-out8k' as variant: google/gemma-4-31B-it:h100-96k-hires-out8k
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-96k-hires-out8k-no-spec' as variant: google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-96k-hires-thinking-no-spec' as variant: google/gemma-4-31B-it:h100-96k-hires-thinking-no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-96k-hires-thinking-budget512-no-spec' as variant: google/gemma-4-31B-it:h100-96k-hires-thinking-budget512-no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: intfloat/e5-large-v2:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'no-spec' as variant: google/gemma-4-26B-A4B-it:no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'thinking' as variant: google/gemma-4-26B-A4B-it:thinking
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'long-context' as variant: google/gemma-4-26B-A4B-it:long-context
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'mtp' as variant: google/gemma-4-26B-A4B-it:mtp
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-multilang-ultra:multi-label
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: TomoroAI/tomoro-colqwen3-embed-4b:muvera
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'compact' as variant: TomoroAI/tomoro-colqwen3-embed-4b:compact
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-instruct-base-v1.0:multi-label
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'markdown' as variant: lightonai/LightOnOCR-3-0.8B:markdown
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'transformers' as variant: lightonai/LightOnOCR-3-0.8B:transformers
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: jinaai/jina-embeddings-v2-base-de:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: intfloat/multilingual-e5-large-instruct:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: intfloat/e5-base-v2:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: mixedbread-ai/mxbai-colbert-large-v1:muvera
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: vidore/colqwen2.5-v0.2:muvera
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: topk-io/topk-embed-v1-small:muvera
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'smve' as variant: topk-io/topk-embed-v1-small:smve
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: lightonai/Reason-ModernColBERT:muvera
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: ibm-granite/granite-embedding-small-english-r2:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'no-spec' as variant: Qwen/Qwen3.5-122B-A10B-FP8:no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: jinaai/jina-embeddings-v2-base-en:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-base-v1.0-lw:multi-label
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'small-a' as variant: sie-fake:small-a
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'small-b' as variant: sie-fake:small-b
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'slow-load' as variant: sie-fake:slow-load
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'oom-3rd' as variant: sie-fake:oom-3rd
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'chat' as variant: sie-fake:chat
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'a100-40gb' as variant: ibm-granite/granite-guardian-3.0-2b:a100-40gb
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'sentence_transformer' as variant: prithivida/Splade_PP_en_v2:sentence_transformer
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: prithivida/Splade_PP_en_v2:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: lightonai/GTE-ModernColBERT-v1:muvera
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'long_context' as variant: lightonai/GTE-ModernColBERT-v1:long_context
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: thenlper/gte-base:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: nomic-ai/nomic-embed-text-v1.5:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: Alibaba-NLP/gte-modernbert-base:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'no-spec' as variant: google/gemma-4-E2B-it:no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'thinking' as variant: google/gemma-4-E2B-it:thinking
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'long-context' as variant: google/gemma-4-E2B-it:long-context
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'mtp' as variant: google/gemma-4-E2B-it:mtp
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'aggressive' as variant: sugiv/stablebridge-pruner-highlighter:aggressive
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'conservative' as variant: sugiv/stablebridge-pruner-highlighter:conservative
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'graphs' as variant: convaiinnovations/laya:graphs
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'a100-40gb' as variant: Qwen/Qwen3Guard-Gen-4B:a100-40gb
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-instruct-large-v1.0:multi-label
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: answerdotai/answerai-colbert-small-v1:muvera
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'long-context' as variant: defog/sqlcoder-7b-2:long-context
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'sentence_transformer' as variant: intfloat/multilingual-e5-large:sentence_transformer
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: intfloat/multilingual-e5-large:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'sdpa' as variant: knowledgator/modern-gliner-bi-base-v1.0:sdpa
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'ocr' as variant: docling:ocr
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: topk-io/topk-embed-v1-xsmall:muvera
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'smve' as variant: topk-io/topk-embed-v1-xsmall:smve
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'graphs' as variant: convaiinnovations/laya-typed-decisions:graphs
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'sentence_transformer' as variant: nomic-ai/nomic-embed-text-v2-moe:sentence_transformer
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-edge-v3.0:multi-label
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'transformers' as variant: xiaomi-research/Xiaomi-OCR-0:transformers
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-modern-large-v3.0:multi-label
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'rtx-pro-6000' as variant: Qwen/Qwen3-VL-8B-Instruct:rtx-pro-6000
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'no-spec' as variant: Qwen/Qwen3-VL-8B-Instruct:no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: nvidia/nemotron-colembed-vl-4b-v2:muvera
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: Alibaba-NLP/gte-multilingual-base:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'fast' as variant: Qwen/Qwen3-Reranker-4B:fast
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/opir-multitask-multilang-v1.0:multi-label
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: BAAI/bge-small-zh-v1.5:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'a100-40gb' as variant: Qwen/Qwen3-0.6B:a100-40gb
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100' as variant: Qwen/Qwen3-0.6B:h100
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'thinking' as variant: Qwen/Qwen3-0.6B:thinking
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'long-context' as variant: Qwen/Qwen3-0.6B:long-context
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'fast' as variant: Qwen/Qwen3-Reranker-0.6B:fast
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'flash' as variant: Qwen/Qwen3-Embedding-8B:flash
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: intfloat/e5-small-v2:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: vidore/colSmol-256M:muvera
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: thenlper/gte-large:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: nvidia/llama-nemoretriever-colembed-3b-v1:muvera
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'no-spec' as variant: google/gemma-4-E4B-it:no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'thinking' as variant: google/gemma-4-E4B-it:thinking
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'long-context' as variant: google/gemma-4-E4B-it:long-context
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'mtp' as variant: google/gemma-4-E4B-it:mtp
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'graphs' as variant: convaiinnovations/laya-multilingual:graphs
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100' as variant: nvidia/NV-Embed-v2:h100
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-fp8' as variant: Qwen/Qwen3.6-35B-A3B:h100-fp8
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'thinking' as variant: Qwen/Qwen3.6-35B-A3B:thinking
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'long-context' as variant: Qwen/Qwen3.6-35B-A3B:long-context
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'long-context-thinking' as variant: Qwen/Qwen3.6-35B-A3B:long-context-thinking
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-256k' as variant: Qwen/Qwen3.6-35B-A3B:h100-256k
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-256k-thinking' as variant: Qwen/Qwen3.6-35B-A3B:h100-256k-thinking
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: ibm-granite/granite-embedding-english-r2:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: thenlper/gte-small:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: jinaai/jina-embeddings-v2-base-es:candle
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-base-v3.0:multi-label
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'no-spec' as variant: Qwen/Qwen3.8-27B-FP8:no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-256k' as variant: Qwen/Qwen3.8-27B-FP8:h100-256k
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-256k-no-spec' as variant: Qwen/Qwen3.8-27B-FP8:h100-256k-no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-256k-batch' as variant: Qwen/Qwen3.8-27B-FP8:h100-256k-batch
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-256k-batch-no-spec' as variant: Qwen/Qwen3.8-27B-FP8:h100-256k-batch-no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-256k-thinking' as variant: Qwen/Qwen3.8-27B-FP8:h100-256k-thinking
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h100-256k-thinking-no-spec' as variant: Qwen/Qwen3.8-27B-FP8:h100-256k-thinking-no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'thinking' as variant: Qwen/Qwen3.8-27B-FP8:thinking
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h200-256k' as variant: Qwen/Qwen3.8-27B-FP8:h200-256k
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'h200-256k-no-spec' as variant: Qwen/Qwen3.8-27B-FP8:h200-256k-no-spec
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'rtx-pro-6000-256k' as variant: Qwen/Qwen3.8-27B-FP8:rtx-pro-6000-256k
+16:15:02 INFO     sie_server.core.loader: Expanded profile 'rtx-pro-6000-256k-no-spec' as variant: Qwen/Qwen3.8-27B-FP8:rtx-pro-6000-256k-no-spec
+Starting SIE server on 127.0.0.1:18080
+Models directory: <PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/sie_server/models
+Device: cpu
+INFO:     Started server process [57717]
+INFO:     Waiting for application startup.
+16:15:02 INFO     sie_server.app.app_factory: torch threads: 5 (default; cpu_count=11)
+16:15:02 INFO     sie_server.app.app_factory: lifespan.stage tracing elapsed_s=0.000
+16:15:02 INFO     sie_server.app.app_factory: lifespan.stage metrics elapsed_s=0.000
+16:15:02 INFO     sie_server.app.app_factory: lifespan.stage nvml elapsed_s=0.000
+16:15:02 INFO     sie_server.observability.telemetry: telemetry: on (default)
+16:15:02 WARNING  sie_server.observability.telemetry: Anonymous usage telemetry is on by default. From 0.13.0 it is off unless SIE_TELEMETRY_ENABLED=1. Set SIE_TELEMETRY_ENABLED=1 to keep sending it, or SIE_TELEMETRY_DISABLED=1 to stop now. What is sent: https://github.com/superlinked/sie#telemetry
+16:15:02 INFO     sie_server.app.app_factory: lifespan.stage telemetry elapsed_s=0.009
+16:15:02 INFO     sie_server.core.preprocessor_registry: PreprocessorRegistry initialized with 4 workers
+16:15:02 INFO     sie_server.core.postprocessor_registry: PostprocessorRegistry initialized with shared CPU pool
+16:15:02 INFO     sie_server.core.registry: Disk cache manager enabled (threshold=85%, cache_dir=<PROJECT>/.hf-cache/hub)
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliner-pii-large-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-instruct-edge-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: vidore/colpali-v1.3-hf
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: ibm-granite/granite-embedding-97m-multilingual-r2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/opir-edge-multilang-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3-VL-Reranker-2B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: BAAI/bge-m3
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3.6-27B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-large-v1.0-lw
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: IDEA-Research/grounding-dino-tiny
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qdrant/splade-ecommerce-esci
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: baselabs/elephant-1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-multilang-mini
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3-4B-Instruct-2507
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: urchade/gliner_multi-v2.1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/opir-multitask-large-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: VAGOsolutions/SauerkrautLM-MoEdernColBERT-115M
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: topk-io/Iso-ModernColBERT
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3Guard-Gen-0.6B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: cross-encoder/ms-marco-MiniLM-L-12-v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: jinaai/jina-colbert-v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: BAAI/bge-reranker-base
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: fastino/gliner2.5-small-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: naver/splade-v3
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: sentence-transformers/all-MiniLM-L6-v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: nvidia/parakeet-tdt-0.6b-v3
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/owlv2-base-patch16-ensemble
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: lightonai/LightOnOCR-2-1B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: jinaai/jina-embeddings-v2-base-zh
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: openai/privacy-filter
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-large-v3.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: WhereIsAI/UAE-Large-V1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: vllm-sr/d3-ultra
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: microsoft/Florence-2-base-ft
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: BAAI/bge-large-en-v1.5
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: BAAI/bge-base-en-v1.5
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: fastino/gliner2.5-base-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Snowflake/snowflake-arctic-embed-l-v2.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Alibaba-NLP/gte-Qwen2-1.5B-instruct
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: colbert-ir/colbertv2.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: mixedbread-ai/mxbai-edge-colbert-v0-32m
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3-Embedding-0.6B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: zai-org/GLM-OCR
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-modern-base-v3.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: lightonai/LightOnOCR-3-1B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-large-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: NovaSearch/stella_en_1.5B_v5
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: facebook/bart-large-mnli
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3-Embedding-4B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Alibaba-NLP/gte-Qwen2-7B-instruct
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/owlv2-large-patch14-ensemble
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Alibaba-NLP/gte-reranker-modernbert-base
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: mixedbread-ai/mxbai-embed-large-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: jinaai/jina-embeddings-v2-small-en
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: MoritzLaurer/ModernBERT-base-zeroshot-v2.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: answerdotai/ModernBERT-large
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: fastino/gliner2-base-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: meta-models/Muse-Glimmer-30B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-multilang-edge
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: urchade/gliner_small-v2.1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: mixedbread-ai/mxbai-rerank-large-v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: jinaai/jina-embeddings-v2-base-code
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: tencent/Hy-MT2-1.8B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3.5-4B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: nomic-ai/modernbert-embed-base
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: urchade/gliner_multi_pii-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: laion/CLIP-ViT-H-14-laion2B-s32B-b79K
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: answerdotai/ModernBERT-base
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: lightonai/LightOnOCR-3-4B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: BAAI/bge-small-en-v1.5
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: PaddlePaddle/PaddleOCR-VL-1.5
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: NovaSearch/stella_en_400M_v5
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: cross-encoder/ms-marco-MiniLM-L-6-v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: baselabs/joey-1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/gemma-4-31B-it
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: intfloat/e5-large-v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/gemma-4-26B-A4B-it
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-small-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: microsoft/Florence-2-large
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-multilang-ultra
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: TomoroAI/tomoro-colqwen3-embed-4b
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/siglip2-base-patch16-224
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-instruct-base-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliformer-large-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: mixedbread-ai/mxbai-rerank-base-v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: BAAI/bge-reranker-large
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/siglip-base-patch16-256
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: urchade/gliner_large-v2.1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: lightonai/LightOnOCR-3-0.8B
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: MoritzLaurer/deberta-v3-large-zeroshot-v2.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: perplexity-ai/pplx-decider-v1.2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: jinaai/jina-embeddings-v2-base-de
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: intfloat/multilingual-e5-large-instruct
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: NeuML/gliner-bert-tiny
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliner-pii-small-v1.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: intfloat/e5-base-v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Snowflake/snowflake-arctic-embed-m-v2.0
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: ibm-granite/granite-embedding-30m-sparse
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: mixedbread-ai/mxbai-colbert-large-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: baselabs/mammoth-1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: vidore/colqwen2.5-v0.2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: cross-encoder/nli-deberta-v3-base
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/madlad400-3b-mt
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: topk-io/topk-embed-v1-small
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: lightonai/Reason-ModernColBERT
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: ibm-granite/granite-embedding-small-english-r2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: google/embeddinggemma-2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: laion/CLIP-ViT-B-32-laion2B-s34B-b79K
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3.5-122B-A10B-FP8
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: jinaai/jina-embeddings-v2-base-en
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: gliner-community/gliner_medium-v2.5
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-base-v1.0-lw
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: sie-fake
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: ibm-granite/granite-guardian-3.0-2b
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: opensearch-project/opensearch-neural-sparse-encoding-v1
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: prithivida/Splade_PP_en_v2
+16:15:02 INFO     sie_server.core.loader: Loaded config for model: lightonai/GTE-ModernColBERT-v1
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: Ihor/gliner-biomed-large-v1.0
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: ibm-granite/granite-speech-5.0-2b
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: openai/whisper-large-v3-turbo
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: thenlper/gte-base
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: nvidia/llama-embed-nemotron-8b
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: google/siglip-so400m-patch14-384
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: nomic-ai/nomic-embed-text-v1.5
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: Alibaba-NLP/gte-modernbert-base
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: Salesforce/SFR-Embedding-Mistral
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: fastino/gliner2-large-v1
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: Snowflake/snowflake-arctic-embed-s
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: perplexity-ai/pplx-decider-v1.1-27b
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: jinaai/jina-reranker-v2-base-multilingual
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: google/gemma-4-E2B-it
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: naver/v-splade-quality
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: sugiv/stablebridge-pruner-highlighter
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: convaiinnovations/laya
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: openai/clip-vit-large-patch14
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: Marqo/marqo-ecommerce-embeddings-B
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: numind/NuNER_Zero
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3Guard-Gen-4B
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: opensearch-project/opensearch-neural-sparse-encoding-v2-distill
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-instruct-large-v1.0
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: jackboyla/glirel-large-v0
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: BAAI/bge-reranker-v2-m3
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: answerdotai/answerai-colbert-small-v1
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: defog/sqlcoder-7b-2
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: intfloat/multilingual-e5-large
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: google/siglip2-so400m-patch14-384
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: knowledgator/modern-gliner-bi-base-v1.0
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: docling
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: topk-io/topk-embed-v1-xsmall
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3-VL-Embedding-2B
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliformer-base-v1
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: mynkchaudhry/Florence-2-FT-DocVQA
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: convaiinnovations/laya-typed-decisions
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliner-pii-base-v1.0
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: EmergentMethods/gliner_large_news-v2.1
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: nomic-ai/nomic-embed-text-v2-moe
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: opendatalab/MinerU2.5-Pro-2604-1.2B
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: IDEA-Research/grounding-dino-base
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: MoritzLaurer/deberta-v3-base-zeroshot-v2.0
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: PelaAI/KnowLine-4B-Gen5.5
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-edge-v3.0
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: tencent/R3-rerank-0.6b
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: gliner-community/gliner_large-v2.5
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: fastino/GLiNER2.5-multi-Decide
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: xiaomi-research/Xiaomi-OCR-0
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: opensearch-project/opensearch-neural-sparse-encoding-doc-v3-gte
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliner-relex-large-v1.0
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliner-bi-base-v2.0
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliner-bi-small-v2.0
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-modern-large-v3.0
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3-VL-8B-Instruct
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: google/embeddinggemma-300m
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: nvidia/nemotron-colembed-vl-4b-v2
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: Alibaba-NLP/gte-multilingual-base
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: intfloat/multilingual-e5-small
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: urchade/gliner_medium-v2.1
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: google/siglip-so400m-patch14-224
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3-Reranker-4B
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: knowledgator/opir-multitask-multilang-v1.0
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: BAAI/bge-small-zh-v1.5
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3-0.6B
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3-Reranker-0.6B
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: opensearch-project/opensearch-neural-sparse-encoding-doc-v2-distill
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: gliner-community/gliner_small-v2.5
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: Salesforce/SFR-Embedding-2_R
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: superlinked/pii-redact
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: fastino/GLiNER2.5-Decide
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: microsoft/Florence-2-base
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-base-v1.0
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: opensearch-project/opensearch-neural-sparse-encoding-doc-v2-mini
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3-Embedding-8B
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: intfloat/e5-small-v2
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: GritLM/GritLM-7B
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: vidore/colSmol-256M
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: intfloat/e5-mistral-7b-instruct
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliner-bi-large-v2.0
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: thenlper/gte-large
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: fastino/gliguard-LLMGuardrails-300M
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: vllm-sr/d3-mini
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: facebook/sam3
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: rasyosef/splade-mini
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: fastino/gliner2-privacy-filter-PII-multi
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliner-bi-edge-v2.0
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: tencent/R3-embedding-0.6b
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: nvidia/llama-nemoretriever-colembed-3b-v1
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: opensearch-project/opensearch-neural-sparse-encoding-doc-v3-distill
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: google/gemma-4-E4B-it
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: naver-clova-ix/donut-base-finetuned-cord-v2
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: convaiinnovations/laya-multilingual
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: nvidia/NV-Embed-v2
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: PelaAI/KnowLine-31B-Gen1
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: lightonai/mLateOn
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: naver-clova-ix/donut-base-finetuned-docvqa
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: zeroentropy/zerank-2-reranker
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: zai-org/GLM-5.3-Flash
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: openai/clip-vit-base-patch32
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3.6-35B-A3B
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: ibm-granite/granite-embedding-english-r2
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: Marqo/marqo-fashionSigLIP
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliner-pii-edge-v1.0
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: perplexity-ai/pplx-decider-flash-v1.2
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: thenlper/gte-small
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: Linq-AI-Research/Linq-Embed-Mistral
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: jinaai/jina-embeddings-v2-base-es
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: naver/splade-cocondenser-selfdistil
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: knowledgator/gliclass-base-v3.0
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: knowledgator/opir-edge-v1.0
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: google/translategemma-4b-it
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: fastino/GLiNER2.5-Decide-1B
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: Qwen/Qwen3.8-27B-FP8
+16:15:03 INFO     sie_server.core.loader: Loaded config for model: numind/NuNER_Zero-span
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-instruct-edge-v1.0:multi-label
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: vidore/colpali-v1.3-hf:muvera
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'dense' as variant: BAAI/bge-m3:dense
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'sparse' as variant: BAAI/bge-m3:sparse
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'multivector' as variant: BAAI/bge-m3:multivector
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: BAAI/bge-m3:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'banking' as variant: BAAI/bge-m3:banking
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'medical-vn' as variant: BAAI/bge-m3:medical-vn
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'bge_m3_flag' as variant: BAAI/bge-m3:bge_m3_flag
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100' as variant: Qwen/Qwen3.6-27B:h100
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-fp8' as variant: Qwen/Qwen3.6-27B:h100-fp8
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'rtx-pro-6000' as variant: Qwen/Qwen3.6-27B:rtx-pro-6000
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'long-context' as variant: Qwen/Qwen3.6-27B:long-context
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'long-context-no-spec' as variant: Qwen/Qwen3.6-27B:long-context-no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'long-context-thinking' as variant: Qwen/Qwen3.6-27B:long-context-thinking
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'long-context-thinking-no-spec' as variant: Qwen/Qwen3.6-27B:long-context-thinking-no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-256k' as variant: Qwen/Qwen3.6-27B:h100-256k
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-256k-thinking' as variant: Qwen/Qwen3.6-27B:h100-256k-thinking
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'thinking' as variant: Qwen/Qwen3.6-27B:thinking
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'batch' as variant: Qwen/Qwen3.6-27B:batch
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'no-spec' as variant: Qwen/Qwen3.6-27B:no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-large-v1.0-lw:multi-label
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-multilang-mini:multi-label
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'a100-40gb' as variant: Qwen/Qwen3-4B-Instruct-2507:a100-40gb
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100' as variant: Qwen/Qwen3-4B-Instruct-2507:h100
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/opir-multitask-large-v1.0:multi-label
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: topk-io/Iso-ModernColBERT:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: topk-io/Iso-ModernColBERT:muvera
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'smve' as variant: topk-io/Iso-ModernColBERT:smve
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'long_context' as variant: topk-io/Iso-ModernColBERT:long_context
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'a100-40gb' as variant: Qwen/Qwen3Guard-Gen-0.6B:a100-40gb
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: jinaai/jina-colbert-v2:muvera
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: sentence-transformers/all-MiniLM-L6-v2:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'transformers' as variant: lightonai/LightOnOCR-2-1B:transformers
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: jinaai/jina-embeddings-v2-base-zh:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: WhereIsAI/UAE-Large-V1:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: BAAI/bge-large-en-v1.5:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: BAAI/bge-base-en-v1.5:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: Snowflake/snowflake-arctic-embed-l-v2.0:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: colbert-ir/colbertv2.0:muvera
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: mixedbread-ai/mxbai-edge-colbert-v0-32m:muvera
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'flash' as variant: Qwen/Qwen3-Embedding-0.6B:flash
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'transformers' as variant: zai-org/GLM-OCR:transformers
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-modern-base-v3.0:multi-label
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'markdown' as variant: lightonai/LightOnOCR-3-1B:markdown
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'flash' as variant: Qwen/Qwen3-Embedding-4B:flash
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: mixedbread-ai/mxbai-embed-large-v1:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: jinaai/jina-embeddings-v2-small-en:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: answerdotai/ModernBERT-large:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-128k' as variant: meta-models/Muse-Glimmer-30B:h100-128k
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-multilang-edge:multi-label
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: jinaai/jina-embeddings-v2-base-code:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'a100-40gb' as variant: Qwen/Qwen3.5-4B:a100-40gb
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'thinking' as variant: Qwen/Qwen3.5-4B:thinking
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'long-context' as variant: Qwen/Qwen3.5-4B:long-context
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'l4-smoke' as variant: Qwen/Qwen3.5-4B:l4-smoke
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100' as variant: Qwen/Qwen3.5-4B:h100
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'no-spec' as variant: Qwen/Qwen3.5-4B:no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'default-no-admission' as variant: Qwen/Qwen3.5-4B:default-no-admission
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: nomic-ai/modernbert-embed-base:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: answerdotai/ModernBERT-base:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'us-regulatory' as variant: answerdotai/ModernBERT-base:us-regulatory
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'markdown' as variant: lightonai/LightOnOCR-3-4B:markdown
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'transformers' as variant: lightonai/LightOnOCR-3-4B:transformers
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: BAAI/bge-small-en-v1.5:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'transformers' as variant: PaddlePaddle/PaddleOCR-VL-1.5:transformers
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'no-spec' as variant: google/gemma-4-31B-it:no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-fp8' as variant: google/gemma-4-31B-it:h100-fp8
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'thinking' as variant: google/gemma-4-31B-it:thinking
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'long-context' as variant: google/gemma-4-31B-it:long-context
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'long-context-no-spec' as variant: google/gemma-4-31B-it:long-context-no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'long-context-thinking' as variant: google/gemma-4-31B-it:long-context-thinking
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'long-context-thinking-no-spec' as variant: google/gemma-4-31B-it:long-context-thinking-no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h200-256k' as variant: google/gemma-4-31B-it:h200-256k
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h200-256k-thinking' as variant: google/gemma-4-31B-it:h200-256k-thinking
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-96k' as variant: google/gemma-4-31B-it:h100-96k
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-96k-no-spec' as variant: google/gemma-4-31B-it:h100-96k-no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-96k-thinking' as variant: google/gemma-4-31B-it:h100-96k-thinking
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-96k-thinking-no-spec' as variant: google/gemma-4-31B-it:h100-96k-thinking-no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-96k-hires' as variant: google/gemma-4-31B-it:h100-96k-hires
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-96k-hires-no-spec' as variant: google/gemma-4-31B-it:h100-96k-hires-no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-96k-hires-out8k' as variant: google/gemma-4-31B-it:h100-96k-hires-out8k
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-96k-hires-out8k-no-spec' as variant: google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-96k-hires-thinking-no-spec' as variant: google/gemma-4-31B-it:h100-96k-hires-thinking-no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-96k-hires-thinking-budget512-no-spec' as variant: google/gemma-4-31B-it:h100-96k-hires-thinking-budget512-no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: intfloat/e5-large-v2:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'no-spec' as variant: google/gemma-4-26B-A4B-it:no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'thinking' as variant: google/gemma-4-26B-A4B-it:thinking
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'long-context' as variant: google/gemma-4-26B-A4B-it:long-context
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'mtp' as variant: google/gemma-4-26B-A4B-it:mtp
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-multilang-ultra:multi-label
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: TomoroAI/tomoro-colqwen3-embed-4b:muvera
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'compact' as variant: TomoroAI/tomoro-colqwen3-embed-4b:compact
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-instruct-base-v1.0:multi-label
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'markdown' as variant: lightonai/LightOnOCR-3-0.8B:markdown
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'transformers' as variant: lightonai/LightOnOCR-3-0.8B:transformers
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: jinaai/jina-embeddings-v2-base-de:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: intfloat/multilingual-e5-large-instruct:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: intfloat/e5-base-v2:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: mixedbread-ai/mxbai-colbert-large-v1:muvera
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: vidore/colqwen2.5-v0.2:muvera
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: topk-io/topk-embed-v1-small:muvera
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'smve' as variant: topk-io/topk-embed-v1-small:smve
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: lightonai/Reason-ModernColBERT:muvera
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: ibm-granite/granite-embedding-small-english-r2:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'no-spec' as variant: Qwen/Qwen3.5-122B-A10B-FP8:no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: jinaai/jina-embeddings-v2-base-en:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-base-v1.0-lw:multi-label
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'small-a' as variant: sie-fake:small-a
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'small-b' as variant: sie-fake:small-b
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'slow-load' as variant: sie-fake:slow-load
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'oom-3rd' as variant: sie-fake:oom-3rd
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'chat' as variant: sie-fake:chat
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'a100-40gb' as variant: ibm-granite/granite-guardian-3.0-2b:a100-40gb
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'sentence_transformer' as variant: prithivida/Splade_PP_en_v2:sentence_transformer
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: prithivida/Splade_PP_en_v2:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: lightonai/GTE-ModernColBERT-v1:muvera
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'long_context' as variant: lightonai/GTE-ModernColBERT-v1:long_context
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: thenlper/gte-base:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: nomic-ai/nomic-embed-text-v1.5:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: Alibaba-NLP/gte-modernbert-base:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'no-spec' as variant: google/gemma-4-E2B-it:no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'thinking' as variant: google/gemma-4-E2B-it:thinking
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'long-context' as variant: google/gemma-4-E2B-it:long-context
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'mtp' as variant: google/gemma-4-E2B-it:mtp
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'aggressive' as variant: sugiv/stablebridge-pruner-highlighter:aggressive
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'conservative' as variant: sugiv/stablebridge-pruner-highlighter:conservative
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'graphs' as variant: convaiinnovations/laya:graphs
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'a100-40gb' as variant: Qwen/Qwen3Guard-Gen-4B:a100-40gb
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-instruct-large-v1.0:multi-label
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: answerdotai/answerai-colbert-small-v1:muvera
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'long-context' as variant: defog/sqlcoder-7b-2:long-context
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'sentence_transformer' as variant: intfloat/multilingual-e5-large:sentence_transformer
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: intfloat/multilingual-e5-large:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'sdpa' as variant: knowledgator/modern-gliner-bi-base-v1.0:sdpa
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'ocr' as variant: docling:ocr
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: topk-io/topk-embed-v1-xsmall:muvera
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'smve' as variant: topk-io/topk-embed-v1-xsmall:smve
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'graphs' as variant: convaiinnovations/laya-typed-decisions:graphs
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'sentence_transformer' as variant: nomic-ai/nomic-embed-text-v2-moe:sentence_transformer
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-edge-v3.0:multi-label
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'transformers' as variant: xiaomi-research/Xiaomi-OCR-0:transformers
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-modern-large-v3.0:multi-label
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'rtx-pro-6000' as variant: Qwen/Qwen3-VL-8B-Instruct:rtx-pro-6000
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'no-spec' as variant: Qwen/Qwen3-VL-8B-Instruct:no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: nvidia/nemotron-colembed-vl-4b-v2:muvera
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: Alibaba-NLP/gte-multilingual-base:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'fast' as variant: Qwen/Qwen3-Reranker-4B:fast
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/opir-multitask-multilang-v1.0:multi-label
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: BAAI/bge-small-zh-v1.5:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'a100-40gb' as variant: Qwen/Qwen3-0.6B:a100-40gb
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100' as variant: Qwen/Qwen3-0.6B:h100
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'thinking' as variant: Qwen/Qwen3-0.6B:thinking
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'long-context' as variant: Qwen/Qwen3-0.6B:long-context
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'fast' as variant: Qwen/Qwen3-Reranker-0.6B:fast
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'flash' as variant: Qwen/Qwen3-Embedding-8B:flash
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: intfloat/e5-small-v2:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: vidore/colSmol-256M:muvera
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: thenlper/gte-large:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'muvera' as variant: nvidia/llama-nemoretriever-colembed-3b-v1:muvera
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'no-spec' as variant: google/gemma-4-E4B-it:no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'thinking' as variant: google/gemma-4-E4B-it:thinking
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'long-context' as variant: google/gemma-4-E4B-it:long-context
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'mtp' as variant: google/gemma-4-E4B-it:mtp
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'graphs' as variant: convaiinnovations/laya-multilingual:graphs
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100' as variant: nvidia/NV-Embed-v2:h100
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-fp8' as variant: Qwen/Qwen3.6-35B-A3B:h100-fp8
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'thinking' as variant: Qwen/Qwen3.6-35B-A3B:thinking
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'long-context' as variant: Qwen/Qwen3.6-35B-A3B:long-context
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'long-context-thinking' as variant: Qwen/Qwen3.6-35B-A3B:long-context-thinking
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-256k' as variant: Qwen/Qwen3.6-35B-A3B:h100-256k
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-256k-thinking' as variant: Qwen/Qwen3.6-35B-A3B:h100-256k-thinking
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: ibm-granite/granite-embedding-english-r2:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: thenlper/gte-small:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'candle' as variant: jinaai/jina-embeddings-v2-base-es:candle
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'multi-label' as variant: knowledgator/gliclass-base-v3.0:multi-label
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'no-spec' as variant: Qwen/Qwen3.8-27B-FP8:no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-256k' as variant: Qwen/Qwen3.8-27B-FP8:h100-256k
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-256k-no-spec' as variant: Qwen/Qwen3.8-27B-FP8:h100-256k-no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-256k-batch' as variant: Qwen/Qwen3.8-27B-FP8:h100-256k-batch
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-256k-batch-no-spec' as variant: Qwen/Qwen3.8-27B-FP8:h100-256k-batch-no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-256k-thinking' as variant: Qwen/Qwen3.8-27B-FP8:h100-256k-thinking
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h100-256k-thinking-no-spec' as variant: Qwen/Qwen3.8-27B-FP8:h100-256k-thinking-no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'thinking' as variant: Qwen/Qwen3.8-27B-FP8:thinking
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h200-256k' as variant: Qwen/Qwen3.8-27B-FP8:h200-256k
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'h200-256k-no-spec' as variant: Qwen/Qwen3.8-27B-FP8:h200-256k-no-spec
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'rtx-pro-6000-256k' as variant: Qwen/Qwen3.8-27B-FP8:rtx-pro-6000-256k
+16:15:03 INFO     sie_server.core.loader: Expanded profile 'rtx-pro-6000-256k-no-spec' as variant: Qwen/Qwen3.8-27B-FP8:rtx-pro-6000-256k-no-spec
+16:15:03 INFO     sie_server.core.registry: Model filter applied: 1/403 models available
+16:15:03 INFO     sie_server.core.registry: Initializing model registry from <PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/sie_server/models
+16:15:03 INFO     sie_server.core.registry: Found 1 models
+16:15:03 INFO     sie_server.core.registry: Memory monitor started (interval=1.0s, threshold=95%)
+16:15:03 INFO     sie_server.core.hot_reload: Starting hot reloader on <PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/sie_server/models
+16:15:03 INFO     sie_server.core.watcher: Starting file watcher on <PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/sie_server/models
+16:15:03 INFO     sie_server.core.watcher: File watcher started
+16:15:03 INFO     sie_server.core.hot_reload: Hot reloader started
+16:15:03 INFO     sie_server.app.app_factory: lifespan.stage preload_models elapsed_s=0.000
+16:15:03 INFO     sie_server.app.app_factory: lifespan.stage load_pinned_models elapsed_s=0.000
+16:15:03 INFO     sie_server.app.app_factory: lifespan.stage model_registry elapsed_s=0.362
+16:15:03 INFO     sie_server.core.registry: Memory monitor stopped
+16:15:03 INFO     sie_server.core.hot_reload: Stopping hot reloader
+16:15:03 INFO     sie_server.core.watcher: Stopping file watcher
+16:15:03 INFO     sie_server.core.watcher: File watcher stopped
+16:15:03 INFO     sie_server.core.hot_reload: Hot reloader stopped
+16:15:03 INFO     sie_server.app.app_factory: Shutting down, unloading models
+ERROR:    Traceback (most recent call last):
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/starlette/routing.py", line 661, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/fastapi/routing.py", line 257, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/fastapi/routing.py", line 257, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/fastapi/routing.py", line 257, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/fastapi/routing.py", line 257, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/fastapi/routing.py", line 257, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/fastapi/routing.py", line 257, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/fastapi/routing.py", line 257, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/fastapi/routing.py", line 257, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/fastapi/routing.py", line 257, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/fastapi/routing.py", line 257, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/fastapi/routing.py", line 257, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/fastapi/routing.py", line 257, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/fastapi/routing.py", line 257, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/fastapi/routing.py", line 257, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/fastapi/routing.py", line 257, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/fastapi/routing.py", line 257, in merged_lifespan
+    async with original_context(app) as maybe_original_state:
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/sie_server/app/app_factory.py", line 178, in lifespan
+    _timed_stage("ipc_server", cls._ipc_server(registry)) as ipc_server,
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/sie_server/app/app_factory.py", line 83, in _timed_stage
+    async with cm as value:
+               ^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/sie_server/app/app_factory.py", line 270, in _ipc_server
+    await server.start()
+  File "<PROJECT>/artifacts/stage4/fresh-env/lib/python3.12/site-packages/sie_server/ipc_server.py", line 313, in start
+    self._server = await asyncio.start_unix_server(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/streams.py", line 113, in start_unix_server
+    return await loop.create_unix_server(factory, path, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "uvloop/loop.pyx", line 2193, in create_unix_server
+  File "uvloop/loop.pyx", line 2184, in uvloop.loop.Loop.create_unix_server
+OSError: AF_UNIX path too long
+
+ERROR:    Application startup failed. Exiting.

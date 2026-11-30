@@ -1,0 +1,99 @@
+{
+  "artifacts": {
+    "commit.json": {
+      "bytes": 12934,
+      "path": "commit.json",
+      "sha256": "052e3a121be42ef8575339e006e9f16037269d5fac96a0c3c233a1575e3d4e22"
+    },
+    "job.json": {
+      "bytes": 3926,
+      "path": "job.json",
+      "sha256": "31b70b11767731ce1a8e2729ef0fd7a4d6e67624368dd21fa0dcfaa3dc2117ba"
+    },
+    "job.log": {
+      "bytes": 228048,
+      "path": "job.log",
+      "sha256": "fb7c67aafa5282bd77739c51710a0dc0645edd74d6de18013af0263d019acb6d"
+    },
+    "provenance.json": {
+      "bytes": 1655,
+      "path": "provenance.json",
+      "sha256": "86e528a54258caa493d3ea02487aa8469eaffc5c560c04747b71efc8d5c539d4"
+    },
+    "requirements.txt": {
+      "bytes": 410,
+      "path": "requirements.txt",
+      "sha256": "4705facc71bbd320128e0fed45c50d332588eeab4bb95319f3fe3378c73b502e"
+    },
+    "run.json": {
+      "bytes": 14082,
+      "path": "run.json",
+      "sha256": "04980de5ecba3ab28cacea2b5faa190efc9f08d6edf5a9393a15d0d8e8246149"
+    },
+    "source.tar.gz": {
+      "bytes": 1796555,
+      "path": "source.tar.gz",
+      "sha256": "192260e1ce0a3ffeefc61c56296752be2730a504627a148fe0e677f6ee6e9229"
+    }
+  },
+  "checkout_proof": {
+    "command_line": 416,
+    "sha": "c484767c1180c3394b5f86c74a72a9a672544dc7",
+    "sha_line": 417
+  },
+  "checkout_sha": "c484767c1180c3394b5f86c74a72a9a672544dc7",
+  "completed_at": "2026-11-16T19:18:31Z",
+  "environment": {
+    "dependencies": "argcomplete==3.7.2,attrs==26.1.0,certifi==2026.10.23,charset-normalizer==3.5.2,coverage==7.17.3,elementpath==5.1.4,execnet==2.1.2,hypothesis==6.170.15,idna==3.20,iniconfig==2.3.1,mock==5.2.0,numpy==2.5.5,packaging==26.3,pexpect==4.9.0,pluggy==1.7.0,ptyprocess==0.7.0,pygments==2.21.0,pytest @ file:///home/runner/work/pytest/pytest/dist/pytest-10.0.0.dev37+gc484767c1.tar.gz,pytest-xdist==3.8.0,pyyaml==6.0.3,requests==2.34.2,setuptools==84.2.1,sortedcontainers==2.4.0,urllib3==2.8.0,xmlschema==4.3.2",
+    "dependencies_line": 636,
+    "os": [
+      "Ubuntu",
+      "26.04.1",
+      "LTS"
+    ],
+    "runner_image": "Image: ubuntu-26.04",
+    "runner_image_version": "Version: 20261111.196.1",
+    "session": "platform linux -- Python 3.12.16, pytest-10.0.0.dev37+gc484767c1, pluggy-1.7.0"
+  },
+  "expected_failures": [
+    {
+      "exception": "ValueError",
+      "line": 1981,
+      "message": "ValueError: Pytest terminal summary report not found. Plugins that modify pytest's terminal output can break outcome parsing. Disable the plugin for the test run, for example with `-p no:<plugin>`, or disable plugin autoloading with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`.",
+      "test": "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[P-passed--pass]"
+    },
+    {
+      "exception": "ValueError",
+      "line": 1982,
+      "message": "ValueError: Pytest terminal summary report not found. Plugins that modify pytest's terminal output can break outcome parsing. Disable the plugin for the test run, for example with `-p no:<plugin>`, or disable plugin autoloading with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`.",
+      "test": "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[X-xpassed-@pytest.mark.xfail(strict=False)-pass]"
+    },
+    {
+      "exception": "ValueError",
+      "line": 1983,
+      "message": "ValueError: Pytest terminal summary report not found. Plugins that modify pytest's terminal output can break outcome parsing. Disable the plugin for the test run, for example with `-p no:<plugin>`, or disable plugin autoloading with `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`.",
+      "test": "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[f-failed--assert False]"
+    }
+  ],
+  "id": "pytest-terminal",
+  "job_id": 133540852701,
+  "job_name": "build (ubuntu-py312)",
+  "job_url": "https://github.com/pytest-dev/pytest/actions/runs/43936006727/job/133540852701",
+  "origin": "authentic_upstream_ci",
+  "repository": "https://github.com/pytest-dev/pytest",
+  "reproduction": {
+    "comparison": "single-incident replay; no base/head accuracy claim",
+    "environment_limit": "Upstream Ubuntu GitHub runner differs from the disposable Docker image.",
+    "selectors": [
+      "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[P-passed--pass]",
+      "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[X-xpassed-@pytest.mark.xfail(strict=False)-pass]",
+      "testing/test_terminal.py::test_teardown_output_summary_scans_reports_linearly[f-failed--assert False]"
+    ],
+    "status_at_capture": "not_run"
+  },
+  "run_head_sha": "58b8dae40e486b3b4c3b826f0ad501d992ab5778",
+  "run_id": 43936006727,
+  "run_url": "https://github.com/pytest-dev/pytest/actions/runs/43936006727",
+  "schema_version": 1,
+  "source_url": "https://codeload.github.com/pytest-dev/pytest/tar.gz/c484767c1180c3394b5f86c74a72a9a672544dc7"
+}

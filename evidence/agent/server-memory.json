@@ -1,0 +1,7 @@
+{
+  "captured_at_utc": "2026-11-30T10:25:48.969415+00:00",
+  "processes": "55068  2512 189200 /opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python\n55130 55068   7296 /opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python\n",
+  "scope": "HTTP server and recursively observed descendants",
+  "units": "rss KiB",
+  "limitation": "Snapshot, not peak or unique physical memory. Shared pages may be counted more than once."
+}

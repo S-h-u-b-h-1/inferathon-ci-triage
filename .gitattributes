@@ -1,0 +1,5 @@
+# Preserve original evidence bytes and their pinned checksums in every checkout.
+cases/real-ci/** -text
+evidence/sie/** -text
+evidence/agent/** -text
+samples/** text eol=lf

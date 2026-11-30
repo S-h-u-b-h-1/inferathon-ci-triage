@@ -1,0 +1,46 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 552B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/8] FROM docker.io/library/python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 7.75MB 0.1s done
+#5 DONE 0.1s
+
+#6 [4/8] COPY source /opt/source
+#6 CACHED
+
+#7 [2/8] COPY requirements.txt /opt/requirements.txt
+#7 CACHED
+
+#8 [3/8] RUN python -m pip install --no-cache-dir -r /opt/requirements.txt
+#8 CACHED
+
+#9 [5/8] RUN python -m pip install --no-cache-dir --no-deps /opt/source
+#9 CACHED
+
+#10 [6/8] COPY runner.py /opt/runner.py
+#10 DONE 0.0s
+
+#11 [7/8] COPY selectors.json /opt/selectors.json
+#11 DONE 0.0s
+
+#12 [8/8] COPY source-manifest.json /opt/source-manifest.json
+#12 DONE 0.0s
+
+#13 exporting to image
+#13 exporting layers done
+#13 writing image sha256:72d3bd459c36f73e48c0a867f1d960675716b86be36091686b3ec016beea6a0b done
+#13 naming to docker.io/library/citriage-stage1-pytest-basetemp:c666c83bfdd9 done
+#13 DONE 0.0s

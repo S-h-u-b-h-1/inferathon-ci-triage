@@ -1,0 +1,39 @@
+{
+  "checkout_proof": {
+    "command_line": 423,
+    "sha": "c666c83bfdd917d3e1e90753350b707e1bfc0825",
+    "sha_line": 424
+  },
+  "checkout_sha": "c666c83bfdd917d3e1e90753350b707e1bfc0825",
+  "checkout_sha_verified": true,
+  "completed_at": "2026-11-29T09:21:18Z",
+  "explicit_pytest_failures": [
+    "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[inprocess]",
+    "testing/test_pytester.py::test_runpytest_keeps_inner_tmp_path_of_earlier_tests[subprocess]"
+  ],
+  "job_conclusion": "failure",
+  "job_id": 141293748803,
+  "job_name": "build (ubuntu-py312)",
+  "job_url": "https://github.com/pytest-dev/pytest/actions/runs/46246153648/job/141293748803",
+  "log_bytes": 156931,
+  "log_sha256": "bdc27e3609e741acfea03552bf7253d15f8c03c2ca5dbb655d5e1a8787b96215",
+  "repo": "pytest-dev/pytest",
+  "run_attempt": 1,
+  "run_conclusion": "failure",
+  "run_head_sha": "b7cd93c1ab3379a242dcd2a52a840eac5eec90b0",
+  "run_id": 46246153648,
+  "run_url": "https://github.com/pytest-dev/pytest/actions/runs/46246153648",
+  "runner_labels": [
+    "ubuntu-latest"
+  ],
+  "runner_name": "GitHub Actions 1000470967",
+  "schema_version": "1",
+  "source": "GitHub Actions REST API",
+  "verification": {
+    "exact_checkout_test_replay": false,
+    "github_metadata_checked": true,
+    "limitation": "No local reproduction occurred. The checkout SHA requires an explicit logged Git command and matching GitHub commit metadata.",
+    "log_checksum_saved": true
+  },
+  "workflow_name": "test"
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1",
+  "description": "Controlled owned fixtures only; no external real CI claim",
+  "cases": [
+    {
+      "id": "owned-shipping",
+      "origin": "controlled",
+      "source_format": "pytest-log",
+      "ci_artifact": {
+        "path": "logs/owned-controlled-shipping.txt",
+        "sha256": "7a12d5aa900ef62b0066d8d9c7b6c492104b503a5561fd18928a2f673093abef"
+      },
+      "history_artifact": {
+        "path": "history/controlled.json",
+        "sha256": "c73cf774115a78f107c34be03c4c0dd081d383c95c27dd337163919e029cc5a2"
+      },
+      "expected_failing_tests": [
+        "tests/test_rules.py::test_shipping"
+      ]
+    },
+    {
+      "id": "owned-surcharge",
+      "origin": "controlled",
+      "source_format": "pytest-log",
+      "ci_artifact": {
+        "path": "logs/owned-controlled-surcharge.txt",
+        "sha256": "cc1322277a5928431392007adde7668b659e6b57ce90354a2159c49a03d72f2c"
+      },
+      "history_artifact": {
+        "path": "history/controlled.json",
+        "sha256": "c73cf774115a78f107c34be03c4c0dd081d383c95c27dd337163919e029cc5a2"
+      },
+      "expected_failing_tests": [
+        "tests/test_rules.py::test_surcharge"
+      ]
+    },
+    {
+      "id": "owned-pickup",
+      "origin": "controlled",
+      "source_format": "pytest-log",
+      "ci_artifact": {
+        "path": "logs/owned-controlled-pickup.txt",
+        "sha256": "1ad47b7dcaffdc798e96cc25d277a8e08d189c64eb748e875a5a2e6b6e647298"
+      },
+      "history_artifact": {
+        "path": "history/controlled.json",
+        "sha256": "c73cf774115a78f107c34be03c4c0dd081d383c95c27dd337163919e029cc5a2"
+      },
+      "expected_failing_tests": [
+        "tests/test_rules.py::test_pickup"
+      ]
+    }
+  ]
+}

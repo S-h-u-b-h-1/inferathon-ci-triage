@@ -1,0 +1,86 @@
+=== CONTROLLED SHIPPING CASE ===
+CI Triage Agent — evidence-backed incident report
+Status: candidates
+1. tests/test_rules.py::test_shipping (tier 4)
+   [historical] OWN-001: owned-controlled-history/shipping | Shipping boundary test: free shipping activates at subtotal 100
+   [observed_current_ci] CI-7a12d5aa900e-001: pytest-log:sha256:7a12d5aa900ef62b0066d8d9c7b6c492104b503a5561fd18928a2f673093abef#L12 | assert False
+SIE used: False
+Verification: reproduced
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________________ test_shipping _________________________________
+
+    def test_shipping():
+>       assert free_shipping(100)
+E       assert False
+E        +  where False = free_shipping(100)
+
+tests/test_rules.py:5: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rules.py::test_shipping - assert False
+1 failed in 0.02s
+
+
+=== CONTROLLED SURCHARGE CASE ===
+CI Triage Agent — evidence-backed incident report
+Status: candidates
+1. tests/test_rules.py::test_surcharge (tier 4)
+   [historical] OWN-002: owned-controlled-history/surcharge | Surcharge test: fee adds exactly five
+   [observed_current_ci] CI-cc1322277a59-001: pytest-log:sha256:cc1322277a5928431392007adde7668b659e6b57ce90354a2159c49a03d72f2c#L21 | NameError: name 'missing_fee' is not defined
+2. tests/test_rules.py::test_pickup (tier 2)
+   [historical] OWN-003: owned-controlled-history/pickup | Pickup test: notice contains customer name
+3. tests/test_rules.py::test_shipping (tier 2)
+   [historical] OWN-001: owned-controlled-history/shipping | Shipping boundary test: free shipping activates at subtotal 100
+SIE used: False
+Verification: reproduced
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+________________________________ test_surcharge ________________________________
+
+    def test_surcharge():
+>       assert surcharge(100) == 105
+               ^^^^^^^^^^^^^^
+
+tests/test_rules.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+total = 100
+
+    def surcharge(total: int) -> int:
+>       return total + missing_fee
+                       ^^^^^^^^^^^
+E       NameError: name 'missing_fee' is not defined
+
+ledger/rules.py:6: NameError
+=========================== short test summary info ============================
+FAILED tests/test_rules.py::test_surcharge - NameError: name 'missing_fee' is...
+1 failed, 2 passed in 0.02s
+
+
+=== CONTROLLED PICKUP CASE ===
+CI Triage Agent — evidence-backed incident report
+Status: candidates
+1. tests/test_rules.py::test_pickup (tier 4)
+   [historical] OWN-003: owned-controlled-history/pickup | Pickup test: notice contains customer name
+   [observed_current_ci] CI-1ad47b7dcaff-001: pytest-log:sha256:1ad47b7dcaffdc798e96cc25d277a8e08d189c64eb748e875a5a2e6b6e647298#L14 | AssertionError: assert 'Pickup ready' == 'Pickup for Mira'
+SIE used: False
+Verification: reproduced
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________________________ test_pickup __________________________________
+
+    def test_pickup():
+>       assert pickup_notice("Mira") == "Pickup for Mira"
+E       AssertionError: assert 'Pickup ready' == 'Pickup for Mira'
+E         
+E         - Pickup for Mira
+E         + Pickup ready
+
+tests/test_rules.py:13: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rules.py::test_pickup - AssertionError: assert 'Pickup read...
+1 failed in 0.02s
+
+
+=== SAFETY BLOCK ===
+{"reason": "invalid test selector or too many tests", "status": "blocked"}

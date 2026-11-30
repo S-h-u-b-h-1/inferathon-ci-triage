@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-30",
+  "sdk": "0.11.3",
+  "server": "0.11.3",
+  "docs": {
+    "cookbook-readme.md": "82852a38da1f9e177ebb12d1ef2f8330d2957bc0bc49e8c8d009f96b63c2b895",
+    "self-hosting.md": "5ffbbd59b787b909671a47a66461bbdfb635acfd2fc94ddf0be3eaf508dbc4ca",
+    "rerank-recipe.py": "fcb428813b55a02f3a89055cd438b69424d61b1496bdd2078b381afd86057b64"
+  },
+  "cookbook_commit": "763880414deb60b21a098c91b90bc2070f23870d",
+  "sources": [
+    "https://github.com/superlinked/cookbook",
+    "https://github.com/superlinked/cookbook/blob/main/SELF_HOSTING.md",
+    "https://pypi.org/project/sie-sdk/0.11.3/",
+    "https://pypi.org/project/sie-server/0.11.3/"
+  ]
+}
