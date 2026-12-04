@@ -7,6 +7,12 @@
       "transformation": "unchanged"
     },
     {
+      "original_sha256": "dd383ad061b5dae9725516f225dbab954c84a3e454e4cfbe386edae7374a40f4",
+      "path": "LICENSE",
+      "published_sha256": "dd383ad061b5dae9725516f225dbab954c84a3e454e4cfbe386edae7374a40f4",
+      "transformation": "New project license added after initial publication."
+    },
+    {
       "original_sha256": "2bcbdd1279a6737f3aadef81f4bbb6843f82227e3a9e40d221ed5192a6425984",
       "path": "Makefile",
       "published_sha256": "2bcbdd1279a6737f3aadef81f4bbb6843f82227e3a9e40d221ed5192a6425984",
@@ -15,8 +21,8 @@
     {
       "original_sha256": "f226b327d5c844afe2b4dc7b713ff7c50c1b3a7a2b98a9d17d80e0f301d8d2f3",
       "path": "README.md",
-      "published_sha256": "f226b327d5c844afe2b4dc7b713ff7c50c1b3a7a2b98a9d17d80e0f301d8d2f3",
-      "transformation": "unchanged"
+      "published_sha256": "b8e830a7e082ed5c77b0cbec7e4ac846f75043886a33ab71474397f503d26f4f",
+      "transformation": "Updated licensing, republication permission and submission status after initial publication."
     },
     {
       "original_sha256": "6fc768204bc4e8ac9b0516ae8a37d9be99b724681fc300c32820550b21b57524",

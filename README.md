@@ -38,9 +38,9 @@ SIE is a cross-encoder reranker over supported test/evidence pairs. Its scores c
 
 ## Project and submission status
 
-**Final audit:** A fresh Python 3.12.16 / SIE 0.11.3 environment passed **109 tests**. Both final comparisons passed with **138 successful scoring operations** and twelve fresh container replays. The [four-minute captured-output demo](submission/final/demo/ci-triage-demo.mp4) and [final audit](docs/FINAL_AUDIT.md) are ready. The user set December 6 as the internal target. The official deadline is December 7; its cutoff hour and submission portal remain unverified. This project has **not been submitted or published**.
+**Final audit:** A fresh Python 3.12.16 / SIE 0.11.3 environment passed **109 tests**. Both final comparisons passed with **138 successful scoring operations** and twelve fresh container replays. The [four-minute captured-output demo](submission/final/demo/ci-triage-demo.mp4) and [final audit](docs/FINAL_AUDIT.md) are ready. The user set December 6 as the internal target. The organizer confirmed the deadline as **December 7, 2026, 11:59 PM IST (18:29 UTC)**. This repository is public; the project has **not been submitted**.
 
-This is a fresh competition-oriented codebase started November 30, 2026, **not copied from ChangeLens practice code**. It is **not submitted**. The official [Infer-a-Thon brief](https://docs.google.com/document/d/1WWQrRUKV_aTIXQmEFK6JAyJlaMu_EO0FhKWhgwlS-L8/edit) permits your own Agentic Engineering workflow but requires SIE and three real end-to-end cases, a measured result, and a blocked unsafe action or honest abstention. Deadline: **December 7, 2026; exact hour not supplied**.
+This is a fresh competition-oriented codebase started November 30, 2026, **not copied from ChangeLens practice code**. The official [Infer-a-Thon brief](https://docs.google.com/document/d/1WWQrRUKV_aTIXQmEFK6JAyJlaMu_EO0FhKWhgwlS-L8/edit) permits your own Agentic Engineering workflow but requires SIE and three real end-to-end cases, a measured result, and a blocked unsafe action or honest abstention.
 
 Stage 1 now includes **three independently archived public CI incidents**, reproduced at their logged merge SHAs. Two cases reproduce five failing pytest nodes. The third reproduces a source `IndentationError` during collection. Each has original logs, exact dependency pins, source archives, local test output and integrity receipts. [Incidents and one-command audit](cases/real-ci/README.md)
 
@@ -49,6 +49,14 @@ Stage 3 now provides the complete bounded investigation workflow. **105 tests pa
 Stage 2 independently verified **local Superlinked SDK/server 0.11.3** and 90 successful score requests in its original comparison. Its evidence is preserved. SIE changes two supported incident test orders, but candidate recall and top-three hits remain unchanged. Deterministic ranking remains the default. [Stage 2 results](docs/SIE_VERIFICATION.md)
 
 The separate `demo` and `benchmark` commands use **controlled faults in a tiny owned fixture**. Their metrics describe those fixtures. Check [submission gate](docs/SUBMISSION_GATE.md) before presenting or submitting.
+
+## License and republication
+
+Original project materials are available under the [MIT License](LICENSE). Third-party source archives, CI logs and other upstream material retain their existing terms; see the [third-party notices](docs/THIRD_PARTY_NOTICES.md).
+
+Superlinked has permission to republish this project as an example.
+
+This permission covers the project's original code, demo and showcase materials. It does not grant additional rights to third-party material.
 
 ## Quick start
 
