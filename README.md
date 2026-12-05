@@ -38,7 +38,9 @@ SIE is a cross-encoder reranker over supported test/evidence pairs. Its scores c
 
 ## Project and submission status
 
-**December 5 verification:** **109/109 tests** passed with live SIE and container checks enabled; the actual CLI demo reproduced **3/3 real incidents**, blocked **6/6 unsafe requests** and abstained on the controlled uncertainty case. Six successful SIE scoring operations and three cold-start retry responses are saved in the [fresh evidence](docs/SIE_COMPLIANCE.md). The preserved November 30 fresh-install comparisons contain **138 successful scoring operations** and twelve container replays; those benchmark results have not been relabeled as new measurements. The organizer confirmed the deadline as **December 7, 2026, 11:59 PM IST (18:29 UTC)**. This repository is public; the project has **not been submitted**. Internal readiness target: December 6.
+**Submitted:** team **tracetriage**, solo, Agentic Engineering, through the official Geek Space form on **December 5, 2026, 11:16 AM IST**. The portal displayed "Response submitted. Thanks for taking part." Reopening the entry without the success-query parameter confirmed the saved answers and **Submitted** status. [Submission receipt record](submission/receipt-2026-12-05.json) · [Official account entry](https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked/submit) (sign-in required). The submitted source/demo commit is `85be3ce24ab4bf93099860513963d95a751f6aa7`. Contact details are omitted from this public record.
+
+**December 5 verification:** **109/109 tests** passed with live SIE and container checks enabled; the actual CLI demo reproduced **3/3 real incidents**, blocked **6/6 unsafe requests** and abstained on the controlled uncertainty case. Six successful SIE scoring operations and three cold-start retry responses are saved in the [fresh evidence](docs/SIE_COMPLIANCE.md). Immediately before submission, all **286** existing publication checksums passed and all three saved incident reproductions revalidated. The preserved November 30 fresh-install comparisons contain **138 successful scoring operations** and twelve container replays; those benchmark results have not been relabeled as new measurements. Submission preceded the organizer's confirmed **December 7, 2026, 11:59 PM IST (18:29 UTC)** deadline.
 
 This is a fresh competition-oriented codebase started November 30, 2026, **not copied from ChangeLens practice code**. The official [Infer-a-Thon brief](https://docs.google.com/document/d/1WWQrRUKV_aTIXQmEFK6JAyJlaMu_EO0FhKWhgwlS-L8/edit) permits your own Agentic Engineering workflow but requires SIE and three real end-to-end cases, a measured result, and a blocked unsafe action or honest abstention.
 
@@ -268,7 +270,7 @@ Current primary sources are the [Superlinked Cookbook](https://github.com/superl
 - [Competition submission gate](docs/SUBMISSION_GATE.md)
 - [Initial independent sprint decisions](docs/SPRINT_DECISIONS.md)
 
-All work stays in this independent codebase. The frozen ChangeLens practice repository remains untouched. **This competition repository is public; no official competition submission or confirmation receipt is claimed.**
+All work stays in this independent codebase. The frozen ChangeLens practice repository remains untouched. **The dedicated competition entry was submitted and its saved state independently reopened on December 5.** Historical verification snapshots retain their original pre-submission status; the receipt above supersedes those status fields.
 
 CLI modes are `analyze`, `verify`, `demo-agent`, `benchmark-agent`, `safety-demo`, `triage`, `capture-github`, `audit-real`, `compare-sie`, `benchmark` and `demo`. The general `triage --execute` command retains its earlier trusted-copy behavior and does not provide the real-incident container's OS isolation. Use `verify <case-id>` for the fixed isolated workflow described here.
 

@@ -1,6 +1,6 @@
 # Infer-a-Thon submission gate — December 7, 2026
 
-**Status, December 5: PUBLIC TECHNICAL PACKAGE / NOT SUBMITTED.** The organizer's November 30 direct reply confirms **December 7, 2026, 11:59 PM IST (18:29 UTC)**. The project-submission portal and required hosting format remain unverified. [Current organizer audit](ORGANIZER_AUDIT.md) · [Independent video inspection and fresh SIE verification](SIE_COMPLIANCE.md)
+**Status, December 5: SUBMITTED / SAVED ENTRY REOPEN-VERIFIED.** Team **tracetriage**, solo, Agentic Engineering, submitted through the official Geek Space form at **11:16 AM IST**. The organizer's November 30 direct reply confirms **December 7, 2026, 11:59 PM IST (18:29 UTC)**. [Receipt record](../submission/receipt-2026-12-05.json) · [Current organizer audit](ORGANIZER_AUDIT.md) · [Independent video inspection and fresh SIE verification](SIE_COMPLIANCE.md)
 
 | Official Agentic Engineering requirement | Status |
 |---|---|
@@ -15,11 +15,11 @@
 | Correct four-line README introduction | **Implemented** |
 | Public repository, MIT or Apache 2.0 license, republication permission | **Verified**: public repository, MIT `LICENSE`, exact permission sentence in README |
 | Cutoff hour verified | **Verified**: December 7, 2026, 11:59 PM IST, organizer direct reply |
-| Official submission portal and receipt | **Unknown / not submitted** |
+| Official submission portal and receipt | **Verified**: official Geek Space form, success message, stored timestamp and saved answers confirmed after reopening |
 | Existing practice-code reuse policy | Organizer permits a practice prototype with improvements, subject to an unspecified cap. No unlimited reuse permission is inferred; this codebase is independently authored |
 
 ## Go/no-go
 
-The local evidence and live integration gates are verified. The dedicated competition repository has been published, as required by the updated brief. Official submission remains pending the actual portal and upload instructions; a GitHub push is not submission. Keep the distinction between three independent jobs in one upstream repository, five failing nodes, and one collection error. SIE's changed ordering is meaningful execution involvement, with no demonstrated accuracy lift on these small already-named failure sets.
+The local evidence and live integration gates were checked before submitting source/demo commit `85be3ce24ab4bf93099860513963d95a751f6aa7`. The dedicated repository and demo URL were accepted by the official form, whose saved entry was reopened. The form did not require a PPT or a specific video host. Keep the distinction between three independent jobs in one upstream repository, five failing nodes, and one collection error. SIE's changed ordering is meaningful execution involvement, with no demonstrated accuracy lift on these small already-named failure sets. This status records submission, not a judging result.
 
 New work should be kept in this separate codebase. No copying of frozen pre-sprint ChangeLens source is necessary. Do not claim hosted SIE support, and do not publish third-party CI logs if redistribution is restricted.
