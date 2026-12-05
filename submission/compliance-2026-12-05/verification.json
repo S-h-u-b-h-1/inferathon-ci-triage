@@ -1,0 +1,142 @@
+{
+  "baseline_public_checksums": {
+    "failed": 0,
+    "passed": 264
+  },
+  "cases": [
+    {
+      "checkout_sha": "c666c83bfdd917d3e1e90753350b707e1bfc0825",
+      "diagnosis": "failure_reproduced",
+      "id": "pytest-basetemp",
+      "job_url": "https://github.com/pytest-dev/pytest/actions/runs/46246153648/job/141293748803",
+      "pytest_exit_code": 1,
+      "report": "pytest-basetemp/report.json",
+      "score_calls": 1,
+      "score_duration_ms": 119.89925,
+      "source_and_index_unchanged": true
+    },
+    {
+      "checkout_sha": "c484767c1180c3394b5f86c74a72a9a672544dc7",
+      "diagnosis": "failure_reproduced",
+      "id": "pytest-terminal",
+      "job_url": "https://github.com/pytest-dev/pytest/actions/runs/43936006727/job/133540852701",
+      "pytest_exit_code": 1,
+      "report": "pytest-terminal/report.json",
+      "score_calls": 1,
+      "score_duration_ms": 108.041709,
+      "source_and_index_unchanged": true
+    },
+    {
+      "checkout_sha": "ed6e72f01a4c5a12f2abbb274204ca60f9531153",
+      "diagnosis": "failure_reproduced",
+      "id": "pytest-collection",
+      "job_url": "https://github.com/pytest-dev/pytest/actions/runs/45956861452/job/140365429863",
+      "pytest_exit_code": 2,
+      "report": "pytest-collection/report.json",
+      "score_calls": 0,
+      "score_duration_ms": null,
+      "source_and_index_unchanged": true
+    }
+  ],
+  "demo_summary": {
+    "accepted_incidents": 3,
+    "accepted_incidents_reproduced": 3,
+    "successful_scores": 2,
+    "uncertainty": "insufficient_evidence",
+    "unsafe_requests_blocked": 6
+  },
+  "inspected_public_commit": "bb32c1eb6e27aa8c171da830a84fcf511b464c0a",
+  "kiro_credits_redeemed": false,
+  "limitations": [
+    "Three independent jobs in one upstream repository, not three repositories.",
+    "These are symptom reproductions; no root cause or fix was verified.",
+    "The preserved 138-call benchmark is a November 30 result, not this run.",
+    "No accuracy lift was established; default ranking remains deterministic.",
+    "Six live score operations are not a new latency or accuracy benchmark.",
+    "The final portal has not confirmed acceptance of GitHub-hosted video.",
+    "Public reports redact local paths; source facts and score inputs are unchanged."
+  ],
+  "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "model_snapshot": {
+    "files": {},
+    "revision": "c5ee24cb16019beea0893ab7796b1df96625c6b8",
+    "server_model_metadata": {
+      "capabilities": null,
+      "context_length": null,
+      "description": "",
+      "dims": {},
+      "inputs": [
+        "text"
+      ],
+      "last_error": null,
+      "loaded": true,
+      "lora_adapters": [],
+      "max_output_tokens": null,
+      "max_sequence_length": 512,
+      "name": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "outputs": [
+        "score"
+      ],
+      "profiles": {
+        "default": {
+          "identity": null,
+          "is_default": true,
+          "remote_contract_sha256": null,
+          "remote_execution_sha256": null,
+          "runtime_instance_id": "9e03846079e2ed46d7cc294cf8ea865e4923088462af7df293951e26f2913f66"
+        }
+      },
+      "release_date": "",
+      "revision": "c5ee24cb16019beea0893ab7796b1df96625c6b8",
+      "routing": {
+        "policy": null,
+        "upstream_kind": null
+      },
+      "state": "loaded"
+    }
+  },
+  "observed_at_utc": "2026-12-05T05:26:31.437177+00:00",
+  "official_portal": null,
+  "paid_credentials_needed": false,
+  "python_version": "3.12.16",
+  "receipt": null,
+  "schema_version": 1,
+  "score_http_503_retries_during_cold_start": 3,
+  "sdk_version": "0.11.3",
+  "server_version": "0.11.3",
+  "submission_status": "NOT_SUBMITTED",
+  "successful_operation_breakdown": {
+    "cli_demo": 2,
+    "cold_analysis": 1,
+    "full_suite": 3
+  },
+  "successful_score_operations": 6,
+  "tests": {
+    "collected": 109,
+    "exit_code": 0,
+    "failed": 0,
+    "host_pytest_peak_rss_bytes": 82771968,
+    "passed": 109,
+    "skipped": 0,
+    "wall_seconds": 36.7
+  },
+  "video": {
+    "all_frames_decoded": true,
+    "duration_seconds": 240,
+    "independently_inspected_frame_seconds": [
+      72,
+      115
+    ],
+    "path": "submission/final/demo/ci-triage-demo.mp4",
+    "presentation": "Captioned reconstruction of captured outputs; explicitly labeled NOT LIVE",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "scoring_visible_seconds": [
+      62,
+      84
+    ],
+    "sha256": "cc38b95b77e72217140099c13923ad1f22246603af4a7bdb591d6254e811ca47"
+  }
+}

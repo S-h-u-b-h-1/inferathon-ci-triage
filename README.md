@@ -38,7 +38,7 @@ SIE is a cross-encoder reranker over supported test/evidence pairs. Its scores c
 
 ## Project and submission status
 
-**Final audit:** A fresh Python 3.12.16 / SIE 0.11.3 environment passed **109 tests**. Both final comparisons passed with **138 successful scoring operations** and twelve fresh container replays. The [four-minute captured-output demo](submission/final/demo/ci-triage-demo.mp4) and [final audit](docs/FINAL_AUDIT.md) are ready. The user set December 6 as the internal target. The organizer confirmed the deadline as **December 7, 2026, 11:59 PM IST (18:29 UTC)**. This repository is public; the project has **not been submitted**.
+**December 5 verification:** **109/109 tests** passed with live SIE and container checks enabled; the actual CLI demo reproduced **3/3 real incidents**, blocked **6/6 unsafe requests** and abstained on the controlled uncertainty case. Six successful SIE scoring operations and three cold-start retry responses are saved in the [fresh evidence](docs/SIE_COMPLIANCE.md). The preserved November 30 fresh-install comparisons contain **138 successful scoring operations** and twelve container replays; those benchmark results have not been relabeled as new measurements. The organizer confirmed the deadline as **December 7, 2026, 11:59 PM IST (18:29 UTC)**. This repository is public; the project has **not been submitted**. Internal readiness target: December 6.
 
 This is a fresh competition-oriented codebase started November 30, 2026, **not copied from ChangeLens practice code**. The official [Infer-a-Thon brief](https://docs.google.com/document/d/1WWQrRUKV_aTIXQmEFK6JAyJlaMu_EO0FhKWhgwlS-L8/edit) permits your own Agentic Engineering workflow but requires SIE and three real end-to-end cases, a measured result, and a blocked unsafe action or honest abstention.
 
@@ -49,6 +49,14 @@ Stage 3 now provides the complete bounded investigation workflow. **105 tests pa
 Stage 2 independently verified **local Superlinked SDK/server 0.11.3** and 90 successful score requests in its original comparison. Its evidence is preserved. SIE changes two supported incident test orders, but candidate recall and top-three hits remain unchanged. Deterministic ranking remains the default. [Stage 2 results](docs/SIE_VERIFICATION.md)
 
 The separate `demo` and `benchmark` commands use **controlled faults in a tiny owned fixture**. Their metrics describe those fixtures. Check [submission gate](docs/SUBMISSION_GATE.md) before presenting or submitting.
+
+## SIE proof for reviewers
+
+The [four-minute demo](submission/final/demo/ci-triage-demo.mp4) visibly shows real SIE scoring at **01:02–01:24**: model, SDK, HTTP 200, scores, stable source-record IDs and the changed test order. It is a captioned replay of genuine captured outputs, not a live screen recording. The published MP4 was independently decoded and its checksum verified on December 5. [Decoded scoring frame](submission/compliance-2026-12-05/sie-video-72s.png)
+
+The model is **`cross-encoder/ms-marco-MiniLM-L-6-v2`**. The actual [`SIEClient.score()` call](src/citriage/core.py) ranks already-supported candidates; its returned order becomes the investigation's approved execution plan. It cannot introduce unsupported tests or override evidence tiers. [Fresh scoring receipts, tests, reproduction command and limitations](docs/SIE_COMPLIANCE.md)
+
+Local SIE requires **no hosted API key or Kiro credits**. Kiro is not a runtime dependency. No redemption link is included in this repository.
 
 ## License and republication
 
@@ -260,7 +268,7 @@ Current primary sources are the [Superlinked Cookbook](https://github.com/superl
 - [Competition submission gate](docs/SUBMISSION_GATE.md)
 - [Initial independent sprint decisions](docs/SPRINT_DECISIONS.md)
 
-All work stays in this independent codebase. The frozen ChangeLens practice repository remains untouched. **No public repo, pull request, deployment, or competition submission has been created.**
+All work stays in this independent codebase. The frozen ChangeLens practice repository remains untouched. **This competition repository is public; no official competition submission or confirmation receipt is claimed.**
 
 CLI modes are `analyze`, `verify`, `demo-agent`, `benchmark-agent`, `safety-demo`, `triage`, `capture-github`, `audit-real`, `compare-sie`, `benchmark` and `demo`. The general `triage --execute` command retains its earlier trusted-copy behavior and does not provide the real-incident container's OS isolation. Use `verify <case-id>` for the fixed isolated workflow described here.
 

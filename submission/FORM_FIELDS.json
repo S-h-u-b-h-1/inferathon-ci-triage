@@ -5,12 +5,14 @@
   "demo_file": "submission/final/demo/ci-triage-demo.mp4",
   "demo_duration_seconds": 240,
   "demo_presentation": "Captioned reconstructed replay from genuine captured command outputs; not a live screen recording.",
-  "repository_url": null,
+  "repository_url": "https://github.com/S-h-u-b-h-1/inferathon-ci-triage",
   "official_submission_url": null,
   "submission_id": null,
   "confirmation_url": null,
   "status": "PREPARED_NOT_SUBMITTED",
   "deadline_date": "2026-12-07",
-  "deadline_cutoff_hour": null,
+  "deadline_cutoff_hour": "23:59",
+  "deadline_timezone": "Asia/Kolkata",
+  "deadline_utc": "2026-12-07T18:29:00Z",
   "internal_readiness_target": "2026-12-06"
 }

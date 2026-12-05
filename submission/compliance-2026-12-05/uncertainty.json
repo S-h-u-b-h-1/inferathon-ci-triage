@@ -1,0 +1,101 @@
+{
+  "approval": {
+    "execution_requested": false,
+    "provided": false,
+    "scope": "fixed allowlisted tests in restricted disposable containers; no source or branch writes"
+  },
+  "case_id": "uncertainty-no-selector",
+  "context": {
+    "code": [],
+    "git_diff": {},
+    "history": {}
+  },
+  "diagnosis": {
+    "fix_applied": false,
+    "reason": "no_verified_checkout_or_test_selector",
+    "root_cause_verified": false,
+    "status": "insufficient_evidence"
+  },
+  "duration_ms": 0.21675,
+  "execution": {
+    "status": "not_requested"
+  },
+  "integrity": {
+    "git_index_unchanged": true,
+    "inputs_unchanged": true,
+    "upstream_git_index": "not present in archived source; exact source and installed-code checks are recorded instead",
+    "workspace_git_index_sha256_after": "75152bb6ffd320d0a42fac476abb9af78f076ad51cdfb81fda3bf1678590ad6d",
+    "workspace_git_index_sha256_before": "75152bb6ffd320d0a42fac476abb9af78f076ad51cdfb81fda3bf1678590ad6d"
+  },
+  "mode": "sie",
+  "outputs": {},
+  "plan": {
+    "container_timeout_s": 120,
+    "image_build_timeout_s": 600,
+    "max_source_files": 6,
+    "max_tests": 3,
+    "max_tool_calls": 16,
+    "model_timeout_s": 30,
+    "selectors": [],
+    "test_timeout_s": 90,
+    "tool_dispatch_budget_s": 240
+  },
+  "schema_version": "2.0",
+  "source": {
+    "checkout_sha": null,
+    "origin": "controlled_uncertainty_fixture",
+    "sha256": "c575c0cef28e922080263f5d02c7120c559d9e0e592e0521192d31fb05718d9d",
+    "text": "CI failed before test results were captured. No checkout proof or test identifiers are available.\n"
+  },
+  "stop_reason": "insufficient_evidence",
+  "tool_calls": [],
+  "triage": {
+    "audit": [
+      {
+        "action": "parse_ci",
+        "found_failures": 0
+      },
+      {
+        "action": "evidence_lookup",
+        "eligible_candidates": 0
+      },
+      {
+        "action": "sie_rerank",
+        "calls": 0,
+        "fallback": false,
+        "reason": "fixture_mode",
+        "used": false
+      }
+    ],
+    "candidate_tests": [],
+    "chronology": {
+      "checked": false,
+      "ci_time": null
+    },
+    "ci_failures": [],
+    "ci_trace_paths": [],
+    "evidence": {
+      "current_ci_failing_selectors": 0,
+      "historically_supported_selectors": [],
+      "historically_supported_tests": 0
+    },
+    "execution": {
+      "status": "not_requested"
+    },
+    "failure_groups": [],
+    "reason": "No supported test selector found in current CI or historical evidence",
+    "recommendations": [],
+    "schema_version": "1.1",
+    "sie": {
+      "calls": 0,
+      "fallback": false,
+      "reason": "fixture_mode",
+      "used": false
+    },
+    "source_format": "pytest-log",
+    "source_sha256": "c575c0cef28e922080263f5d02c7120c559d9e0e592e0521192d31fb05718d9d",
+    "status": "insufficient_evidence",
+    "uncovered_ci_failures": [],
+    "unexplained_trace_paths": []
+  }
+}

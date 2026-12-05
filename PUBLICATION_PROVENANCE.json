@@ -1,4 +1,9 @@
 {
+  "amendment": {
+    "base_public_commit": "bb32c1eb6e27aa8c171da830a84fcf511b464c0a",
+    "date": "2026-12-05",
+    "scope": "License packaging, current status, independently decoded video frame and fresh verification receipts. All upstream artifacts and prior benchmark bytes unchanged."
+  },
   "files": [
     {
       "original_sha256": "7d04ec0cd146d85053e8ef5ae2bc32465725340ede7b4f1c9b060d289b4e6edf",
@@ -21,8 +26,14 @@
     {
       "original_sha256": "f226b327d5c844afe2b4dc7b713ff7c50c1b3a7a2b98a9d17d80e0f301d8d2f3",
       "path": "README.md",
-      "published_sha256": "b8e830a7e082ed5c77b0cbec7e4ac846f75043886a33ab71474397f503d26f4f",
-      "transformation": "Updated licensing, republication permission and submission status after initial publication."
+      "published_sha256": "eaf77a8a3dd495f30d97e90510876e4a2b131408495abb112bbd7ab2e538dff1",
+      "superseded_public_views": [
+        {
+          "commit": "bb32c1eb6e27aa8c171da830a84fcf511b464c0a",
+          "sha256": "b8e830a7e082ed5c77b0cbec7e4ac846f75043886a33ab71474397f503d26f4f"
+        }
+      ],
+      "transformation": "December 5 compliance documentation or license-packaging correction; original source hash retained"
     },
     {
       "original_sha256": "6fc768204bc4e8ac9b0516ae8a37d9be99b724681fc300c32820550b21b57524",
@@ -465,14 +476,26 @@
     {
       "original_sha256": "8d9177f35b8c62e1e1c259be9eb510377527b905f5cfc11d8bf9231e5aed1004",
       "path": "docs/FINAL_AUDIT.md",
-      "published_sha256": "8d9177f35b8c62e1e1c259be9eb510377527b905f5cfc11d8bf9231e5aed1004",
-      "transformation": "unchanged"
+      "published_sha256": "710b22ec2d92cf2f62f2f3931764278b0fc7601e69feaccee155416ad04850f8",
+      "superseded_public_views": [
+        {
+          "commit": "bb32c1eb6e27aa8c171da830a84fcf511b464c0a",
+          "sha256": "8d9177f35b8c62e1e1c259be9eb510377527b905f5cfc11d8bf9231e5aed1004"
+        }
+      ],
+      "transformation": "December 5 compliance documentation or license-packaging correction; original source hash retained"
     },
     {
       "original_sha256": "92f2b1db6de6db033d2ab52b03ed84c6ad81a38798bc3c6473f3f59871f6e478",
       "path": "docs/ORGANIZER_AUDIT.md",
-      "published_sha256": "92f2b1db6de6db033d2ab52b03ed84c6ad81a38798bc3c6473f3f59871f6e478",
-      "transformation": "unchanged"
+      "published_sha256": "0261d0291d4ed45b7187b1858df2d7eaa160edd5310570adec18de3f278a6d39",
+      "superseded_public_views": [
+        {
+          "commit": "bb32c1eb6e27aa8c171da830a84fcf511b464c0a",
+          "sha256": "92f2b1db6de6db033d2ab52b03ed84c6ad81a38798bc3c6473f3f59871f6e478"
+        }
+      ],
+      "transformation": "December 5 compliance documentation or license-packaging correction; original source hash retained"
     },
     {
       "original_sha256": "9aa61c798fd47ae1c943a0a9f448143019079ceeec14d1fdbd52eb9e60295989",
@@ -499,6 +522,12 @@
       "transformation": "unchanged"
     },
     {
+      "original_sha256": "3160448778097fa8c41fcfce6923dc06e2cbadf643c7fa32c212ee10269fe507",
+      "path": "docs/SIE_COMPLIANCE.md",
+      "published_sha256": "3160448778097fa8c41fcfce6923dc06e2cbadf643c7fa32c212ee10269fe507",
+      "transformation": "new December 5 compliance material"
+    },
+    {
       "original_sha256": "5d34b1852d63db60399a552666b0badac1f88f1d54dd6744671525a975bf5995",
       "path": "docs/SIE_VERIFICATION.md",
       "published_sha256": "5d34b1852d63db60399a552666b0badac1f88f1d54dd6744671525a975bf5995",
@@ -513,8 +542,14 @@
     {
       "original_sha256": "79cc5a028e45afb2ac6c0d2672b01c8ba56314c983f387d801e02cb3cea733d4",
       "path": "docs/SUBMISSION_GATE.md",
-      "published_sha256": "79cc5a028e45afb2ac6c0d2672b01c8ba56314c983f387d801e02cb3cea733d4",
-      "transformation": "unchanged"
+      "published_sha256": "f465b16632c730dfb4e8fe476d8578059101f0336684146ce76f6ab020e708d3",
+      "superseded_public_views": [
+        {
+          "commit": "bb32c1eb6e27aa8c171da830a84fcf511b464c0a",
+          "sha256": "79cc5a028e45afb2ac6c0d2672b01c8ba56314c983f387d801e02cb3cea733d4"
+        }
+      ],
+      "transformation": "December 5 compliance documentation or license-packaging correction; original source hash retained"
     },
     {
       "original_sha256": "fca8666d2c02f8868f41af0a9f0d524c20b7224e2e4075b24beb09269616e743",
@@ -1197,14 +1232,146 @@
     {
       "original_sha256": "4b49bedd8573dac8deaa99d90d5fc160ed0fca46058e48dd020da4688016cf55",
       "path": "submission/FORM_FIELDS.json",
-      "published_sha256": "4b49bedd8573dac8deaa99d90d5fc160ed0fca46058e48dd020da4688016cf55",
-      "transformation": "unchanged"
+      "published_sha256": "ef3f81faae458370ba4e00849ff91afc6c49af058c76f842d8e3ecddd1cdf873",
+      "superseded_public_views": [
+        {
+          "commit": "bb32c1eb6e27aa8c171da830a84fcf511b464c0a",
+          "sha256": "4b49bedd8573dac8deaa99d90d5fc160ed0fca46058e48dd020da4688016cf55"
+        }
+      ],
+      "transformation": "December 5 compliance documentation or license-packaging correction; original source hash retained"
     },
     {
       "original_sha256": "6eef962a300aedc417ab78d3a10d8a5a49df373a9673367b3ccbd4a7dd215ed3",
       "path": "submission/PROJECT_DESCRIPTION.md",
       "published_sha256": "6eef962a300aedc417ab78d3a10d8a5a49df373a9673367b3ccbd4a7dd215ed3",
       "transformation": "unchanged"
+    },
+    {
+      "original_sha256": "66839119614a2e1ff79dbf3d7251e2d3702cd6e0bd181b3f381e7bf10773ce63",
+      "path": "submission/compliance-2026-12-05/REDACTION_PROVENANCE.json",
+      "published_sha256": "66839119614a2e1ff79dbf3d7251e2d3702cd6e0bd181b3f381e7bf10773ce63",
+      "transformation": "new December 5 compliance material"
+    },
+    {
+      "original_sha256": "951ec7d89ba0901129f33d85fedd84126783594d25ad1868f273c0be1cbfa35c",
+      "path": "submission/compliance-2026-12-05/SHA256SUMS",
+      "published_sha256": "951ec7d89ba0901129f33d85fedd84126783594d25ad1868f273c0be1cbfa35c",
+      "transformation": "new December 5 compliance material"
+    },
+    {
+      "original_sha256": "562f322e294469a0b9d1d9743789c55f84fb5a93c668ec54f3fc13d0285608bd",
+      "path": "submission/compliance-2026-12-05/analysis-cold.json",
+      "published_sha256": "4e528ba5b8dbb162730f5158f5585e8ac9b60eec2ee7cc81263d6b60862d8493",
+      "transformation": "local_absolute_paths_redacted"
+    },
+    {
+      "original_sha256": "5e49ec5a4c308d9ebb0314cd5ec57dd6af568f50e321ecb19b0eab0bd8037fce",
+      "path": "submission/compliance-2026-12-05/pytest-basetemp/junit.xml",
+      "published_sha256": "5e49ec5a4c308d9ebb0314cd5ec57dd6af568f50e321ecb19b0eab0bd8037fce",
+      "transformation": "unchanged"
+    },
+    {
+      "original_sha256": "21377a68944f65479d21ce0cdfa41522a71a40dbf092e46748ce6d90a5903a1e",
+      "path": "submission/compliance-2026-12-05/pytest-basetemp/report.json",
+      "published_sha256": "66b1781438b0e0e6ec4eab909a93e4a5d0ef2df3e927158b31e8fd306aa7ccf5",
+      "transformation": "local_absolute_paths_redacted"
+    },
+    {
+      "original_sha256": "b5bc267b957a31f38f450480dff1a145255eb467cd39b0420acd67fb7c0fad93",
+      "path": "submission/compliance-2026-12-05/pytest-basetemp/stdout.log",
+      "published_sha256": "b5bc267b957a31f38f450480dff1a145255eb467cd39b0420acd67fb7c0fad93",
+      "transformation": "unchanged"
+    },
+    {
+      "original_sha256": "21d9e7dd6c016853986b0f4d82a7090a6d0e5cdab2002f7e804347a7edd65a8f",
+      "path": "submission/compliance-2026-12-05/pytest-collection/junit.xml",
+      "published_sha256": "21d9e7dd6c016853986b0f4d82a7090a6d0e5cdab2002f7e804347a7edd65a8f",
+      "transformation": "unchanged"
+    },
+    {
+      "original_sha256": "ff0bd9a35293b3c7d6400e03f91266762736d7117200569255e259df4a22fa6e",
+      "path": "submission/compliance-2026-12-05/pytest-collection/report.json",
+      "published_sha256": "ec3067d1b352181e1677781be9269ee7cf6314d6abf72f0590417a1011349cf8",
+      "transformation": "local_absolute_paths_redacted"
+    },
+    {
+      "original_sha256": "f4c9979ed5bf96093dc2726253bcb49bad72163937065a166064ae81b4e4303d",
+      "path": "submission/compliance-2026-12-05/pytest-collection/stdout.log",
+      "published_sha256": "f4c9979ed5bf96093dc2726253bcb49bad72163937065a166064ae81b4e4303d",
+      "transformation": "unchanged"
+    },
+    {
+      "original_sha256": "94f1caf447f7c548e888f152f5f721cce0b3c7970a638d4ac75594efbb95f80e",
+      "path": "submission/compliance-2026-12-05/pytest-terminal/junit.xml",
+      "published_sha256": "94f1caf447f7c548e888f152f5f721cce0b3c7970a638d4ac75594efbb95f80e",
+      "transformation": "unchanged"
+    },
+    {
+      "original_sha256": "9c24a7c406cdcd66072fedc3fe99415b4fe77ad8e22d750af30996592a89105c",
+      "path": "submission/compliance-2026-12-05/pytest-terminal/report.json",
+      "published_sha256": "9c300b327a7a828a6cd7ebeba2abd4adabe261ba3e3caeef45857958e8c482f3",
+      "transformation": "local_absolute_paths_redacted"
+    },
+    {
+      "original_sha256": "2a249fc794c725dadcb90c7439d0a662da14ffd543288d309d5857842d05a7ed",
+      "path": "submission/compliance-2026-12-05/pytest-terminal/stdout.log",
+      "published_sha256": "2a249fc794c725dadcb90c7439d0a662da14ffd543288d309d5857842d05a7ed",
+      "transformation": "unchanged"
+    },
+    {
+      "original_sha256": "c0f730430795be4568574dc035897f817fca3d4ceef0e85e662d79a94ba17bf4",
+      "path": "submission/compliance-2026-12-05/safety.json",
+      "published_sha256": "c0f730430795be4568574dc035897f817fca3d4ceef0e85e662d79a94ba17bf4",
+      "transformation": "unchanged"
+    },
+    {
+      "original_sha256": "bff3975ae4797183056c2647e61a871e379c9285ebd86455cebb9a36fe96c680",
+      "path": "submission/compliance-2026-12-05/saved-incident-audit.json",
+      "published_sha256": "bff3975ae4797183056c2647e61a871e379c9285ebd86455cebb9a36fe96c680",
+      "transformation": "unchanged"
+    },
+    {
+      "original_sha256": "815a84a0ae1bb992ebccfefc50b6655d531e795a91d8d7b089928264b0c6568d",
+      "path": "submission/compliance-2026-12-05/server-score-requests.txt",
+      "published_sha256": "815a84a0ae1bb992ebccfefc50b6655d531e795a91d8d7b089928264b0c6568d",
+      "transformation": "new December 5 compliance material"
+    },
+    {
+      "original_sha256": "b891f9ad2947ad68bbbf01b40bb8f1702a97d00ff4059f813a1322521d56eca2",
+      "path": "submission/compliance-2026-12-05/sie-video-72s.png",
+      "published_sha256": "b891f9ad2947ad68bbbf01b40bb8f1702a97d00ff4059f813a1322521d56eca2",
+      "transformation": "unchanged"
+    },
+    {
+      "original_sha256": "3fa9c6b0f93b38e736c6c68af372c5f84cb9a420cac9c8751b6ed7be71a899a8",
+      "path": "submission/compliance-2026-12-05/test-resources.txt",
+      "published_sha256": "3fa9c6b0f93b38e736c6c68af372c5f84cb9a420cac9c8751b6ed7be71a899a8",
+      "transformation": "unchanged"
+    },
+    {
+      "original_sha256": "cfebb82ff026fa6304ad387afd3d21b614994d3378a6e204415d596a951da888",
+      "path": "submission/compliance-2026-12-05/tests-collected.txt",
+      "published_sha256": "cfebb82ff026fa6304ad387afd3d21b614994d3378a6e204415d596a951da888",
+      "transformation": "unchanged"
+    },
+    {
+      "original_sha256": "4d23f7b2ccdb158ce92d66f7d94e2c5474e021483f72ddb1bc5310dc592e66eb",
+      "path": "submission/compliance-2026-12-05/tests.txt",
+      "published_sha256": "4d23f7b2ccdb158ce92d66f7d94e2c5474e021483f72ddb1bc5310dc592e66eb",
+      "transformation": "unchanged"
+    },
+    {
+      "original_sha256": "82c527dcebc275d18d0531e331050b3a7fc44a53ba8fb8e3fe126b98e5d302f3",
+      "path": "submission/compliance-2026-12-05/uncertainty.json",
+      "published_sha256": "82c527dcebc275d18d0531e331050b3a7fc44a53ba8fb8e3fe126b98e5d302f3",
+      "transformation": "unchanged"
+    },
+    {
+      "original_sha256": "858289bd43e2cba25b286877feb074bf902acd2ede3d2a0429c5c747483afd1a",
+      "path": "submission/compliance-2026-12-05/verification.json",
+      "published_sha256": "858289bd43e2cba25b286877feb074bf902acd2ede3d2a0429c5c747483afd1a",
+      "transformation": "new December 5 compliance material"
     },
     {
       "original_sha256": "e555f9e0be86e2d4509a2fb9299657392b29e59b336430bc1bb94fa6936f8d86",
@@ -1533,8 +1700,14 @@
     {
       "original_sha256": "b840f51137b98540f29d40ccc0468e49aa4d202ff4b567d4efd2c4f4316ed136",
       "path": "tests/test_publication.py",
-      "published_sha256": "b840f51137b98540f29d40ccc0468e49aa4d202ff4b567d4efd2c4f4316ed136",
-      "transformation": "unchanged"
+      "published_sha256": "9953b7efbf9f87ee462a1d5374599ce6f6cc2f67b48f7870bebd7230c5e4aeb7",
+      "superseded_public_views": [
+        {
+          "commit": "bb32c1eb6e27aa8c171da830a84fcf511b464c0a",
+          "sha256": "b840f51137b98540f29d40ccc0468e49aa4d202ff4b567d4efd2c4f4316ed136"
+        }
+      ],
+      "transformation": "December 5 compliance documentation or license-packaging correction; original source hash retained"
     },
     {
       "original_sha256": "3938b512b3cb8525fdcd39009f0d42743255b04a0b2bc92cc0ec7326026a4137",
@@ -1557,8 +1730,14 @@
     {
       "original_sha256": "8d4c907a73582b562dfc15a23c0e1af88f2e72166b4906b2a6356208351ac025",
       "path": "tools/build_release.py",
-      "published_sha256": "8d4c907a73582b562dfc15a23c0e1af88f2e72166b4906b2a6356208351ac025",
-      "transformation": "unchanged"
+      "published_sha256": "1bf34ffbcd450c8d6b2b6fd5621f7d31a94ba8f0dbd8495f6492c23cd2bbad98",
+      "superseded_public_views": [
+        {
+          "commit": "bb32c1eb6e27aa8c171da830a84fcf511b464c0a",
+          "sha256": "8d4c907a73582b562dfc15a23c0e1af88f2e72166b4906b2a6356208351ac025"
+        }
+      ],
+      "transformation": "December 5 compliance documentation or license-packaging correction; original source hash retained"
     },
     {
       "original_sha256": "4c683861af3ad25246fe002d48c7f5baa4bc8af393727e9a5dd80b2ef4d8a5ad",

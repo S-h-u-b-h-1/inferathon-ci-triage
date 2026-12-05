@@ -1,0 +1,9 @@
+INFO:     127.0.0.1:55466 - "POST /v1/score/cross-encoder/ms-marco-MiniLM-L-6-v2 HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:55499 - "POST /v1/score/cross-encoder/ms-marco-MiniLM-L-6-v2 HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:55516 - "POST /v1/score/cross-encoder/ms-marco-MiniLM-L-6-v2 HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:55524 - "POST /v1/score/cross-encoder/ms-marco-MiniLM-L-6-v2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55700 - "POST /v1/score/cross-encoder/ms-marco-MiniLM-L-6-v2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55710 - "POST /v1/score/cross-encoder/ms-marco-MiniLM-L-6-v2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55713 - "POST /v1/score/cross-encoder/ms-marco-MiniLM-L-6-v2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55884 - "POST /v1/score/cross-encoder/ms-marco-MiniLM-L-6-v2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55894 - "POST /v1/score/cross-encoder/ms-marco-MiniLM-L-6-v2 HTTP/1.1" 200 OK

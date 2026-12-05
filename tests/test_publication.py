@@ -17,6 +17,8 @@ def test_publication_copy_redacts_paths_and_preserves_original_evidence(tmp_path
     evidence.write_bytes(original)
     (evidence.with_suffix(".sha256")).write_text(release.checksum(original) + "  report.json\n")
     (root / "README.md").write_text("Workflow: example\nInput: saved evidence\nAction: verify\nProof: report\n")
+    license_text = "MIT License\nCopyright (c) 2026 example\n"
+    (root / "LICENSE").write_text(license_text)
     (root / "cases/real").mkdir(parents=True)
     (root / "cases/real/private.txt").write_text("private capture excluded from publication")
     (root / "src/generated.egg-info").mkdir(parents=True)
@@ -26,6 +28,7 @@ def test_publication_copy_redacts_paths_and_preserves_original_evidence(tmp_path
     assert result["redacted_views"] == 1 and result["original_evidence_unchanged"]
     assert not (out / "cases/real").exists()
     assert not (out / "src/generated.egg-info").exists()
+    assert (out / "LICENSE").read_text() == license_text
     assert evidence.read_bytes() == original
     public = (out / "evidence/agent/report.json").read_text()
     assert "<PROJECT>" in public and str(root) not in public

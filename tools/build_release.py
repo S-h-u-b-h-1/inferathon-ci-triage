@@ -11,7 +11,7 @@ import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORIES = ("src", "tests", "samples", "cases/real-ci", "docs", "evidence", "tools", "submission")
-FILES = ("README.md", "Makefile", "pyproject.toml", ".gitattributes")
+FILES = ("README.md", "LICENSE", "Makefile", "pyproject.toml", ".gitattributes")
 SECRET = re.compile(rb"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|sk-[A-Za-z0-9_-]{30,}|AKIA[0-9A-Z]{16})")
 PERSONAL_HOME = re.compile(r"/(?:Users|home)/(?!runner(?:/|\b))[^/\s\"'<>]+(?:/[^\s\"'<>]*)?")
 

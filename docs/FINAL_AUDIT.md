@@ -1,6 +1,8 @@
 # Final technical audit — November 30, 2026
 
-Status: **prepared locally, not submitted**. Internal readiness target: December 6. The verified organizer deadline is December 7, 2026. Its exact cutoff hour, portal, required hosting format and final upload fields remain unverified. No repository publication or official receipt is claimed. [Organizer requirements and evidence matrix](ORGANIZER_AUDIT.md)
+**December 5 status update:** the dedicated repository is public, has an MIT license and includes Superlinked's required republication permission. The organizer confirmed **December 7, 2026, 11:59 PM IST (18:29 UTC)**. The official portal, required hosting format and final upload fields remain unverified; no official receipt exists. The published video was independently decoded and SIE scoring is visible at 01:02–01:24. [Fresh compliance verification](SIE_COMPLIANCE.md) · [Organizer requirements and evidence matrix](ORGANIZER_AUDIT.md)
+
+The installation and benchmark results below are the preserved **November 30 evaluation**, not a newly measured December 5 comparison. The internal readiness target is December 6.
 
 ## Final verified functionality
 
@@ -55,4 +57,4 @@ Frozen practice code is not included. The supplied competition archive and its b
 
 ## Submission state
 
-The package contains code, installation instructions, one-command demonstrations, original incident provenance, de-identified audit views, successful and failed setup receipts, comparisons, safety proof, a four-minute MP4 and a project-description draft. Publication and official submission are held pending the organizer's actual portal, cutoff hour and upload instructions. A local commit or ZIP is not an official submission. There is no submission ID or confirmation URL to reopen yet.
+The public package contains code, installation instructions, one-command demonstrations, original incident provenance, de-identified audit views, successful and failed setup receipts, comparisons, safety proof, a four-minute MP4 and a project-description draft. Official submission is pending the organizer's actual portal and upload instructions. A repository, local commit or ZIP is not an official submission. There is no submission ID or confirmation URL to reopen yet.
