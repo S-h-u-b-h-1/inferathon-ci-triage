@@ -1,0 +1,9 @@
+{
+  "name": "tracetriage-presentation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:web": "node --test tests/web-parser.test.mjs",
+    "demo": "python3 tools/serve_web.py"
+  }
+}
