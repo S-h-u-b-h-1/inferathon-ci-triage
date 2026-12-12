@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c0d11">
+  <meta name="description" content="TraceTriage turns CI failures into evidence-backed investigation plans. Explore real incidents, Superlinked scoring, verification receipts and safety checks.">
+  <title>TraceTriage · Follow the evidence</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to investigation</a>
+  <header class="site-header">
+    <a href="#investigate/pytest-basetemp" class="brand" aria-label="TraceTriage home"><span class="brand-mark" aria-hidden="true">◈</span> TraceTriage</a>
+    <div class="header-actions"><span class="demo-label"><span class="dot"></span> Interactive demo</span><a class="source-link" href="https://github.com/S-h-u-b-h-1/inferathon-ci-triage" target="_blank" rel="noopener noreferrer">Source ↗</a><button id="present" class="button small" aria-pressed="false">Present <kbd>P</kbd></button></div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div><p class="eyebrow">EVIDENCE-FIRST CI INTELLIGENCE</p><h1 id="hero-title">Find the failure.<br><span>Follow the evidence.</span></h1><p class="hero-copy">From a failed build to a bounded investigation.<br class="desktop-break"> Every test, decision and result has a trace.</p></div>
+      <div class="hero-note"><span class="status-label"><span class="dot"></span> Ready to explore</span><p>Analyze logs. Inspect source.<br>Compare ranking. Verify the record.</p><small>Fresh deterministic analysis · Recorded SIE & container evidence</small></div>
+    </section>
+    <div class="highlights" aria-label="Preserved verification results"><div><strong>3 / 3</strong><span>upstream incidents reproduced</span></div><div><strong>6 / 6</strong><span>unsafe requests blocked</span></div><div><strong>138</strong><span>preserved SIE scoring calls</span></div><a href="#benchmarks">Explore the measured results <span>↗</span></a></div>
+    <nav id="tabs" class="tabs" aria-label="Demo sections">
+      <button data-tab="investigate" class="active" aria-current="page">Investigate</button>
+      <button data-tab="sie">SIE comparison</button>
+      <button data-tab="benchmarks">Benchmarks</button>
+      <button data-tab="safety">Safety lab</button>
+      <button data-tab="logs">Log explorer</button>
+    </nav>
+    <section id="presentation-guide" class="presentation-guide" aria-label="Presentation guide" hidden></section>
+    <div id="workspace" tabindex="-1"><div class="panel loading-panel" role="status"><span class="spinner"></span> Loading the evidence bundle…</div></div>
+    <noscript><div class="panel">Enable JavaScript to explore the interactive demo. The full evidence is also available in the linked source repository.</div></noscript>
+  </main>
+  <footer><span><span class="brand-mark" aria-hidden="true">◈</span> TraceTriage</span><span>Agentic Engineering · Superlinked SIE</span><span>Evidence dated 5 Dec 2026 · <a href="https://github.com/S-h-u-b-h-1/inferathon-ci-triage/blob/main/docs/SIE_COMPLIANCE.md" target="_blank" rel="noopener noreferrer">Verification record ↗</a></span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
