@@ -1,4 +1,4 @@
-// Browser-only extraction when the analysis server cannot be reached.
+// Private, browser-only extraction for the custom Log explorer.
 // It intentionally makes no historical ranking or execution claim.
 const selectorPattern = /^(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.py(?:::[A-Za-z0-9_]+)*(?:\[[^\r\n]+\])?$/;
 export const validSelector = text => typeof text === 'string' && text.length <= 1000 && /^[\x20-\x7e]+$/.test(text) && selectorPattern.test(text) && !text.split('::')[0].includes('..') && !text.startsWith('/');
@@ -66,7 +66,7 @@ export async function browserExtraction(log, format) {
     recommendations:failures.slice(0,3).map(f=>({test:f.selector,evidence_tier:4,reasons:[`Explicit ${format === 'junit-xml' ? 'JUnit failure' : `failure at log line ${f.log_line}`}.`],records:[]})),
     evidence:{current_ci_failing_selectors:failures.length,historically_supported_tests:0},
     execution:{status:'not_requested'}, sie:{used:false,calls:0,reason:'browser_extraction_only'},
-    website:{analysis:'browser_extraction',note:'The server is unavailable. This is fresh browser-only extraction, without historical ranking or code execution.'},
+    website:{analysis:'browser_extraction',note:'Fresh browser-only extraction. Input stays on this device; no historical ranking or code execution.'},
     reason:'No explicit failing test selector found. No test or cause has been invented.'
   };
 }
