@@ -13,7 +13,7 @@ python3 tools/serve_web.py
 
 Open `http://127.0.0.1:8765`. This serves both the static files and the same Python HTTP handler used on Vercel. No frontend install or third-party runtime dependency is required.
 
-The browser can extract explicit pytest/JUnit failures if the Python endpoint is unavailable. It labels this narrower result as browser extraction. Saved incident analysis has a separately labeled fallback. Editing a custom input invalidates the previous result. Custom logs are not persisted by the application or sent to a model provider.
+The browser can extract explicit pytest/JUnit failures if the Python endpoint is unavailable. It labels this narrower result as browser extraction. Both parsers count only direct JUnit failure/error outcomes, preserving class names and exception types; failure-looking markup inside captured output is ignored. Saved incident analysis has a separately labeled fallback. Editing a custom input invalidates the previous result. Custom logs are not persisted by the application or sent to a model provider. Malformed input returns a validation error, including unsupported format values or invalid Unicode.
 
 ## Presentation
 
@@ -30,4 +30,4 @@ node --test tests/web-parser.test.mjs
 
 `web/data/demo.json` is generated from the existing public evidence. Regenerate it after intentional evidence changes. The generator checks original log hashes and the supported-selector set against the preserved reports.
 
-`vercel.json` serves `web/` and exposes `api/triage.py`. Deployment needs the static folder, the API handler, `src/citriage/core.py`, `src/citriage/__init__.py`, and the Python/runtime configuration files. Do not upload source archives, models, environments or local credentials. There are no external fonts, scripts or runtime model services.
+`vercel.json` serves `web/` and exposes `api/triage.py`. Deployment needs the static folder, the API handler, `src/citriage/core.py`, `src/citriage/__init__.py`, and the Python/runtime configuration files. `.vercelignore` restricts CLI releases to these entrypoints. Do not upload source archives, models, environments or local credentials. There are no external fonts, scripts or runtime model services.

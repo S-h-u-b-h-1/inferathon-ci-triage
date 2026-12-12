@@ -1,0 +1,14 @@
+# Keep releases limited to the website and its standard-library API.
+*
+!web/
+!web/**
+!api/
+!api/triage.py
+!src/
+!src/citriage/
+!src/citriage/core.py
+!src/citriage/__init__.py
+!package.json
+!vercel.json
+!requirements.txt
+!.python-version

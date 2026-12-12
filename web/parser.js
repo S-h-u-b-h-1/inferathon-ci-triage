@@ -29,20 +29,29 @@ export function parseJUnit(text) {
   if (/<!DOCTYPE|<!ENTITY/i.test(text)) throw new Error('JUnit DTD/entity declarations are not permitted.');
   const doc = new DOMParser().parseFromString(text, 'application/xml');
   if (doc.querySelector('parsererror') || !['testsuite','testsuites'].includes(doc.documentElement.tagName)) throw new Error('Invalid JUnit XML. Use a testsuite or testsuites root.');
+  return junitFailures(doc.querySelectorAll('testcase'));
+}
+
+export function junitFailures(testcases) {
   const results = new Map();
-  doc.querySelectorAll('testcase').forEach(node => {
-    const failure = node.querySelector('failure, error');
-    if (!failure) return;
+  for (const node of testcases) {
+    // Match the Python engine: only direct failure/error children qualify.
+    // Failure-looking markup inside captured output is not a test outcome.
+    const children = Array.from(node.children);
+    const failure = children.find(child=>child.tagName==='failure') || children.find(child=>child.tagName==='error');
+    if (!failure) continue;
     const classname = node.getAttribute('classname') || '';
     const modules = classname.split('.'), className = modules.at(-1).startsWith('Test') ? modules.at(-1) : '';
     const file = node.getAttribute('file') || (classname ? `${(className ? modules.slice(0,-1).join('.') : classname).replaceAll('.', '/')}.py` : '');
     const test = node.getAttribute('name') || '';
     const selector = `${file}${className ? `::${className}` : ''}::${test}`;
-    let message = (failure.getAttribute('message') || failure.textContent.trim() || 'test failed').slice(0,500);
+    const firstChild = failure.firstChild;
+    const directText = firstChild && [3,4].includes(firstChild.nodeType) ? firstChild.nodeValue.trim() : '';
+    let message = (failure.getAttribute('message') || directText || 'test failed').slice(0,500);
     const exception = failure.getAttribute('type');
     if(exception && !message.includes(exception)) message=`${exception}: ${message}`.slice(0,500);
     if (validSelector(selector)) results.set(selector, {selector, message, log_line:0});
-  });
+  }
   return [...results.values()];
 }
 

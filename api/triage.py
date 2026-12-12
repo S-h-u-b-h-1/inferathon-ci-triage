@@ -86,9 +86,13 @@ def analyze_payload(payload: object) -> dict:
         source_format = payload.get("source_format", "pytest-log")
     if not isinstance(log, str) or not log.strip():
         raise InputError("Paste a pytest log or JUnit XML report first.")
-    if len(log.encode("utf-8")) > MAX_LOG_BYTES:
+    try:
+        log_bytes = log.encode("utf-8")
+    except UnicodeEncodeError as exc:
+        raise InputError("Log contains invalid Unicode. Use UTF-8 text.") from exc
+    if len(log_bytes) > MAX_LOG_BYTES:
         raise InputError("Log is too large. Use a file smaller than 512 KiB.", 413)
-    if source_format not in {"pytest-log", "junit-xml"}:
+    if not isinstance(source_format, str) or source_format not in {"pytest-log", "junit-xml"}:
         raise InputError("Choose pytest log or JUnit XML.")
     if len(log.splitlines()) > 10000:
         raise InputError("Use a log with at most 10,000 lines.", 413)

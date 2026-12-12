@@ -47,6 +47,10 @@ def test_junit_failure_is_preserved_and_passing_test_excluded():
 
 @pytest.mark.parametrize("payload", [None, [], {"log": ""}, {"log": 42}, {"case_id": "unknown"},
                                      {"log": "x", "source_format": "shell"},
+                                     {"log": "x", "source_format": []},
+                                     {"log": "x", "source_format": {}},
+                                     {"log": "x", "source_format": None},
+                                     {"log": "\ud800"},
                                      {"log": '<!DOCTYPE x [<!ENTITY y "z">]><testsuite/>', "source_format": "junit-xml"}])
 def test_bad_input_fails_cleanly(payload):
     with pytest.raises(InputError):
