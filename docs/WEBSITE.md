@@ -1,6 +1,6 @@
 # TraceTriage website
 
-The public website runs fresh deterministic analysis using the existing `citriage.core.build_report` engine. The real upstream logs, original test selectors, history and source hashes are preserved in a generated evidence bundle. It also accepts bounded pytest logs and JUnit XML input.
+The public website runs fresh incident analysis using the existing `citriage.core.build_report` engine. The real upstream logs, original test selectors, history and source hashes are preserved in a generated evidence bundle. Log explorer accepts bounded pytest logs and JUnit XML and extracts failures privately in the browser, without waiting for a server request.
 
 SIE score responses, full tool ledgers and Docker verification receipts are recorded evidence from 5 December 2026. The benchmark view reads the published 30 November JSON measurements directly. The website does not start SIE, run Docker, execute user code, write source or push a branch. Public policy evaluation runs without any command-execution capability.
 
@@ -13,7 +13,7 @@ python3 tools/serve_web.py
 
 Open `http://127.0.0.1:8765`. This serves both the static files and the same Python HTTP handler used on Vercel. No frontend install or third-party runtime dependency is required.
 
-The browser can extract explicit pytest/JUnit failures if the Python endpoint is unavailable. It labels this narrower result as browser extraction. Both parsers count only direct JUnit failure/error outcomes, preserving class names and exception types; failure-looking markup inside captured output is ignored. Saved incident analysis has a separately labeled fallback. Editing a custom input invalidates the previous result. Custom logs are not persisted by the application or sent to a model provider. Malformed input returns a validation error, including unsupported format values or invalid Unicode.
+The Python API also accepts custom logs for programmatic clients, with format and Unicode validation. The website's Log explorer uses browser extraction by default and sends no custom log contents over the network. Both parsers count only direct JUnit failure/error outcomes, preserving class names and exception types; failure-looking markup inside captured output is ignored. Incident investigations use fresh Python analysis with a separately labeled saved-result fallback. Editing a custom input invalidates the previous result. Custom logs are not persisted by the application or sent to a model provider.
 
 ## Presentation
 
